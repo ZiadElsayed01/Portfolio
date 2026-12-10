@@ -1,0 +1,295 @@
+{
+  "info": {
+    "_postman_id": "c1fd7cc6-6b3b-45d2-8d81-b0a2be5b6d80",
+    "name": "Ziad Portfolio API",
+    "description": "Set baseUrl to the API origin without /api. Login saves the JWT in token for protected requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "adminEmail", "value": "" },
+    { "key": "adminPassword", "value": "" },
+    { "key": "token", "value": "" },
+    { "key": "slug", "value": "sample-project" },
+    { "key": "projectId", "value": "REPLACE_WITH_MONGODB_ID" },
+    { "key": "skillGroupId", "value": "REPLACE_WITH_MONGODB_ID" },
+    { "key": "experienceId", "value": "REPLACE_WITH_MONGODB_ID" },
+    { "key": "messageId", "value": "REPLACE_WITH_MONGODB_ID" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "API health",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  pm.collectionVariables.set('token', pm.response.json().token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Current admin",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token}}", "type": "string" }
+              ]
+            },
+            "url": "{{baseUrl}}/api/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public",
+      "item": [
+        {
+          "name": "Projects",
+          "item": [
+            {
+              "name": "List projects",
+              "request": { "method": "GET", "url": "{{baseUrl}}/api/projects" }
+            },
+            {
+              "name": "Get project by slug",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/projects/{{slug}}"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Skills",
+          "item": [
+            {
+              "name": "List skill groups",
+              "request": { "method": "GET", "url": "{{baseUrl}}/api/skills" }
+            }
+          ]
+        },
+        {
+          "name": "Experience",
+          "item": [
+            {
+              "name": "List experience",
+              "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/experience"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Messages",
+          "item": [
+            {
+              "name": "Submit contact message",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"message\": \"Hello!\"\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": "{{baseUrl}}/api/messages"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Admin - Projects",
+      "auth": {
+        "type": "bearer",
+        "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+      },
+      "item": [
+        {
+          "name": "Create project",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"slug\": \"sample-project\",\n  \"title\": \"Sample Project\",\n  \"year\": \"2026\",\n  \"description\": { \"en\": \"Short description\", \"ar\": \"وصف مختصر\" },\n  \"longDescription\": { \"en\": \"Project details\", \"ar\": \"تفاصيل المشروع\" },\n  \"technologies\": [\"React\", \"Node.js\"],\n  \"banner\": \"https://example.com/banner.png\",\n  \"dashboardImages\": [],\n  \"websiteImages\": [],\n  \"demo\": \"https://example.com\",\n  \"dashboard\": \"\",\n  \"github\": \"https://github.com/example/project\",\n  \"featured\": false,\n  \"order\": 0\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/projects"
+          }
+        },
+        {
+          "name": "Update project",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated project title\",\n  \"featured\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/projects/{{projectId}}"
+          }
+        },
+        {
+          "name": "Delete project",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/projects/{{projectId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Skills",
+      "auth": {
+        "type": "bearer",
+        "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+      },
+      "item": [
+        {
+          "name": "Create skill group",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"frontend\",\n  \"title\": { \"en\": \"Frontend\", \"ar\": \"الواجهة الأمامية\" },\n  \"items\": [\"React\", \"TypeScript\"],\n  \"order\": 0\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/skills"
+          }
+        },
+        {
+          "name": "Update skill group",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\"React\", \"TypeScript\", \"CSS\"]\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/skills/{{skillGroupId}}"
+          }
+        },
+        {
+          "name": "Delete skill group",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/skills/{{skillGroupId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Experience",
+      "auth": {
+        "type": "bearer",
+        "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+      },
+      "item": [
+        {
+          "name": "Create experience",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"sample-role\",\n  \"role\": { \"en\": \"Software Engineer\", \"ar\": \"مهندس برمجيات\" },\n  \"company\": \"Example Company\",\n  \"type\": { \"en\": \"Full-time\", \"ar\": \"دوام كامل\" },\n  \"period\": { \"en\": \"2025 - Present\", \"ar\": \"2025 - الآن\" },\n  \"bullets\": [{ \"en\": \"Built web applications\", \"ar\": \"بناء تطبيقات ويب\" }],\n  \"order\": 0\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/experience"
+          }
+        },
+        {
+          "name": "Update experience",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company\": \"Updated Company\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/experience/{{experienceId}}"
+          }
+        },
+        {
+          "name": "Delete experience",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/experience/{{experienceId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Messages",
+      "auth": {
+        "type": "bearer",
+        "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+      },
+      "item": [
+        {
+          "name": "List messages",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/messages" }
+        },
+        {
+          "name": "Mark message as read",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"read\": true\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/messages/{{messageId}}"
+          }
+        },
+        {
+          "name": "Delete message",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/messages/{{messageId}}"
+          }
+        }
+      ]
+    }
+  ]
+}

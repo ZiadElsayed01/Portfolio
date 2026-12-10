@@ -1,0 +1,89 @@
+import type { ExperienceItem } from "@/features/experience/data";
+import type { Project } from "@/features/projects/data";
+import type { SkillGroup } from "@/features/skills/data";
+import { experiences as staticExperience } from "@/features/experience/data";
+import { projects as staticProjects } from "@/features/projects/data";
+import { skillGroups as staticSkills } from "@/features/skills/data";
+
+import { api, isApiConfigured } from "./client";
+import type { ApiExperience, ApiProject, ApiSkillGroup } from "./types";
+
+// Static images live in the frontend bundle (Vite hashed asset URLs), so the
+// API only stores text content. When a project has no image URLs we fall back
+// to the bundled assets for the same slug, keeping the gallery intact.
+function toProject(p: ApiProject): Project {
+  const fallback = staticProjects.find((item) => item.slug === p.slug);
+  const project: Project = {
+    slug: p.slug,
+    title: p.title,
+    year: p.year,
+    description: p.description,
+    longDescription: p.longDescription,
+    technologies: p.technologies?.length ? p.technologies : fallback?.technologies ?? [],
+    banner: p.banner || fallback?.banner || "",
+    dashboardImages: p.dashboardImages?.length ? p.dashboardImages : fallback?.dashboardImages ?? [],
+    websiteImages: p.websiteImages?.length ? p.websiteImages : fallback?.websiteImages ?? [],
+    demo: p.demo,
+    dashboard: p.dashboard,
+    github: p.github,
+    featured: p.featured,
+  };
+  if (p.testingCredentials && (p.testingCredentials.en || p.testingCredentials.ar)) {
+    project.testingCredentials = p.testingCredentials;
+  }
+  return project;
+}
+
+function toSkill(g: ApiSkillGroup): SkillGroup {
+  return { id: g.id, title: g.title, items: g.items ?? [] };
+}
+
+function toExperience(e: ApiExperience): ExperienceItem {
+  return {
+    id: e.id,
+    role: e.role,
+    company: e.company,
+    type: e.type,
+    period: e.period,
+    bullets: e.bullets ?? [],
+  };
+}
+
+export async function loadProjects(): Promise<Project[]> {
+  if (!isApiConfigured) return staticProjects;
+  try {
+    return (await api.getProjects()).map(toProject);
+  } catch {
+    return staticProjects;
+  }
+}
+
+export async function loadProject(slug: string): Promise<Project | undefined> {
+  const fallback = staticProjects.find((project) => project.slug === slug);
+  if (!isApiConfigured) return fallback;
+  try {
+    return toProject(await api.getProject(slug));
+  } catch {
+    return fallback;
+  }
+}
+
+export async function loadSkills(): Promise<SkillGroup[]> {
+  if (!isApiConfigured) return staticSkills;
+  try {
+    const groups = await api.getSkills();
+    return groups.length ? groups.map(toSkill) : staticSkills;
+  } catch {
+    return staticSkills;
+  }
+}
+
+export async function loadExperience(): Promise<ExperienceItem[]> {
+  if (!isApiConfigured) return staticExperience;
+  try {
+    const items = await api.getExperience();
+    return items.length ? items.map(toExperience) : staticExperience;
+  } catch {
+    return staticExperience;
+  }
+}

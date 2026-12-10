@@ -1,0 +1,52 @@
+import cors from "cors";
+import express from "express";
+import { connectDB } from "./config/db.js";
+import { CORS_ORIGIN } from "./config/env.js";
+import { errorHandler, notFound } from "./middleware/error.js";
+import authRouter from "./routes/auth.js";
+import experienceRouter from "./routes/experience.js";
+import messagesRouter from "./routes/messages.js";
+import projectsRouter from "./routes/projects.js";
+import skillsRouter from "./routes/skills.js";
+
+const app = express();
+
+const allowedOrigins = CORS_ORIGIN.split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin:
+      allowedOrigins.length === 0 || allowedOrigins.includes("*") ? true : allowedOrigins,
+    credentials: true,
+  }),
+);
+
+app.use(express.json());
+
+// Ensure the database is connected before handling any API request so that
+// serverless cold starts connect first.
+app.use("/api", async (_req, _res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.get("/api/health", (_req, res) => {
+  res.json({ status: "ok" });
+});
+
+app.use("/api/auth", authRouter);
+app.use("/api/projects", projectsRouter);
+app.use("/api/skills", skillsRouter);
+app.use("/api/experience", experienceRouter);
+app.use("/api/messages", messagesRouter);
+
+app.use(notFound);
+app.use(errorHandler);
+
+export default app;
