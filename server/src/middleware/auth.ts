@@ -16,7 +16,21 @@ declare global {
   }
 }
 
+/** Admin access stays off until a real JWT_SECRET is configured. */
+export function requireJwtSecret(_req: Request, res: Response, next: NextFunction): void {
+  if (!JWT_SECRET) {
+    console.error("JWT_SECRET is unset or a public example value; admin access is disabled.");
+    res.status(503).json({ error: "Admin login is not configured" });
+    return;
+  }
+  next();
+}
+
 export function requireAuth(req: Request, res: Response, next: NextFunction): void {
+  requireJwtSecret(req, res, () => verifyToken(req, res, next));
+}
+
+function verifyToken(req: Request, res: Response, next: NextFunction): void {
   const header = req.headers.authorization ?? "";
   const [scheme, token] = header.split(" ");
 

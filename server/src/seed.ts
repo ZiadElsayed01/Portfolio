@@ -393,6 +393,10 @@ async function seedAdmin(): Promise<void> {
 }
 
 async function main(): Promise<void> {
+  if (!ADMIN_PASSWORD) {
+    throw new Error("Set ADMIN_PASSWORD in server/.env to a password of your own before seeding");
+  }
+
   await connectDB();
 
   await seedAdmin();
