@@ -55,7 +55,7 @@ router.patch(
       return;
     }
     const updated = await MessageModel.findByIdAndUpdate(req.params.id, parsed.data, {
-      new: true,
+      returnDocument: "after",
     }).exec();
     if (!updated) {
       res.status(404).json({ error: "Message not found" });

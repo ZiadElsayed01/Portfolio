@@ -78,7 +78,7 @@ router.put(
       return;
     }
     const updated = await ProjectModel.findByIdAndUpdate(req.params.id, parsed.data, {
-      new: true,
+      returnDocument: "after",
     }).exec();
     if (!updated) {
       res.status(404).json({ error: "Project not found" });
