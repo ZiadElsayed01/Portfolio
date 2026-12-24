@@ -3,23 +3,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/features/home/components/hero";
 import { HomeSections } from "@/features/home/components/home-sections";
 import { loadExperience, loadProjects, loadSkills } from "@/lib/api/content";
+import { pageMeta } from "@/lib/page-meta";
 import { personSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
+  head: ({ match }) => ({
     meta: [
-      { title: "Ziad El-Sayed — Frontend Developer Portfolio" },
-      {
-        name: "description",
-        content:
-          "Frontend developer specialising in React, Next.js and TypeScript. Explore projects, experience and skills.",
-      },
-      { property: "og:title", content: "Ziad El-Sayed — Frontend Developer Portfolio" },
-      {
-        property: "og:description",
-        content: "React and Next.js developer building responsive, scalable web applications.",
-      },
-      { "script:ld+json": personSchema() },
+      ...pageMeta("home", match.context.getLocale()),
+      { "script:ld+json": personSchema() } as React.JSX.IntrinsicElements["meta"],
     ],
   }),
   loader: async () => {

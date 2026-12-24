@@ -7,23 +7,10 @@ import { PageShell } from "@/features/shared/components/page-shell";
 import { Reveal } from "@/features/shared/components/reveal";
 import { SectionHeader } from "@/features/shared/components/section-header";
 import { useI18n } from "@/lib/i18n";
+import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About — Ziad El-Sayed" },
-      {
-        name: "description",
-        content:
-          "Frontend developer with expertise in TypeScript, React, Next.js, Tailwind CSS and RESTful APIs, plus a Computer Science degree from Suez Canal University.",
-      },
-      { property: "og:title", content: "About — Ziad El-Sayed" },
-      {
-        property: "og:description",
-        content: "Get to know Ziad El-Sayed: frontend engineer, mentor and continuous learner.",
-      },
-    ],
-  }),
+  head: ({ match }) => ({ meta: pageMeta("about", match.context.getLocale()) }),
   component: AboutPage,
 });
 

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { loadSkills } from "@/lib/api/content";
+import { pageMeta } from "@/lib/page-meta";
 import { ContributionGridSnake } from "@/features/shared/components/contribution-grid-snake";
 import { PageShell } from "@/features/shared/components/page-shell";
 import { Reveal } from "@/features/shared/components/reveal";
@@ -9,21 +10,7 @@ import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/skills")({
   loader: () => loadSkills(),
-  head: () => ({
-    meta: [
-      { title: "Skills — Ziad El-Sayed" },
-      {
-        name: "description",
-        content:
-          "Tools and technologies: React, Next.js, TypeScript, Tailwind CSS, Redux, React Query, Shadcn UI, Node.js, MongoDB and more.",
-      },
-      { property: "og:title", content: "Skills — Ziad El-Sayed" },
-      {
-        property: "og:description",
-        content: "Frontend, styling, backend and soft skills at a glance.",
-      },
-    ],
-  }),
+  head: ({ match }) => ({ meta: pageMeta("skills", match.context.getLocale()) }),
   component: SkillsPage,
 });
 
