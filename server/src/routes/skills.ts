@@ -4,6 +4,7 @@ import { z } from "zod";
 import { SkillGroupModel } from "../models/SkillGroup.js";
 import { requireAuth } from "../middleware/auth.js";
 import { asyncHandler } from "../middleware/error.js";
+import { invalid } from "../lib/validation.js";
 
 const router = Router();
 
@@ -13,7 +14,7 @@ const localizedSchema = z.object({
 });
 
 const skillBodySchema = z.object({
-  id: z.string().min(1),
+  id: z.string().trim().min(1),
   title: localizedSchema.optional(),
   items: z.array(z.string()).optional(),
   order: z.number().optional(),
@@ -33,7 +34,7 @@ router.post(
   asyncHandler(async (req, res) => {
     const parsed = skillBodySchema.safeParse(req.body);
     if (!parsed.success) {
-      res.status(400).json({ error: "Invalid skill group data" });
+      res.status(400).json({ error: invalid("skill group", parsed.error) });
       return;
     }
     const created = await SkillGroupModel.create(parsed.data);
@@ -51,7 +52,7 @@ router.put(
     }
     const parsed = skillBodySchema.partial().safeParse(req.body);
     if (!parsed.success) {
-      res.status(400).json({ error: "Invalid skill group data" });
+      res.status(400).json({ error: invalid("skill group", parsed.error) });
       return;
     }
     const updated = await SkillGroupModel.findByIdAndUpdate(req.params.id, parsed.data, {

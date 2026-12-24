@@ -26,6 +26,11 @@ export function setToken(token: string | null): void {
   else window.localStorage.removeItem(TOKEN_KEY);
 }
 
+/** Uploaded pictures are saved as API paths, so they need the API address in front. */
+export function imageSrc(url: string): string {
+  return url.startsWith("/api/images/") ? `${API_URL}${url}` : url;
+}
+
 export class ApiError extends Error {
   status: number;
 
@@ -47,14 +52,16 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   const { method = "GET", body, auth = false, signal } = options;
   const headers: Record<string, string> = {};
 
-  if (body !== undefined) headers["Content-Type"] = "application/json";
+  // A picture is sent as it is; everything else goes as JSON.
+  const isFile = body instanceof Blob;
+  if (body !== undefined) headers["Content-Type"] = isFile ? body.type : "application/json";
   if (auth) {
     const token = getToken();
     if (token) headers["Authorization"] = `Bearer ${token}`;
   }
 
   const init: RequestInit = { method, headers };
-  if (body !== undefined) init.body = JSON.stringify(body);
+  if (body !== undefined) init.body = isFile ? body : JSON.stringify(body);
   if (signal) init.signal = signal;
 
   let response: Response;
@@ -94,6 +101,10 @@ export const api = {
   getExperience: () => request<ApiExperience[]>("/api/experience"),
   createMessage: (data: MessageInput) =>
     request<ApiMessage>("/api/messages", { method: "POST", body: data }),
+
+  // ---- Images (admin) ----
+  uploadImage: (file: Blob) =>
+    request<{ url: string }>("/api/images", { method: "POST", body: file, auth: true }),
 
   // ---- Projects (admin) ----
   createProject: (data: ProjectInput) =>

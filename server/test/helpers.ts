@@ -58,5 +58,5 @@ export async function startApp(env: Record<string, string | undefined>) {
     await mongoose.disconnect();
   }
 
-  return { call, stop, mongoose };
+  return { call, stop, mongoose, base };
 }

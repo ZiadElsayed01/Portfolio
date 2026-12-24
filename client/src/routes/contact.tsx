@@ -84,11 +84,11 @@ function ContactPage() {
           setSent(true);
         } else {
           const result = await response.json();
-          setError(result.error || "Failed to send message. Please try again.");
+          setError(result.error || t("contact.form.failed"));
         }
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to send message. Please try again.");
+      setError(err instanceof Error ? err.message : t("contact.form.failed"));
     } finally {
       setSending(false);
     }
@@ -164,15 +164,37 @@ function ContactPage() {
           <form onSubmit={handleSubmit} className="surface-panel space-y-4 p-6">
             <div className="space-y-2">
               <Label htmlFor="name">{t("contact.form.name")}</Label>
-              <Input id="name" name="name" required disabled={sending || sent} />
+              <Input
+                id="name"
+                name="name"
+                autoComplete="name"
+                maxLength={100}
+                required
+                disabled={sending || sent}
+              />
             </div>
             <div className="space-y-2">
               <Label htmlFor="email">{t("contact.form.email")}</Label>
-              <Input id="email" name="email" type="email" required disabled={sending || sent} />
+              <Input
+                id="email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                maxLength={254}
+                required
+                disabled={sending || sent}
+              />
             </div>
             <div className="space-y-2">
               <Label htmlFor="message">{t("contact.form.message")}</Label>
-              <Textarea id="message" name="message" rows={5} required disabled={sending || sent} />
+              <Textarea
+                id="message"
+                name="message"
+                rows={5}
+                maxLength={5000}
+                required
+                disabled={sending || sent}
+              />
             </div>
             <Button
               type="submit"
@@ -180,15 +202,34 @@ function ContactPage() {
               className="w-full rounded-full"
               disabled={sending || sent}
             >
-              {sending ? "Sending..." : sent ? "Sent!" : t("contact.form.submit")}
+              {sending
+                ? t("contact.form.sending")
+                : sent
+                  ? t("contact.form.sentButton")
+                  : t("contact.form.submit")}
             </Button>
-            {error && <p className="text-center text-sm text-destructive">{error}</p>}
-            {sent && !error && (
-              <p className="text-center text-sm text-muted-foreground">{t("contact.form.sent")}</p>
-            )}
-            {!sent && !error && (
-              <p className="text-center text-sm text-muted-foreground">{t("contact.outro")}</p>
-            )}
+            {sent ? (
+              <Button
+                type="button"
+                variant="ghost"
+                className="w-full rounded-full"
+                onClick={(event) => {
+                  event.currentTarget.form?.reset();
+                  setSent(false);
+                }}
+              >
+                {t("contact.form.another")}
+              </Button>
+            ) : null}
+            <div aria-live="polite" className="text-center text-sm">
+              {error ? (
+                <p className="text-destructive">{error}</p>
+              ) : (
+                <p className="text-muted-foreground">
+                  {sent ? t("contact.form.sent") : t("contact.outro")}
+                </p>
+              )}
+            </div>
           </form>
         </Reveal>
       </div>

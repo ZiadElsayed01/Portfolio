@@ -8,10 +8,11 @@ import {
   AdminPageHeader,
   FormActions,
   FormPanel,
-  ListField,
   LocalizedField,
   TextField,
 } from "@/features/admin/components/admin-ui";
+import { TagListField } from "@/features/admin/components/form-fields";
+import { slugify } from "@/features/admin/slug";
 import { api } from "@/lib/api/client";
 import type { ApiSkillGroup, SkillInput } from "@/lib/api/types";
 
@@ -68,6 +69,14 @@ function AdminSkills() {
     setError("");
   }
 
+  function submit() {
+    if (!form) return;
+    if (!(form.title.en || form.title.ar).trim()) return setError("Add a title.");
+    if (!form.items.length) return setError("Add at least one item.");
+    setError("");
+    save.mutate({ ...form, id: form.id.trim() || slugify(form.title.en) || "skills" });
+  }
+
   return (
     <>
       <AdminPageHeader
@@ -82,14 +91,19 @@ function AdminSkills() {
       />
 
       {form ? (
-        <FormPanel>
-          <TextField label="ID" value={form.id} onChange={(id) => setForm({ ...form, id })} hint="Unique key, e.g. frontend" />
+        <FormPanel key={editId ?? "new"}>
+          <TextField
+            label="ID"
+            value={form.id}
+            onChange={(id) => setForm({ ...form, id })}
+            hint="Unique key, e.g. frontend. Leave empty to use the English title."
+          />
           <LocalizedField
             label="Title"
             value={form.title}
             onChange={(title) => setForm({ ...form, title })}
           />
-          <ListField
+          <TagListField
             label="Items"
             value={form.items}
             onChange={(items) => setForm({ ...form, items })}
@@ -100,9 +114,13 @@ function AdminSkills() {
             value={String(form.order ?? 0)}
             onChange={(value) => setForm({ ...form, order: Number(value) || 0 })}
           />
-          {error ? <p className="text-sm text-destructive">{error}</p> : null}
+          {error ? (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          ) : null}
           <FormActions
-            onSave={() => save.mutate(form)}
+            onSave={submit}
             onCancel={() => {
               setForm(null);
               setEditId(null);
