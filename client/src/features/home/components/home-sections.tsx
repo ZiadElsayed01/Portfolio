@@ -9,7 +9,8 @@ import {
   MessageCircle,
 } from "lucide-react";
 
-import aboutAsset from "@/assets/about.png";
+import aboutAsset from "@/assets/about.webp";
+import aboutSmallAsset from "@/assets/about-480.webp";
 import { Button } from "@/components/ui/button";
 import { contactInfo } from "@/features/contact/data";
 import type { ExperienceItem } from "@/features/experience/data";
@@ -62,6 +63,7 @@ export function HomeSections({
         className="mx-auto w-full max-w-6xl border-t border-border px-5 section-padding md:px-8"
       >
         <SectionHeader
+          as="h2"
           eyebrow={t("nav.about")}
           title={t("about.title")}
           subtitle={t("about.subtitle")}
@@ -72,10 +74,13 @@ export function HomeSections({
             <div className="overflow-hidden rounded-[1.5rem] border border-border ember-glow">
               <img
                 src={aboutAsset}
-                alt="Portrait of Ziad El-Sayed"
+                srcSet={`${aboutSmallAsset} 480w, ${aboutAsset} 960w`}
+                sizes="(min-width: 1024px) 460px, calc(100vw - 2.5rem)"
+                alt={t("a11y.portrait")}
                 loading="lazy"
-                width={1024}
-                height={1024}
+                decoding="async"
+                width={960}
+                height={960}
                 className="size-full object-cover"
               />
             </div>
@@ -99,7 +104,7 @@ export function HomeSections({
                   <GraduationCap className="size-4" />
                   {t("about.education")}
                 </span>
-                <h2 className="mt-3 font-display text-xl font-bold">{t("about.degree")}</h2>
+                <h3 className="mt-3 font-display text-xl font-bold">{t("about.degree")}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{t("about.school")}</p>
                 <div className="mt-4 flex flex-wrap gap-3 text-xs text-muted-foreground">
                   <span className="rounded-full bg-muted px-3 py-1">{t("about.period")}</span>
@@ -116,6 +121,7 @@ export function HomeSections({
         className="mx-auto w-full max-w-6xl border-t border-border px-5 section-padding md:px-8"
       >
         <SectionHeader
+          as="h2"
           eyebrow={t("nav.experience")}
           title={t("experience.title")}
           subtitle={t("experience.subtitle")}
@@ -128,7 +134,7 @@ export function HomeSections({
               <Reveal delay={index * 0.05}>
                 <article className="surface-panel p-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 className="font-display text-xl font-bold">{tl(item.role)}</h2>
+                    <h3 className="font-display text-xl font-bold">{tl(item.role)}</h3>
                     <span className="text-xs text-muted-foreground">{tl(item.period)}</span>
                   </div>
                   <p className="mt-1 text-sm font-semibold text-primary">
@@ -160,6 +166,7 @@ export function HomeSections({
         className="mx-auto w-full max-w-6xl border-t border-border px-5 section-padding md:px-8"
       >
         <SectionHeader
+          as="h2"
           eyebrow={t("nav.projects")}
           title={t("home.highlights")}
           subtitle={t("home.highlightsSub")}
@@ -185,6 +192,7 @@ export function HomeSections({
         className="mx-auto w-full max-w-6xl border-t border-border px-5 section-padding md:px-8"
       >
         <SectionHeader
+          as="h2"
           eyebrow={t("nav.skills")}
           title={t("skills.title")}
           subtitle={t("skills.subtitle")}
@@ -193,8 +201,8 @@ export function HomeSections({
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {skills.map((group, index) => (
             <Reveal key={group.id} delay={(index % 2) * 0.06}>
-              <section className="surface-panel h-full p-6">
-                <h2 className="font-display text-lg font-bold">{tl(group.title)}</h2>
+              <div className="surface-panel h-full p-6">
+                <h3 className="font-display text-lg font-bold">{tl(group.title)}</h3>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {group.items.map((item) => (
                     <li
@@ -205,7 +213,7 @@ export function HomeSections({
                     </li>
                   ))}
                 </ul>
-              </section>
+              </div>
             </Reveal>
           ))}
         </div>
@@ -222,6 +230,7 @@ export function HomeSections({
         className="mx-auto w-full max-w-6xl border-t border-border px-5 section-padding md:px-8"
       >
         <SectionHeader
+          as="h2"
           eyebrow={t("nav.contact")}
           title={t("contact.title")}
           subtitle={t("contact.subtitle")}
@@ -279,7 +288,7 @@ export function HomeSections({
                 <Button
                   asChild
                   variant="outline"
-                  className="rounded-full border-[#0077b5] text-[#0077b5] hover:bg-[#0077b5] hover:text-white dark:bg-[#0077b5] dark:text-white dark:border-transparent"
+                  className="rounded-full border-[#006699] text-[#006699] hover:bg-[#0077b5] hover:text-white dark:bg-[#0077b5] dark:text-white dark:border-transparent"
                 >
                   <a href={contactInfo.linkedin} target="_blank" rel="noreferrer">
                     <Linkedin className="size-4" />

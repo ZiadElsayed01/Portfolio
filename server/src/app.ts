@@ -11,6 +11,15 @@ import skillsRouter from "./routes/skills.js";
 
 const app = express();
 
+app.disable("x-powered-by");
+app.use((_req, res, next) => {
+  // The API only returns data: never sniff it into another type or leak its URLs.
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "no-referrer");
+  res.setHeader("X-Frame-Options", "DENY");
+  next();
+});
+
 const allowedOrigins = CORS_ORIGIN.split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);

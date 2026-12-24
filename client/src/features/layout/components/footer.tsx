@@ -17,17 +17,15 @@ export function Footer() {
         <div className="flex flex-wrap items-center gap-3">
           <a
             href={`mailto:${contactInfo.email}`}
-            aria-label="Email"
             className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-2 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-primary"
           >
             <Mail className="size-4" />
-            Email
+            {t("contact.email")}
           </a>
           <a
             href={contactInfo.github}
             target="_blank"
             rel="noreferrer"
-            aria-label="GitHub"
             className="inline-flex items-center gap-2 rounded-full border border-[#24292f] px-3 py-2 text-sm text-[#24292f] transition-colors hover:bg-[#24292f] hover:text-white dark:bg-[#24292f] dark:text-white dark:border-transparent"
           >
             <Github className="size-4" />
@@ -37,8 +35,7 @@ export function Footer() {
             href={contactInfo.linkedin}
             target="_blank"
             rel="noreferrer"
-            aria-label="LinkedIn"
-            className="inline-flex items-center gap-2 rounded-full border border-[#0077b5] px-3 py-2 text-sm text-[#0077b5] transition-colors hover:bg-[#0077b5] hover:text-white dark:bg-[#0077b5] dark:text-white dark:border-transparent"
+            className="inline-flex items-center gap-2 rounded-full border border-[#006699] px-3 py-2 text-sm text-[#006699] transition-colors hover:bg-[#0077b5] hover:text-white dark:bg-[#0077b5] dark:text-white dark:border-transparent"
           >
             <Linkedin className="size-4" />
             LinkedIn

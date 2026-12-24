@@ -1,6 +1,10 @@
-import { motion } from "motion/react";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
+/**
+ * Fades content in as it scrolls into view. The server renders it visible, so it
+ * can be read and indexed without JavaScript; only content that starts below the
+ * screen is hidden, after hydration.
+ */
 export function Reveal({
   children,
   delay = 0,
@@ -10,15 +14,34 @@ export function Reveal({
   delay?: number;
   className?: string;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (node.getBoundingClientRect().top < window.innerHeight) return;
+
+    node.classList.add("reveal-pending");
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        node.classList.replace("reveal-pending", "animate-rise");
+        observer.disconnect();
+      },
+      { rootMargin: "0px 0px -60px 0px" },
+    );
+    observer.observe(node);
+
+    return () => {
+      observer.disconnect();
+      node.classList.remove("reveal-pending");
+    };
+  }, []);
+
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
-    >
+    <div ref={ref} className={className} style={{ "--rise-delay": `${delay}s` } as CSSProperties}>
       {children}
-    </motion.div>
+    </div>
   );
 }
