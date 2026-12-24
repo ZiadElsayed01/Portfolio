@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { loadProjects } from "@/lib/api/content";
+import { localizePath } from "@/lib/i18n/url";
 import { SITE_URL } from "@/lib/seo";
 
 const PAGES = ["/", "/about", "/experience", "/projects", "/skills", "/contact"];
@@ -15,10 +16,17 @@ export const Route = createFileRoute("/sitemap.xml")({
           ...PAGES,
           ...projects.map((project) => `/projects/${encodeURIComponent(project.slug)}`),
         ];
-        const urls = paths.map((path) => `  <url><loc>${origin}${path}</loc></url>`).join("\n");
+
+        // Each language is listed, and each entry names both.
+        const urls = paths.flatMap((path) => {
+          const en = `${origin}${localizePath(path, "en")}`;
+          const ar = `${origin}${localizePath(path, "ar")}`;
+          const alternates = `<xhtml:link rel="alternate" hreflang="en" href="${en}"/><xhtml:link rel="alternate" hreflang="ar" href="${ar}"/><xhtml:link rel="alternate" hreflang="x-default" href="${en}"/>`;
+          return [en, ar].map((url) => `  <url><loc>${url}</loc>${alternates}</url>`);
+        });
 
         return new Response(
-          `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+          `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`,
           {
             headers: {
               "content-type": "application/xml; charset=utf-8",

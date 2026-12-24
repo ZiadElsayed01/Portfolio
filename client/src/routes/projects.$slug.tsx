@@ -9,6 +9,7 @@ import { loadProject } from "@/lib/api/content";
 import { ImagePreviewModal } from "@/features/shared/components/image-preview-modal";
 import { Reveal } from "@/features/shared/components/reveal";
 import { useI18n } from "@/lib/i18n";
+import { dictionaries } from "@/lib/i18n/dictionaries";
 import { absoluteUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/projects/$slug")({
@@ -17,20 +18,26 @@ export const Route = createFileRoute("/projects/$slug")({
     if (!project) throw notFound();
     return { project };
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, match }) => {
+    const locale = match.context.getLocale();
     if (!loaderData) {
       return {
-        meta: [{ title: "Project not found" }, { name: "robots", content: "noindex" }],
+        meta: [
+          { title: dictionaries[locale]["project.missing"] },
+          { name: "robots", content: "noindex" },
+        ],
       };
     }
     const { project } = loaderData;
+    const description = project.description[locale] || project.description.en;
+    const author = locale === "ar" ? "زياد السيد" : "Ziad El-Sayed";
     const image = project.banner ? absoluteUrl(project.banner) : undefined;
     return {
       meta: [
-        { title: `${project.title} — Ziad El-Sayed` },
-        { name: "description", content: project.description.en },
-        { property: "og:title", content: `${project.title} — Ziad El-Sayed` },
-        { property: "og:description", content: project.description.en },
+        { title: `${project.title} — ${author}` },
+        { name: "description", content: description },
+        { property: "og:title", content: `${project.title} — ${author}` },
+        { property: "og:description", content: description },
         { property: "og:type", content: "article" },
         ...(image ? [{ property: "og:image", content: image }] : []),
         {
@@ -38,9 +45,10 @@ export const Route = createFileRoute("/projects/$slug")({
             "@context": "https://schema.org",
             "@type": "CreativeWork",
             name: project.title,
-            description: project.description.en,
+            description,
+            inLanguage: locale,
             keywords: project.technologies.join(", "),
-            author: { "@type": "Person", name: "Ziad El-Sayed" },
+            author: { "@type": "Person", name: author },
             ...(image ? { image } : {}),
           },
         },
