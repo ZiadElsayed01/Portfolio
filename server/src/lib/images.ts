@@ -1,5 +1,6 @@
 import { ImageModel } from "../models/Image.js";
 import { ProjectModel } from "../models/Project.js";
+import { SettingsModel } from "../models/Settings.js";
 
 /** A form left open keeps its new uploads this long before they count as unused. */
 const GRACE_MS = 24 * 60 * 60 * 1000;
@@ -7,8 +8,8 @@ const GRACE_MS = 24 * 60 * 60 * 1000;
 const STORED_IMAGE = /\/api\/images\/([a-f0-9]{24})$/i;
 
 /**
- * Deletes uploads that no project points at: pictures removed from a gallery,
- * deleted projects and forms that were cancelled after uploading.
+ * Deletes uploads that nothing points at: pictures removed from a gallery or the
+ * site content, deleted projects and forms cancelled after uploading.
  */
 export async function pruneUnusedImages(): Promise<void> {
   try {
@@ -16,8 +17,16 @@ export async function pruneUnusedImages(): Promise<void> {
       .select("banner websiteImages dashboardImages")
       .lean()
       .exec();
-    const used = projects
-      .flatMap((p) => [p.banner, ...(p.websiteImages ?? []), ...(p.dashboardImages ?? [])])
+    // The site content holds pictures too, such as the portrait on the home page.
+    const settings = await SettingsModel.find().lean().exec();
+    const used = [
+      ...projects.flatMap((p) => [
+        p.banner,
+        ...(p.websiteImages ?? []),
+        ...(p.dashboardImages ?? []),
+      ]),
+      ...settings.flatMap((s) => Object.values(s.data as object).filter((v) => typeof v === "string")),
+    ]
       .map((url) => STORED_IMAGE.exec(url ?? "")?.[1])
       .filter((id) => id !== undefined);
     await ImageModel.deleteMany({

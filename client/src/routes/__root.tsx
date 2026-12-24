@@ -14,9 +14,11 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { loadSettings } from "@/lib/api/content";
 import { I18nProvider, useI18n } from "@/lib/i18n";
 import { dictionaries, type Locale } from "@/lib/i18n/dictionaries";
 import { localizePath } from "@/lib/i18n/url";
+import { SiteProvider } from "@/lib/site";
 import { absoluteUrl } from "@/lib/seo";
 import { ThemeProvider, themeBootstrapScript } from "@/lib/theme";
 import { Navbar } from "@/features/layout/components/navbar";
@@ -157,6 +159,9 @@ export const Route = createRootRouteWithContext<{
       ],
     };
   },
+  // The editable texts are used on every public page, so they load once here.
+  loader: () => loadSettings(),
+  staleTime: 60_000,
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -196,6 +201,7 @@ function SkipLink() {
 function RootComponent() {
   const { queryClient, getLocale } = Route.useRouteContext();
   const location = useLocation();
+  const settings = Route.useLoaderData();
   const isAdmin = location.pathname === "/admin" || location.pathname.startsWith("/admin/");
 
   return (
@@ -205,15 +211,17 @@ function RootComponent() {
           {isAdmin ? (
             <Outlet />
           ) : (
-            <div className="flex min-h-screen flex-col">
-              <SkipLink />
-              <Navbar />
-              <main id="main" tabIndex={-1} className="flex-1 outline-none">
-                {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-                <Outlet />
-              </main>
-              <Footer />
-            </div>
+            <SiteProvider value={settings}>
+              <div className="flex min-h-screen flex-col">
+                <SkipLink />
+                <Navbar />
+                <main id="main" tabIndex={-1} className="flex-1 outline-none">
+                  {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+                  <Outlet />
+                </main>
+                <Footer />
+              </div>
+            </SiteProvider>
           )}
         </I18nProvider>
       </ThemeProvider>

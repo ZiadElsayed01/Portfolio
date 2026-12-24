@@ -8,6 +8,7 @@ import { Reveal } from "@/features/shared/components/reveal";
 import { SectionHeader } from "@/features/shared/components/section-header";
 import { useI18n } from "@/lib/i18n";
 import { pageMeta } from "@/lib/page-meta";
+import { useSite } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
   head: ({ match }) => ({ meta: pageMeta("about", match.context.getLocale()) }),
@@ -15,28 +16,29 @@ export const Route = createFileRoute("/about")({
 });
 
 function AboutPage() {
-  const { t } = useI18n();
+  const { t, tl } = useI18n();
+  const site = useSite();
 
   return (
     <PageShell>
       <SectionHeader
         eyebrow={t("nav.about")}
         title={t("about.title")}
-        subtitle={t("about.subtitle")}
+        subtitle={tl(site.aboutSubtitle)}
       />
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
         <Reveal>
           <div className="overflow-hidden rounded-[1.5rem] border border-border ember-glow">
             <img
-              src={aboutAsset}
-              srcSet={`${aboutSmallAsset} 480w, ${aboutAsset} 960w`}
+              src={site.aboutImage || aboutAsset}
+              srcSet={site.aboutImage ? undefined : `${aboutSmallAsset} 480w, ${aboutAsset} 960w`}
               sizes="(min-width: 1024px) 460px, calc(100vw - 2.5rem)"
               alt={t("a11y.portrait")}
               fetchPriority="high"
               width={960}
               height={960}
-              className="size-full object-cover"
+              className="aspect-square size-full object-cover"
             />
           </div>
         </Reveal>
@@ -44,12 +46,12 @@ function AboutPage() {
         <div className="space-y-6">
           <Reveal delay={0.05}>
             <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
-              {t("about.p1")}
+              {tl(site.bio1)}
             </p>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
-              {t("about.p2")}
+              {tl(site.bio2)}
             </p>
           </Reveal>
 
@@ -59,11 +61,15 @@ function AboutPage() {
                 <GraduationCap className="size-4" />
                 {t("about.education")}
               </span>
-              <h2 className="mt-3 font-display text-xl font-bold">{t("about.degree")}</h2>
-              <p className="mt-1 text-sm text-muted-foreground">{t("about.school")}</p>
+              <h2 className="mt-3 font-display text-xl font-bold">{tl(site.degree)}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{tl(site.school)}</p>
               <div className="mt-4 flex flex-wrap gap-3 text-xs text-muted-foreground">
-                <span className="rounded-full bg-muted px-3 py-1">{t("about.period")}</span>
-                <span className="rounded-full bg-muted px-3 py-1">{t("about.cgpa")}</span>
+                {tl(site.studyPeriod) ? (
+                  <span className="rounded-full bg-muted px-3 py-1">{tl(site.studyPeriod)}</span>
+                ) : null}
+                {tl(site.gpa) ? (
+                  <span className="rounded-full bg-muted px-3 py-1">{tl(site.gpa)}</span>
+                ) : null}
               </div>
             </div>
           </Reveal>

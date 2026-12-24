@@ -9,6 +9,7 @@ import {
   Mail,
   Menu,
   Moon,
+  PanelsTopLeft,
   Sparkles,
   Sun,
 } from "lucide-react";
@@ -30,6 +31,7 @@ import { useTheme } from "@/lib/theme";
 
 const navItems = [
   { to: "/admin", label: "Overview", icon: LayoutDashboard },
+  { to: "/admin/content", label: "Site content", icon: PanelsTopLeft },
   { to: "/admin/projects", label: "Projects", icon: FolderKanban },
   { to: "/admin/skills", label: "Skills", icon: Sparkles },
   { to: "/admin/experience", label: "Experience", icon: BriefcaseBusiness },

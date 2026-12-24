@@ -12,7 +12,6 @@ import {
 import aboutAsset from "@/assets/about.webp";
 import aboutSmallAsset from "@/assets/about-480.webp";
 import { Button } from "@/components/ui/button";
-import { contactInfo } from "@/features/contact/data";
 import type { ExperienceItem } from "@/features/experience/data";
 import { ProjectCard } from "@/features/projects/components/project-card";
 import type { Project } from "@/features/projects/data";
@@ -21,6 +20,8 @@ import { Reveal } from "@/features/shared/components/reveal";
 import { SectionHeader } from "@/features/shared/components/section-header";
 import type { SkillGroup } from "@/features/skills/data";
 import { useI18n } from "@/lib/i18n";
+import { useSite } from "@/lib/site";
+import { whatsappUrl } from "@/lib/site/settings";
 
 export function HomeSections({
   projects,
@@ -32,6 +33,7 @@ export function HomeSections({
   experience: ExperienceItem[];
 }) {
   const { t, tl } = useI18n();
+  const site = useSite();
 
   const featuredProjects = projects.filter((project) => project.featured);
 
@@ -39,22 +41,22 @@ export function HomeSections({
     {
       icon: Mail,
       label: t("contact.email"),
-      value: contactInfo.email,
-      href: `mailto:${contactInfo.email}`,
+      value: site.email,
+      href: `mailto:${site.email}`,
     },
     {
       icon: MessageCircle,
       label: t("contact.phone"),
-      value: contactInfo.phone,
-      href: contactInfo.whatsapp,
+      value: site.phone,
+      href: whatsappUrl(site.phone),
       whatsapp: true,
     },
     {
       icon: MapPin,
       label: t("contact.location"),
-      value: t("contact.locationValue"),
+      value: tl(site.location),
     },
-  ];
+  ].filter((detail) => detail.value);
 
   return (
     <div className="space-y-0">
@@ -66,22 +68,22 @@ export function HomeSections({
           as="h2"
           eyebrow={t("nav.about")}
           title={t("about.title")}
-          subtitle={t("about.subtitle")}
+          subtitle={tl(site.aboutSubtitle)}
         />
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
           <Reveal>
             <div className="overflow-hidden rounded-[1.5rem] border border-border ember-glow">
               <img
-                src={aboutAsset}
-                srcSet={`${aboutSmallAsset} 480w, ${aboutAsset} 960w`}
+                src={site.aboutImage || aboutAsset}
+                srcSet={site.aboutImage ? undefined : `${aboutSmallAsset} 480w, ${aboutAsset} 960w`}
                 sizes="(min-width: 1024px) 460px, calc(100vw - 2.5rem)"
                 alt={t("a11y.portrait")}
                 loading="lazy"
                 decoding="async"
                 width={960}
                 height={960}
-                className="size-full object-cover"
+                className="aspect-square size-full object-cover"
               />
             </div>
           </Reveal>
@@ -89,12 +91,12 @@ export function HomeSections({
           <div className="space-y-4">
             <Reveal delay={0.05}>
               <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
-                {t("about.p1")}
+                {tl(site.bio1)}
               </p>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
-                {t("about.p2")}
+                {tl(site.bio2)}
               </p>
             </Reveal>
 
@@ -104,11 +106,15 @@ export function HomeSections({
                   <GraduationCap className="size-4" />
                   {t("about.education")}
                 </span>
-                <h3 className="mt-3 font-display text-xl font-bold">{t("about.degree")}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{t("about.school")}</p>
+                <h3 className="mt-3 font-display text-xl font-bold">{tl(site.degree)}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{tl(site.school)}</p>
                 <div className="mt-4 flex flex-wrap gap-3 text-xs text-muted-foreground">
-                  <span className="rounded-full bg-muted px-3 py-1">{t("about.period")}</span>
-                  <span className="rounded-full bg-muted px-3 py-1">{t("about.cgpa")}</span>
+                  {tl(site.studyPeriod) ? (
+                    <span className="rounded-full bg-muted px-3 py-1">{tl(site.studyPeriod)}</span>
+                  ) : null}
+                  {tl(site.gpa) ? (
+                    <span className="rounded-full bg-muted px-3 py-1">{tl(site.gpa)}</span>
+                  ) : null}
                 </div>
               </div>
             </Reveal>
@@ -275,28 +281,32 @@ export function HomeSections({
                 {t("contact.outro")}
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Button
-                  asChild
-                  variant="outline"
-                  className="rounded-full border-[#24292f] text-[#24292f] hover:bg-[#24292f] hover:text-white dark:bg-[#24292f] dark:text-white dark:border-transparent"
-                >
-                  <a href={contactInfo.github} target="_blank" rel="noreferrer">
-                    <Github className="size-4" />
-                    GitHub
-                  </a>
-                </Button>
-                <Button
-                  asChild
-                  variant="outline"
-                  className="rounded-full border-[#006699] text-[#006699] hover:bg-[#0077b5] hover:text-white dark:bg-[#0077b5] dark:text-white dark:border-transparent"
-                >
-                  <a href={contactInfo.linkedin} target="_blank" rel="noreferrer">
-                    <Linkedin className="size-4" />
-                    LinkedIn
-                  </a>
-                </Button>
+                {site.github ? (
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="rounded-full border-[#24292f] text-[#24292f] hover:bg-[#24292f] hover:text-white dark:bg-[#24292f] dark:text-white dark:border-transparent"
+                  >
+                    <a href={site.github} target="_blank" rel="noreferrer">
+                      <Github className="size-4" />
+                      GitHub
+                    </a>
+                  </Button>
+                ) : null}
+                {site.linkedin ? (
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="rounded-full border-[#006699] text-[#006699] hover:bg-[#0077b5] hover:text-white dark:bg-[#0077b5] dark:text-white dark:border-transparent"
+                  >
+                    <a href={site.linkedin} target="_blank" rel="noreferrer">
+                      <Linkedin className="size-4" />
+                      LinkedIn
+                    </a>
+                  </Button>
+                ) : null}
                 <Button asChild className="rounded-full">
-                  <a href={`mailto:${contactInfo.email}`}>
+                  <a href={`mailto:${site.email}`}>
                     <Mail className="size-4" />
                     {t("contact.sendEmail")}
                   </a>

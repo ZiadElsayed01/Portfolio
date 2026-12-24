@@ -5,12 +5,18 @@ import { HomeSections } from "@/features/home/components/home-sections";
 import { loadExperience, loadProjects, loadSkills } from "@/lib/api/content";
 import { pageMeta } from "@/lib/page-meta";
 import { personSchema } from "@/lib/seo";
+import { defaultSettings, type SiteSettings } from "@/lib/site/settings";
 
 export const Route = createFileRoute("/")({
-  head: ({ match }) => ({
+  // The first match is the root route, which loaded the site content.
+  head: ({ match, matches }) => ({
     meta: [
       ...pageMeta("home", match.context.getLocale()),
-      { "script:ld+json": personSchema() } as React.JSX.IntrinsicElements["meta"],
+      {
+        "script:ld+json": personSchema(
+          (matches[0]?.loaderData as SiteSettings | undefined) ?? defaultSettings,
+        ),
+      } as React.JSX.IntrinsicElements["meta"],
     ],
   }),
   loader: async () => {
