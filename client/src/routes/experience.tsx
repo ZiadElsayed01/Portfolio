@@ -41,7 +41,10 @@ function ExperiencePage() {
       <ol className="mt-12 space-y-5 border-s border-border ps-6 md:ps-10">
         {experiences.map((item, index) => (
           <li key={item.id} className="relative">
-            <span className="absolute inset-s-[-1.9rem] top-7 size-3 rounded-full bg-primary ring-4 ring-background md:inset-s-[-2.9rem]" />
+            <span
+              className="absolute inset-s-[-1.9rem] top-7 size-3 rounded-full bg-primary ring-4 ring-background md:inset-s-[-2.9rem]"
+              aria-hidden
+            />
             <Reveal delay={index * 0.05}>
               <article className="surface-panel p-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">

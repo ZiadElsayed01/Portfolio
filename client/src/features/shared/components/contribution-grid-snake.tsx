@@ -1,6 +1,11 @@
-import { Github, Sparkles } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
+
+const SNAKE_URL =
+  "https://raw.githubusercontent.com/ZiadElsayed01/ZiadElsayed01/output/github-contribution-grid-snake";
 
 export function ContributionGridSnake() {
+  const { t } = useI18n();
+
   return (
     <div className="relative overflow-hidden rounded-3xl border border-border bg-card">
       {/* Top decoration */}
@@ -14,7 +19,7 @@ export function ContributionGridSnake() {
         {/* Label */}
         <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
           <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-          Live GitHub Activity
+          {t("github.live")}
         </div>
 
         {/* Snake */}
@@ -29,23 +34,24 @@ export function ContributionGridSnake() {
             <div className="absolute -left-1/2 top-0 h-full w-1/3 -skew-x-12 bg-linear-to-r from-transparent via-white/30 to-transparent opacity-0 transition-all duration-1000 group-hover:left-[140%] group-hover:opacity-100 dark:via-white/10" />
           </div>
 
-          <picture className="relative z-10 block p-3">
-            <source
-              media="(prefers-color-scheme: dark)"
-              srcSet="https://raw.githubusercontent.com/ZiadElsayed01/ZiadElsayed01/output/github-contribution-grid-snake-dark.svg"
-            />
-
-            <source
-              media="(prefers-color-scheme: light)"
-              srcSet="https://raw.githubusercontent.com/ZiadElsayed01/ZiadElsayed01/output/github-contribution-grid-snake.svg"
-            />
-
-            <img
-              src="https://raw.githubusercontent.com/ZiadElsayed01/ZiadElsayed01/output/github-contribution-grid-snake.svg"
-              alt="GitHub Contribution Snake"
-              className="w-full transition-transform duration-500 group-hover:scale-[1.015]"
-            />
-          </picture>
+          <div className="relative z-10 p-3">
+            {/* Two images, so it follows the site's theme toggle, not the system one. */}
+            {[
+              { src: `${SNAKE_URL}.svg`, theme: "dark:hidden" },
+              { src: `${SNAKE_URL}-dark.svg`, theme: "hidden dark:block" },
+            ].map((image) => (
+              <img
+                key={image.src}
+                src={image.src}
+                alt={t("github.alt")}
+                loading="lazy"
+                decoding="async"
+                width={880}
+                height={192}
+                className={`h-auto w-full transition-transform duration-500 group-hover:scale-[1.015] ${image.theme}`}
+              />
+            ))}
+          </div>
 
           {/* Bottom fade */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-background/70 to-transparent" />

@@ -9,7 +9,10 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
-    defaultPreloadStaleTime: 0,
+    // Fetch the next page's data on hover or focus, and reuse it for a short while.
+    defaultPreload: "intent",
+    defaultStaleTime: 30_000,
+    defaultPreloadStaleTime: 30_000,
   });
 
   return router;

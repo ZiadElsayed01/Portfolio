@@ -17,7 +17,9 @@ const ThemeContext = createContext<ThemeValue | null>(null);
 export const themeBootstrapScript = `(function(){try{var s=localStorage.getItem("${STORAGE_KEY}");var d=s?s==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d);}catch(e){}})();`;
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("light");
+  // Unknown until the browser is read, so the class set before hydration stays.
+  const [resolvedTheme, setThemeState] = useState<Theme>();
+  const theme = resolvedTheme ?? "light";
 
   useEffect(() => {
     const stored = window.localStorage.getItem(STORAGE_KEY);
@@ -31,8 +33,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-  }, [theme]);
+    if (!resolvedTheme) return;
+    document.documentElement.classList.toggle("dark", resolvedTheme === "dark");
+  }, [resolvedTheme]);
 
   const setTheme = useCallback((next: Theme) => {
     setThemeState(next);

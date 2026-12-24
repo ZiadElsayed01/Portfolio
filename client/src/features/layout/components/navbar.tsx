@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { LanguageToggle, ThemeToggle } from "./toggles";
 import { useI18n } from "@/lib/i18n";
@@ -19,10 +19,27 @@ export function Navbar() {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
 
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
+
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
-      <nav className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 md:px-8">
-        <Link to="/" className="group flex items-center gap-2" onClick={() => setOpen(false)}>
+      <nav
+        aria-label={t("a11y.mainNav")}
+        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 md:px-8"
+      >
+        <Link
+          to="/"
+          className="group flex items-center gap-2"
+          aria-label={t("nav.brand")}
+          onClick={() => setOpen(false)}
+        >
           <span className="grid size-10 place-items-center rounded-md bg-primary font-display text-lg font-extrabold text-primary-foreground">
             Z
           </span>
@@ -55,6 +72,7 @@ export function Navbar() {
             onClick={() => setOpen((value) => !value)}
             aria-label={t("nav.menu")}
             aria-expanded={open}
+            aria-controls="mobile-menu"
             className="grid size-9 place-items-center rounded-full border border-border lg:hidden"
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
@@ -63,7 +81,7 @@ export function Navbar() {
       </nav>
 
       {open ? (
-        <ul className="border-t border-border bg-background px-5 pb-4 lg:hidden">
+        <ul id="mobile-menu" className="border-t border-border bg-background px-5 pb-4 lg:hidden">
           {links.map((link) => (
             <li key={link.to}>
               <Link

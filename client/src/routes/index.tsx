@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/features/home/components/hero";
 import { HomeSections } from "@/features/home/components/home-sections";
 import { loadExperience, loadProjects, loadSkills } from "@/lib/api/content";
+import { personSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/")({
         property: "og:description",
         content: "React and Next.js developer building responsive, scalable web applications.",
       },
+      { "script:ld+json": personSchema() },
     ],
   }),
   loader: async () => {
@@ -36,7 +38,7 @@ function HomePage() {
 
   return (
     <>
-      <Hero />
+      <Hero projectCount={projects.length} />
       <HomeSections projects={projects} skills={skills} experience={experience} />
     </>
   );

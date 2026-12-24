@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { GraduationCap } from "lucide-react";
 
-import aboutAsset from "@/assets/about.png";
+import aboutAsset from "@/assets/about.webp";
+import aboutSmallAsset from "@/assets/about-480.webp";
 import { PageShell } from "@/features/shared/components/page-shell";
 import { Reveal } from "@/features/shared/components/reveal";
 import { SectionHeader } from "@/features/shared/components/section-header";
@@ -42,10 +43,12 @@ function AboutPage() {
           <div className="overflow-hidden rounded-[1.5rem] border border-border ember-glow">
             <img
               src={aboutAsset}
-              alt="Portrait of Ziad El-Sayed"
-              loading="lazy"
-              width={1024}
-              height={1024}
+              srcSet={`${aboutSmallAsset} 480w, ${aboutAsset} 960w`}
+              sizes="(min-width: 1024px) 460px, calc(100vw - 2.5rem)"
+              alt={t("a11y.portrait")}
+              fetchPriority="high"
+              width={960}
+              height={960}
               className="size-full object-cover"
             />
           </div>

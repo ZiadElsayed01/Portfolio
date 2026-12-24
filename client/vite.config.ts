@@ -6,7 +6,19 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// On Vercel, canonical and social URLs use the production domain unless
+// VITE_SITE_URL says otherwise.
+const vercelDomain = process.env["VERCEL_PROJECT_PRODUCTION_URL"];
+const siteUrlFromVercel = !process.env["VITE_SITE_URL"] && vercelDomain;
+
 export default defineConfig({
+  ...(siteUrlFromVercel
+    ? {
+        vite: {
+          define: { "import.meta.env.VITE_SITE_URL": JSON.stringify(`https://${vercelDomain}`) },
+        },
+      }
+    : {}),
   nitro: {
     preset: "vercel",
   },

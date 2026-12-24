@@ -5,7 +5,7 @@ import { experiences as staticExperience } from "@/features/experience/data";
 import { projects as staticProjects } from "@/features/projects/data";
 import { skillGroups as staticSkills } from "@/features/skills/data";
 
-import { api, isApiConfigured } from "./client";
+import { api, ApiError, isApiConfigured } from "./client";
 import type { ApiExperience, ApiProject, ApiSkillGroup } from "./types";
 
 // Static images live in the frontend bundle (Vite hashed asset URLs), so the
@@ -19,10 +19,12 @@ function toProject(p: ApiProject): Project {
     year: p.year,
     description: p.description,
     longDescription: p.longDescription,
-    technologies: p.technologies?.length ? p.technologies : fallback?.technologies ?? [],
+    technologies: p.technologies?.length ? p.technologies : (fallback?.technologies ?? []),
     banner: p.banner || fallback?.banner || "",
-    dashboardImages: p.dashboardImages?.length ? p.dashboardImages : fallback?.dashboardImages ?? [],
-    websiteImages: p.websiteImages?.length ? p.websiteImages : fallback?.websiteImages ?? [],
+    dashboardImages: p.dashboardImages?.length
+      ? p.dashboardImages
+      : (fallback?.dashboardImages ?? []),
+    websiteImages: p.websiteImages?.length ? p.websiteImages : (fallback?.websiteImages ?? []),
     demo: p.demo,
     dashboard: p.dashboard,
     github: p.github,
@@ -49,10 +51,19 @@ function toExperience(e: ApiExperience): ExperienceItem {
   };
 }
 
+/** Stops a slow or sleeping API from holding up the whole page. */
+function withTimeout<T>(request: Promise<T>, ms = 8000): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error("The API took too long to answer.")), ms);
+  });
+  return Promise.race([request, timeout]).finally(() => clearTimeout(timer));
+}
+
 export async function loadProjects(): Promise<Project[]> {
   if (!isApiConfigured) return staticProjects;
   try {
-    return (await api.getProjects()).map(toProject);
+    return (await withTimeout(api.getProjects())).map(toProject);
   } catch {
     return staticProjects;
   }
@@ -62,8 +73,10 @@ export async function loadProject(slug: string): Promise<Project | undefined> {
   const fallback = staticProjects.find((project) => project.slug === slug);
   if (!isApiConfigured) return fallback;
   try {
-    return toProject(await api.getProject(slug));
-  } catch {
+    return toProject(await withTimeout(api.getProject(slug)));
+  } catch (error) {
+    // The API answered that there is no such project, so do not show the bundled copy.
+    if (error instanceof ApiError && error.status === 404) return undefined;
     return fallback;
   }
 }
@@ -71,7 +84,7 @@ export async function loadProject(slug: string): Promise<Project | undefined> {
 export async function loadSkills(): Promise<SkillGroup[]> {
   if (!isApiConfigured) return staticSkills;
   try {
-    const groups = await api.getSkills();
+    const groups = await withTimeout(api.getSkills());
     return groups.length ? groups.map(toSkill) : staticSkills;
   } catch {
     return staticSkills;
@@ -81,7 +94,7 @@ export async function loadSkills(): Promise<SkillGroup[]> {
 export async function loadExperience(): Promise<ExperienceItem[]> {
   if (!isApiConfigured) return staticExperience;
   try {
-    const items = await api.getExperience();
+    const items = await withTimeout(api.getExperience());
     return items.length ? items.map(toExperience) : staticExperience;
   } catch {
     return staticExperience;
