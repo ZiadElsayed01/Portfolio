@@ -58,7 +58,7 @@ router.put(
       return;
     }
     const updated = await ExperienceModel.findByIdAndUpdate(req.params.id, parsed.data, {
-      new: true,
+      returnDocument: "after",
     }).exec();
     if (!updated) {
       res.status(404).json({ error: "Experience not found" });
