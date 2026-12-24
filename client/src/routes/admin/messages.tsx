@@ -1,9 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Mail, MailOpen, Trash2 } from "lucide-react";
+import { Mail, MailOpen, Reply } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { EmptyState, panelClass, QueryList } from "@/features/admin/components/admin-states";
 import { AdminPageHeader } from "@/features/admin/components/admin-ui";
+import { DeleteButton } from "@/features/admin/components/delete-button";
+import { formatDate } from "@/features/admin/format";
 import { api } from "@/lib/api/client";
 import type { ApiMessage } from "@/lib/api/types";
 
@@ -11,98 +16,103 @@ export const Route = createFileRoute("/admin/messages")({
   component: AdminMessages,
 });
 
-function formatDate(value: string) {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleString("en-GB", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
-
 function AdminMessages() {
   const queryClient = useQueryClient();
   const messages = useQuery({ queryKey: ["messages"], queryFn: api.getMessages });
+  const [unreadOnly, setUnreadOnly] = useState(false);
+  const unread = messages.data?.filter((message) => !message.read).length ?? 0;
 
   const toggleRead = useMutation({
-    mutationFn: (message: ApiMessage) =>
-      api.updateMessage(message.id, { read: !message.read }),
-    onSuccess: () => void queryClient.invalidateQueries({ queryKey: ["messages"] }),
-  });
-
-  const remove = useMutation({
-    mutationFn: (id: string) => api.deleteMessage(id),
-    onSuccess: () => void queryClient.invalidateQueries({ queryKey: ["messages"] }),
+    mutationFn: (message: ApiMessage) => api.updateMessage(message._id, { read: !message.read }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["messages"] }),
+    onError: (error) => toast.error(`Could not update the message. ${error.message}`),
   });
 
   return (
     <>
       <AdminPageHeader title="Messages" description="Enquiries sent from your contact form." />
 
-      <div className="space-y-3">
-        {messages.isLoading ? (
-          <p className="text-sm text-muted-foreground">Loading…</p>
-        ) : messages.isError ? (
-          <p className="text-sm text-destructive">Could not load messages.</p>
-        ) : messages.data && messages.data.length > 0 ? (
-          messages.data.map((message) => (
-            <div
-              key={message._id}
-              className={
-                "surface-panel p-4 " + (message.read ? "" : "border-primary/40 bg-primary/5")
-              }
-            >
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="flex items-center gap-2 font-medium">
-                    {message.read ? (
-                      <MailOpen className="size-4 text-muted-foreground" />
-                    ) : (
-                      <Mail className="size-4 text-primary" />
-                    )}
-                    {message.name}
-                  </p>
-                  <a
-                    href={`mailto:${message.email}`}
-                    className="mt-0.5 block text-xs text-primary hover:underline"
-                  >
-                    {message.email}
-                  </a>
-                </div>
-                <div className="flex items-center gap-1">
-                  <span className="me-2 text-xs text-muted-foreground">
-                    {formatDate(message.createdAt)}
-                  </span>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => toggleRead.mutate(message)}
-                  >
-                    {message.read ? "Mark unread" : "Mark read"}
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => {
-                      if (confirm("Delete this message?")) remove.mutate(message._id);
-                    }}
-                  >
-                    <Trash2 className="size-4 text-destructive" />
-                  </Button>
-                </div>
-              </div>
-              <p className="mt-3 text-sm whitespace-pre-wrap text-muted-foreground">
-                {message.message}
-              </p>
-            </div>
-          ))
-        ) : (
-          <p className="text-sm text-muted-foreground">No messages yet.</p>
-        )}
+      <div className="mb-4 flex gap-2" role="group" aria-label="Filter messages">
+        {[false, true].map((value) => (
+          <Button
+            key={String(value)}
+            variant={unreadOnly === value ? "default" : "outline"}
+            size="sm"
+            className="h-9 rounded-full px-4"
+            aria-pressed={unreadOnly === value}
+            onClick={() => setUnreadOnly(value)}
+          >
+            {value ? `Unread (${unread})` : "All"}
+          </Button>
+        ))}
       </div>
+
+      <QueryList
+        query={messages}
+        what="messages"
+        empty={{ title: "No messages yet", hint: "Messages from your contact form land here." }}
+      >
+        {(all) => {
+          const shown = unreadOnly ? all.filter((message) => !message.read) : all;
+          if (shown.length === 0) {
+            return <EmptyState title="All caught up" hint="You have no unread messages." />;
+          }
+          return (
+            <ul className={`${panelClass} divide-y divide-border/40`}>
+              {shown.map((message) => (
+                <li key={message._id} className={message.read ? "p-4" : "bg-primary/5 p-4"}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                    <h2 className={`text-sm ${message.read ? "font-medium" : "font-bold"}`}>
+                      {message.read ? null : (
+                        <>
+                          <span
+                            aria-hidden
+                            className="me-2 inline-block size-2 rounded-full bg-primary"
+                          />
+                          <span className="sr-only">Unread: </span>
+                        </>
+                      )}
+                      {message.name}
+                    </h2>
+                    <time dateTime={message.createdAt} className="text-xs text-muted-foreground">
+                      {formatDate(message.createdAt)}
+                    </time>
+                  </div>
+                  <p className="text-xs break-all text-muted-foreground">{message.email}</p>
+                  <p dir="auto" className="mt-3 text-sm break-words whitespace-pre-wrap">
+                    {message.message}
+                  </p>
+                  <div className="mt-3 flex items-center gap-1">
+                    <Button asChild variant="outline" size="sm" className="h-9">
+                      <a href={`mailto:${message.email}`}>
+                        <Reply aria-hidden />
+                        Reply
+                      </a>
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="h-9"
+                      onClick={() => toggleRead.mutate(message)}
+                      disabled={toggleRead.isPending}
+                    >
+                      {message.read ? <Mail aria-hidden /> : <MailOpen aria-hidden />}
+                      {message.read ? "Mark unread" : "Mark read"}
+                    </Button>
+                    <div className="ms-auto">
+                      <DeleteButton
+                        name={`message from ${message.name}`}
+                        queryKey="messages"
+                        onDelete={() => api.deleteMessage(message._id)}
+                      />
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          );
+        }}
+      </QueryList>
     </>
   );
 }

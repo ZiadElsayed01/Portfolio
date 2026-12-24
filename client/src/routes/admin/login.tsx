@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { AdminLoading } from "@/features/admin/components/admin-states";
 import { isApiConfigured } from "@/lib/api/client";
 import { useAuth } from "@/lib/auth";
 
@@ -40,8 +41,15 @@ function LoginPage() {
     }
   }
 
+  // A signed-in visitor is redirected, so don't flash the form at them.
+  if (status !== "anonymous") return <AdminLoading label="Checking your session…" />;
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted/40 px-4">
+    <main
+      dir="ltr"
+      lang="en"
+      className="flex min-h-dvh items-center justify-center bg-muted/40 px-4"
+    >
       <div className="w-full max-w-sm rounded-2xl border border-border bg-background p-8 shadow-sm">
         <div className="flex flex-col items-center text-center">
           <span className="grid size-12 place-items-center rounded-xl bg-primary font-display text-xl font-extrabold text-primary-foreground">
@@ -83,7 +91,11 @@ function LoginPage() {
             />
           </div>
 
-          {error ? <p className="text-sm text-destructive">{error}</p> : null}
+          {error ? (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          ) : null}
 
           <Button type="submit" className="w-full rounded-full" disabled={submitting}>
             <Lock className="size-4" />
@@ -91,6 +103,6 @@ function LoginPage() {
           </Button>
         </form>
       </div>
-    </div>
+    </main>
   );
 }
