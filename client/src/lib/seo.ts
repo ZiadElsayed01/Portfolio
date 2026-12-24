@@ -12,9 +12,13 @@ export function absoluteUrl(path: string): string | undefined {
   return SITE_URL ? `${SITE_URL}${path}` : undefined;
 }
 
-/** Tells Google Search Console the site is yours. Set it where the site is deployed. */
+/**
+ * Tells Google Search Console the site is yours. The value is public: it is in every page.
+ * VITE_GOOGLE_SITE_VERIFICATION replaces it, for a copy of the site owned by someone else.
+ */
 export const GOOGLE_SITE_VERIFICATION =
-  (import.meta.env["VITE_GOOGLE_SITE_VERIFICATION"] as string | undefined)?.trim() ?? "";
+  (import.meta.env["VITE_GOOGLE_SITE_VERIFICATION"] as string | undefined)?.trim() ||
+  "544WNnuxefHv3TOST2l0rSwDrw1SNH0cEaHIgwsL538";
 
 /** The name Google shows above a result, instead of the bare domain. */
 export function websiteSchema(site: SiteSettings) {
