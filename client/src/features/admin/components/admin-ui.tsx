@@ -1,11 +1,13 @@
-import { Loader2 } from "lucide-react";
-import { useEffect, useId } from "react";
+import { useBlocker } from "@tanstack/react-router";
+import { Loader2, Undo2 } from "lucide-react";
+import { useEffect, useId, useState } from "react";
 import type { ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { ConfirmDialog } from "@/features/admin/components/confirm-dialog";
 import { panelClass } from "@/features/admin/components/admin-states";
 
 export function AdminPageHeader({
@@ -117,27 +119,61 @@ export function FormActions({
   onCancel,
   saving,
   saveLabel = "Save",
+  dirty = false,
 }: {
   onSave: () => void;
   onCancel: () => void;
   saving?: boolean;
   saveLabel?: string;
+  /** Something was changed and not saved, so leaving asks first. */
+  dirty?: boolean;
 }) {
+  const [cancelling, setCancelling] = useState(false);
+  const leaving = useBlocker({
+    // Signing out has asked already, and the same page keeps the form as it is.
+    shouldBlockFn: ({ current, next }) =>
+      dirty && next.pathname !== current.pathname && next.pathname !== "/admin/login",
+    enableBeforeUnload: () => dirty,
+    withResolver: true,
+  });
+
   return (
-    <div className="sticky bottom-0 -mx-4 -mb-4 flex items-center gap-2 rounded-b-xl border-t border-border/50 bg-card px-4 py-3 sm:-mx-6 sm:-mb-6 sm:px-6">
-      <Button type="button" onClick={onSave} disabled={saving} className="rounded-full px-5">
-        {saving ? <Loader2 className="motion-safe:animate-spin" aria-hidden /> : null}
-        {saving ? "Saving…" : saveLabel}
-      </Button>
-      <Button
-        type="button"
-        variant="outline"
-        onClick={onCancel}
-        disabled={saving}
-        className="rounded-full px-5"
-      >
-        Cancel
-      </Button>
+    // The bar draws the panel's bottom edge and the page gap under it, so a form that is
+    // still scrolled halfway looks as finished as one at its end. The negative margins
+    // cover the panel's padding and border, and reach into the page's padding below.
+    <div className="sticky bottom-0 -mx-[calc(1rem+1px)] -mb-[calc(1.75rem+1px)] bg-background sm:-mx-[calc(1.5rem+1px)] sm:-mb-[calc(2.25rem+1px)] md:-mb-[calc(2.5rem+1px)]">
+      {/* The page's own colour, as the dashboard shell paints it. */}
+      <div className="bg-muted/40 pb-3 md:pb-4">
+        <div className="flex items-center gap-2 rounded-b-xl border border-border/50 bg-card px-4 py-3 sm:px-6">
+          <Button type="button" onClick={onSave} disabled={saving} className="rounded-full px-5">
+            {saving ? <Loader2 className="motion-safe:animate-spin" aria-hidden /> : null}
+            {saving ? "Saving…" : saveLabel}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => (dirty ? setCancelling(true) : onCancel())}
+            disabled={saving}
+            className="rounded-full px-5"
+          >
+            Cancel
+          </Button>
+        </div>
+      </div>
+      <ConfirmDialog
+        open={cancelling || leaving.status === "blocked"}
+        onOpenChange={(open) => {
+          if (open) return;
+          setCancelling(false);
+          leaving.reset?.();
+        }}
+        icon={Undo2}
+        title="Discard your changes?"
+        description="What you changed here has not been saved."
+        confirmLabel="Discard"
+        cancelLabel="Keep editing"
+        onConfirm={() => (leaving.status === "blocked" ? leaving.proceed() : onCancel())}
+      />
     </div>
   );
 }

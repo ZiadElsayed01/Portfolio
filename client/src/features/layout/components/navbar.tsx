@@ -34,7 +34,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
       <nav
         aria-label={t("a11y.mainNav")}
-        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 md:px-8"
+        className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 md:px-6"
       >
         <Link
           to="/"

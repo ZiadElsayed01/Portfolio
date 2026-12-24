@@ -2,13 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Mail, MailOpen, Reply } from "lucide-react";
 import { useState } from "react";
-import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { EmptyState, panelClass, QueryList } from "@/features/admin/components/admin-states";
 import { AdminPageHeader } from "@/features/admin/components/admin-ui";
 import { DeleteButton } from "@/features/admin/components/delete-button";
 import { formatDate } from "@/features/admin/format";
+import { notify } from "@/features/admin/notify";
 import { api } from "@/lib/api/client";
 import type { ApiMessage } from "@/lib/api/types";
 
@@ -24,8 +24,11 @@ function AdminMessages() {
 
   const toggleRead = useMutation({
     mutationFn: (message: ApiMessage) => api.updateMessage(message._id, { read: !message.read }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["messages"] }),
-    onError: (error) => toast.error(`Could not update the message. ${error.message}`),
+    onSuccess: (_, message) => {
+      notify.success(message.read ? "Marked as unread" : "Marked as read", message.name);
+      return queryClient.invalidateQueries({ queryKey: ["messages"] });
+    },
+    onError: (error) => notify.error("Could not update the message", error.message),
   });
 
   return (

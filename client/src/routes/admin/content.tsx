@@ -13,6 +13,7 @@ import {
   TextField,
 } from "@/features/admin/components/admin-ui";
 import { ImageField } from "@/features/admin/components/image-fields";
+import { notify } from "@/features/admin/notify";
 import { api } from "@/lib/api/client";
 import { UPLOAD_KEY } from "@/lib/image-upload";
 import { withDefaults, type SiteSettings } from "@/lib/site/settings";
@@ -58,16 +59,19 @@ function AdminContent() {
   const uploading = useIsMutating({ mutationKey: UPLOAD_KEY }) > 0;
   const [draft, setDraft] = useState<SiteSettings | null>(null);
   const [error, setError] = useState("");
-  const [done, setDone] = useState(false);
 
   const save = useMutation({
     mutationFn: api.saveSettings,
     onSuccess: (saved) => {
       queryClient.setQueryData(["settings"], saved);
       setDraft(null);
-      setDone(true);
+      notify.success("Site content saved", "Reload the site to see it.");
     },
-    onError: (err) => setError(err instanceof Error ? err.message : "Could not save."),
+    onError: (err) => {
+      const message = err instanceof Error ? err.message : "Could not save.";
+      setError(message);
+      notify.error("Not saved", message);
+    },
   });
 
   const header = (
@@ -95,7 +99,6 @@ function AdminContent() {
   const form = draft ?? saved;
 
   function update(patch: Partial<SiteSettings>) {
-    setDone(false);
     setDraft((current) => ({ ...(current ?? saved), ...patch }));
   }
 
@@ -236,9 +239,6 @@ function AdminContent() {
             {error}
           </p>
         ) : null}
-        <p aria-live="polite" className="text-sm text-muted-foreground">
-          {done ? "Saved. Reload the site to see it." : ""}
-        </p>
         <FormActions
           onSave={submit}
           onCancel={() => {
@@ -246,6 +246,7 @@ function AdminContent() {
             setError("");
           }}
           saving={save.isPending}
+          dirty={draft !== null && JSON.stringify(draft) !== JSON.stringify(saved)}
         />
       </FormPanel>
     </>

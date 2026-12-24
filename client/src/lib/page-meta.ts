@@ -50,7 +50,7 @@ const PAGES = {
     en: {
       title: "Projects — Ziad El-Sayed",
       description:
-        "Selected frontend projects: Cure doctor booking, SavvyHost dashboard, MIS web application, Fresh Cart e-commerce and more.",
+        "Selected frontend projects: a school management system, a medical system, an exam app, the MIS web application, FreshCart e-commerce and more.",
       summary: "A showcase of recent React, Next.js and TypeScript work.",
     },
     ar: {
@@ -97,5 +97,9 @@ export function pageMeta(page: keyof typeof PAGES, locale: Locale) {
     { name: "description", content: description },
     { property: "og:title", content: title },
     { property: "og:description", content: summary },
+    // The size of public/og-image.jpg, so the first share already shows the card.
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: title },
   ];
 }

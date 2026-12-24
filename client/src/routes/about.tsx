@@ -3,6 +3,7 @@ import { GraduationCap } from "lucide-react";
 
 import aboutAsset from "@/assets/about.webp";
 import aboutSmallAsset from "@/assets/about-480.webp";
+import aboutMediumAsset from "@/assets/about-720.webp";
 import { PageShell } from "@/features/shared/components/page-shell";
 import { Reveal } from "@/features/shared/components/reveal";
 import { SectionHeader } from "@/features/shared/components/section-header";
@@ -32,8 +33,12 @@ function AboutPage() {
           <div className="overflow-hidden rounded-[1.5rem] border border-border ember-glow">
             <img
               src={site.aboutImage || aboutAsset}
-              srcSet={site.aboutImage ? undefined : `${aboutSmallAsset} 480w, ${aboutAsset} 960w`}
-              sizes="(min-width: 1024px) 460px, calc(100vw - 2.5rem)"
+              srcSet={
+                site.aboutImage
+                  ? undefined
+                  : `${aboutSmallAsset} 480w, ${aboutMediumAsset} 720w, ${aboutAsset} 960w`
+              }
+              sizes="(min-width: 1024px) 460px, calc(100vw - 2rem)"
               alt={t("a11y.portrait")}
               fetchPriority="high"
               width={960}

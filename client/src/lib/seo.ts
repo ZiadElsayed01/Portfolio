@@ -12,6 +12,36 @@ export function absoluteUrl(path: string): string | undefined {
   return SITE_URL ? `${SITE_URL}${path}` : undefined;
 }
 
+/** Tells Google Search Console the site is yours. Set it where the site is deployed. */
+export const GOOGLE_SITE_VERIFICATION =
+  (import.meta.env["VITE_GOOGLE_SITE_VERIFICATION"] as string | undefined)?.trim() ?? "";
+
+/** The name Google shows above a result, instead of the bare domain. */
+export function websiteSchema(site: SiteSettings) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.name.en || site.name.ar,
+    alternateName: site.name.ar,
+    inLanguage: ["en", "ar"],
+    ...(SITE_URL ? { url: `${SITE_URL}/` } : {}),
+  };
+}
+
+/** The trail Google shows in place of a result's raw address. */
+export function breadcrumbSchema(trail: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map(({ name, path }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      item: absoluteUrl(path),
+    })),
+  };
+}
+
 export function personSchema(site: SiteSettings) {
   const image = absoluteUrl("/og-image.jpg");
   return {

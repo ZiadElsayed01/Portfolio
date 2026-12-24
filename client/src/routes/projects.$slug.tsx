@@ -10,7 +10,8 @@ import { ImagePreviewModal } from "@/features/shared/components/image-preview-mo
 import { Reveal } from "@/features/shared/components/reveal";
 import { useI18n } from "@/lib/i18n";
 import { dictionaries } from "@/lib/i18n/dictionaries";
-import { absoluteUrl } from "@/lib/seo";
+import { localizePath } from "@/lib/i18n/url";
+import { absoluteUrl, breadcrumbSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/projects/$slug")({
   loader: async ({ params }) => {
@@ -41,6 +42,16 @@ export const Route = createFileRoute("/projects/$slug")({
         { property: "og:type", content: "article" },
         ...(image ? [{ property: "og:image", content: image }] : []),
         {
+          "script:ld+json": breadcrumbSchema([
+            { name: author, path: localizePath("/", locale) },
+            {
+              name: dictionaries[locale]["nav.projects"],
+              path: localizePath("/projects", locale),
+            },
+            { name: project.title, path: localizePath(`/projects/${project.slug}`, locale) },
+          ]),
+        },
+        {
           "script:ld+json": {
             "@context": "https://schema.org",
             "@type": "CreativeWork",
@@ -63,7 +74,7 @@ function ProjectNotFound() {
   const { t } = useI18n();
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 section-padding text-center md:px-8">
+    <div className="mx-auto w-full max-w-7xl px-4 section-padding text-center md:px-6">
       <h1 className="font-display text-3xl font-extrabold">404</h1>
       <p className="mt-2 text-muted-foreground">{t("project.missing")}</p>
       <Link to="/projects" className="mt-6 inline-block text-sm font-semibold text-primary">
@@ -142,7 +153,7 @@ function ProjectDetailsPage() {
           <div className="absolute inset-0 bg-linear-to-t from-background via-background/65 to-background/60" />
         </div>
 
-        <div className="relative mx-auto w-full max-w-6xl px-5 py-16 md:px-8 md:py-24">
+        <div className="relative mx-auto w-full max-w-7xl px-4 py-16 md:px-6 md:py-24">
           <Link
             to="/projects"
             className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
@@ -191,7 +202,7 @@ function ProjectDetailsPage() {
       </div>
 
       <div className="section-padding space-y-6">
-        <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 md:px-8 lg:grid-cols-[1.35fr_0.65fr]">
+        <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 md:px-6 lg:grid-cols-[1.35fr_0.65fr]">
           <div className="space-y-10">
             {project.banner ? (
               <Reveal>
@@ -235,7 +246,7 @@ function ProjectDetailsPage() {
           </aside>
         </div>
 
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="mx-auto max-w-7xl px-4 md:px-6">
           {project.testingCredentials ? (
             <>
               <h2 className="font-display text-lg font-bold text-destructive underline">

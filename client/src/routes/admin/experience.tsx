@@ -13,8 +13,10 @@ import {
   LocalizedField,
   TextField,
 } from "@/features/admin/components/admin-ui";
+import { ConfirmDialog } from "@/features/admin/components/confirm-dialog";
 import { ExperienceList } from "@/features/admin/components/experience-list";
 import { slugify } from "@/features/admin/slug";
+import { notify } from "@/features/admin/notify";
 import { api } from "@/lib/api/client";
 import type { ApiExperience, ExperienceInput } from "@/lib/api/types";
 
@@ -37,34 +39,45 @@ function AdminExperience() {
   const [form, setForm] = useState<ExperienceInput | null>(null);
   const [editId, setEditId] = useState<string | null>(null);
   const [error, setError] = useState("");
+  // The form as it was opened, to tell whether anything has changed since.
+  const [opened, setOpened] = useState("");
 
   const experience = useQuery({ queryKey: ["experience"], queryFn: api.getExperience });
 
   const save = useMutation({
     mutationFn: (data: ExperienceInput) =>
       editId ? api.updateExperience(editId, data) : api.createExperience(data),
-    onSuccess: () => {
+    onSuccess: (_, data) => {
+      notify.success(
+        editId ? "Experience updated" : "Experience added",
+        `${data.role.en || data.role.ar} · ${data.company}`,
+      );
       void queryClient.invalidateQueries({ queryKey: ["experience"] });
       setForm(null);
       setEditId(null);
       setError("");
     },
-    onError: (err) =>
-      setError(err instanceof Error ? err.message : "Could not save experience entry."),
+    onError: (err) => {
+      const message = err instanceof Error ? err.message : "Could not save experience entry.";
+      setError(message);
+      notify.error("Not saved", message);
+    },
   });
 
   function startCreate() {
-    setForm({
+    const next: ExperienceInput = {
       ...emptyExperience,
       order: experience.data?.length ?? 0,
       bullets: [{ en: "", ar: "" }],
-    });
+    };
+    setForm(next);
+    setOpened(JSON.stringify(next));
     setEditId(null);
     setError("");
   }
 
   function startEdit(item: ApiExperience) {
-    setForm({
+    const next: ExperienceInput = {
       id: item.id,
       role: item.role,
       company: item.company,
@@ -72,7 +85,9 @@ function AdminExperience() {
       period: item.period,
       bullets: item.bullets.length ? item.bullets : [{ en: "", ar: "" }],
       order: item.order,
-    });
+    };
+    setForm(next);
+    setOpened(JSON.stringify(next));
     setEditId(item._id);
     setError("");
   }
@@ -168,14 +183,34 @@ function AdminExperience() {
                     onChange={(event) => updateBullet(index, { ...bullet, ar: event.target.value })}
                   />
                 </div>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label={`Remove highlight ${index + 1}`}
-                  onClick={() => removeBullet(index)}
-                >
-                  <X className="size-4" />
-                </Button>
+                {bullet.en || bullet.ar ? (
+                  <ConfirmDialog
+                    title={`Remove highlight ${index + 1}?`}
+                    description="The change takes effect when you save."
+                    confirmLabel="Remove"
+                    cancelLabel="Keep it"
+                    onConfirm={() => removeBullet(index)}
+                    trigger={
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label={`Remove highlight ${index + 1}`}
+                      >
+                        <X className="size-4" />
+                      </Button>
+                    }
+                  />
+                ) : (
+                  // An empty line holds nothing to lose.
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label={`Remove highlight ${index + 1}`}
+                    onClick={() => removeBullet(index)}
+                  >
+                    <X className="size-4" />
+                  </Button>
+                )}
               </div>
             ))}
             <Button variant="outline" size="sm" onClick={addBullet}>
@@ -202,6 +237,7 @@ function AdminExperience() {
               setEditId(null);
             }}
             saving={save.isPending}
+            dirty={JSON.stringify(form) !== opened}
           />
         </FormPanel>
       ) : (

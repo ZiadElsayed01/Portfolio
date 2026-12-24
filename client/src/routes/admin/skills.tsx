@@ -14,6 +14,7 @@ import {
 import { SkillsList } from "@/features/admin/components/skills-list";
 import { TagListField } from "@/features/admin/components/form-fields";
 import { slugify } from "@/features/admin/slug";
+import { notify } from "@/features/admin/notify";
 import { api } from "@/lib/api/client";
 import type { ApiSkillGroup, SkillInput } from "@/lib/api/types";
 
@@ -33,34 +34,48 @@ function AdminSkills() {
   const [form, setForm] = useState<SkillInput | null>(null);
   const [editId, setEditId] = useState<string | null>(null);
   const [error, setError] = useState("");
+  // The form as it was opened, to tell whether anything has changed since.
+  const [opened, setOpened] = useState("");
 
   const skills = useQuery({ queryKey: ["skills"], queryFn: api.getSkills });
 
   const save = useMutation({
     mutationFn: (data: SkillInput) =>
       editId ? api.updateSkill(editId, data) : api.createSkill(data),
-    onSuccess: () => {
+    onSuccess: (_, data) => {
+      notify.success(
+        editId ? "Skill group updated" : "Skill group added",
+        data.title.en || data.title.ar,
+      );
       void queryClient.invalidateQueries({ queryKey: ["skills"] });
       setForm(null);
       setEditId(null);
       setError("");
     },
-    onError: (err) => setError(err instanceof Error ? err.message : "Could not save skill group."),
+    onError: (err) => {
+      const message = err instanceof Error ? err.message : "Could not save skill group.";
+      setError(message);
+      notify.error("Not saved", message);
+    },
   });
 
   function startCreate() {
-    setForm({ ...emptySkill, order: skills.data?.length ?? 0 });
+    const next: SkillInput = { ...emptySkill, order: skills.data?.length ?? 0 };
+    setForm(next);
+    setOpened(JSON.stringify(next));
     setEditId(null);
     setError("");
   }
 
   function startEdit(group: ApiSkillGroup) {
-    setForm({
+    const next: SkillInput = {
       id: group.id,
       title: group.title,
       items: group.items,
       order: group.order,
-    });
+    };
+    setForm(next);
+    setOpened(JSON.stringify(next));
     setEditId(group._id);
     setError("");
   }
@@ -124,6 +139,7 @@ function AdminSkills() {
               setEditId(null);
             }}
             saving={save.isPending}
+            dirty={JSON.stringify(form) !== opened}
           />
         </FormPanel>
       ) : (

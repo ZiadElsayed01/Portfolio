@@ -79,11 +79,9 @@ function AdminOverview() {
         description="What your portfolio shows right now, and who has written to you."
       />
 
-      <ul
-        className={`${panelClass} grid grid-cols-2 gap-px overflow-hidden bg-border/40 lg:grid-cols-4`}
-      >
+      <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {totals.map((total) => (
-          <li key={total.to} className="bg-card">
+          <li key={total.to} className={`${panelClass} overflow-hidden`}>
             <Link to={total.to} className="block h-full p-4 transition-colors hover:bg-accent">
               <span className="block text-sm text-muted-foreground">{total.label}</span>
               <span className="mt-1 block font-display text-3xl font-bold tabular-nums">
@@ -96,6 +94,29 @@ function AdminOverview() {
       </ul>
 
       <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
+        <section className="min-w-0">
+          <SectionHeading title="Projects on your site" to="/admin/projects" link="Manage" />
+          <QueryList
+            query={projects}
+            what="projects"
+            empty={{ title: "No projects yet", hint: "Add your first one from Projects." }}
+          >
+            {(all) => (
+              <ul className={`${panelClass} divide-y divide-border/40`}>
+                {all.slice(0, 4).map((project) => (
+                  <li key={project._id} className="flex items-center gap-3 p-3">
+                    <ProjectThumb project={project} />
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium">{project.title}</p>
+                      <p className="text-xs text-muted-foreground">{project.year}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </QueryList>
+        </section>
+
         <section className="min-w-0">
           <SectionHeading title="Latest messages" to="/admin/messages" link="Open inbox" />
           <QueryList
@@ -137,29 +158,6 @@ function AdminOverview() {
                         {message.message}
                       </span>
                     </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </QueryList>
-        </section>
-
-        <section className="min-w-0">
-          <SectionHeading title="Projects on your site" to="/admin/projects" link="Manage" />
-          <QueryList
-            query={projects}
-            what="projects"
-            empty={{ title: "No projects yet", hint: "Add your first one from Projects." }}
-          >
-            {(all) => (
-              <ul className={`${panelClass} divide-y divide-border/40`}>
-                {all.slice(0, 4).map((project) => (
-                  <li key={project._id} className="flex items-center gap-3 p-3">
-                    <ProjectThumb project={project} />
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-medium">{project.title}</p>
-                      <p className="text-xs text-muted-foreground">{project.year}</p>
-                    </div>
                   </li>
                 ))}
               </ul>

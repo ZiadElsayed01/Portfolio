@@ -13,13 +13,15 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import bodyFont from "../assets/fonts/plus-jakarta-latin.woff2?url";
+import displayFont from "../assets/fonts/space-grotesk-latin.woff2?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { loadSettings } from "@/lib/api/content";
 import { I18nProvider, useI18n } from "@/lib/i18n";
 import { dictionaries, type Locale } from "@/lib/i18n/dictionaries";
 import { localizePath } from "@/lib/i18n/url";
 import { SiteProvider } from "@/lib/site";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, GOOGLE_SITE_VERIFICATION } from "@/lib/seo";
 import { ThemeProvider, themeBootstrapScript } from "@/lib/theme";
 import { Navbar } from "@/features/layout/components/navbar";
 import { Footer } from "@/features/layout/components/footer";
@@ -134,6 +136,9 @@ export const Route = createRootRouteWithContext<{
         { title: fallback.title },
         { name: "description", content: fallback.description },
         { name: "author", content: fallback.name },
+        ...(GOOGLE_SITE_VERIFICATION
+          ? [{ name: "google-site-verification", content: GOOGLE_SITE_VERIFICATION }]
+          : []),
         { name: "theme-color", content: "#f8f6f4", media: "(prefers-color-scheme: light)" },
         { name: "theme-color", content: "#100e0d", media: "(prefers-color-scheme: dark)" },
         { property: "og:type", content: "website" },
@@ -146,16 +151,18 @@ export const Route = createRootRouteWithContext<{
       ],
       links: [
         { rel: "stylesheet", href: appCss },
-        { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+        { rel: "icon", href: "/favicon.ico", type: "image/png" },
         { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
         ...(url ? [{ rel: "canonical", href: url }] : []),
         ...alternates.map((alternate) => ({ rel: "alternate", ...alternate })),
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" as const },
-        {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
-        },
+        // The two files English text needs, fetched without waiting for the stylesheet.
+        ...[bodyFont, displayFont].map((href) => ({
+          rel: "preload",
+          as: "font",
+          type: "font/woff2",
+          href,
+          crossOrigin: "anonymous" as const,
+        })),
       ],
     };
   },

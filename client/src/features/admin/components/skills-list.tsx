@@ -20,7 +20,7 @@ export function SkillsList({
       empty={{ title: "No skill groups yet", hint: "Use New group to add your first one." }}
     >
       {(groups) => (
-        <ul className="grid items-start gap-3 lg:grid-cols-2">
+        <ul className="grid auto-rows-fr gap-3 lg:grid-cols-2">
           {groups.map((group) => {
             const title = group.title.en || group.id;
             return (

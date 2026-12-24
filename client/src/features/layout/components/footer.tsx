@@ -9,7 +9,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-border bg-surface/80 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-6 md:flex-row md:items-center md:justify-between md:px-8">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 md:flex-row md:items-center md:justify-between md:px-6">
         <div>
           <p className="font-display text-sm font-bold">{tl(site.name)}</p>
           <p className="mt-1 text-sm text-muted-foreground">{t("footer.built")}</p>

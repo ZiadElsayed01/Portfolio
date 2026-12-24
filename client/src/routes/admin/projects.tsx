@@ -18,6 +18,7 @@ import { TagListField } from "@/features/admin/components/form-fields";
 import { ImageField, ImageListField } from "@/features/admin/components/image-fields";
 import { slugify } from "@/features/admin/slug";
 import { projects as builtInProjects } from "@/features/projects/data";
+import { notify } from "@/features/admin/notify";
 import { api } from "@/lib/api/client";
 import { UPLOAD_KEY } from "@/lib/image-upload";
 import type { ApiProject, ProjectInput } from "@/lib/api/types";
@@ -70,6 +71,8 @@ function AdminProjects() {
   const [form, setForm] = useState<ProjectInput | null>(null);
   const [editId, setEditId] = useState<string | null>(null);
   const [error, setError] = useState("");
+  // The form as it was opened, to tell whether anything has changed since.
+  const [opened, setOpened] = useState("");
 
   const projects = useQuery({ queryKey: ["projects"], queryFn: api.getProjects });
   const uploading = useIsMutating({ mutationKey: UPLOAD_KEY }) > 0;
@@ -79,23 +82,30 @@ function AdminProjects() {
   const save = useMutation({
     mutationFn: (data: ProjectInput) =>
       editId ? api.updateProject(editId, data) : api.createProject(data),
-    onSuccess: () => {
+    onSuccess: (_, data) => {
+      notify.success(editId ? "Project updated" : "Project added", data.title);
       void queryClient.invalidateQueries({ queryKey: ["projects"] });
       setForm(null);
       setEditId(null);
       setError("");
     },
-    onError: (err) => setError(err instanceof Error ? err.message : "Could not save project."),
+    onError: (err) => {
+      const message = err instanceof Error ? err.message : "Could not save project.";
+      setError(message);
+      notify.error("Not saved", message);
+    },
   });
 
   function startCreate() {
-    setForm({ ...emptyProject, order: projects.data?.length ?? 0 });
+    const next: ProjectInput = { ...emptyProject, order: projects.data?.length ?? 0 };
+    setForm(next);
+    setOpened(JSON.stringify(next));
     setEditId(null);
     setError("");
   }
 
   function startEdit(project: ApiProject) {
-    setForm({
+    const next: ProjectInput = {
       slug: project.slug,
       title: project.title,
       year: project.year,
@@ -111,7 +121,9 @@ function AdminProjects() {
       featured: project.featured,
       testingCredentials: project.testingCredentials ?? { en: "", ar: "" },
       order: project.order,
-    });
+    };
+    setForm(next);
+    setOpened(JSON.stringify(next));
     setEditId(project._id);
     setError("");
   }
@@ -272,6 +284,7 @@ function AdminProjects() {
               setEditId(null);
             }}
             saving={save.isPending}
+            dirty={JSON.stringify(form) !== opened}
           />
         </FormPanel>
       ) : (

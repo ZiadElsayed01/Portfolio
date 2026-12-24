@@ -1,19 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Trash2 } from "lucide-react";
-import { toast } from "sonner";
 
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
+import { ConfirmDialog } from "@/features/admin/components/confirm-dialog";
+import { notify } from "@/features/admin/notify";
 
 export function DeleteButton({
   name,
@@ -27,17 +17,22 @@ export function DeleteButton({
 }) {
   const queryClient = useQueryClient();
   const remove = useMutation({
-    mutationFn: onDelete,
+    mutationFn: () => onDelete(),
     onSuccess: () => {
-      toast.success(`Deleted ${name}`);
+      notify.deleted("Deleted", name);
       return queryClient.invalidateQueries({ queryKey: [queryKey] });
     },
-    onError: (error) => toast.error(`Could not delete ${name}. ${error.message}`),
+    onError: (error) => notify.error(`Could not delete ${name}`, error.message),
   });
 
   return (
-    <AlertDialog>
-      <AlertDialogTrigger asChild>
+    <ConfirmDialog
+      title={`Delete ${name}?`}
+      description="This cannot be undone."
+      confirmLabel="Delete"
+      cancelLabel="Keep it"
+      onConfirm={() => remove.mutateAsync()}
+      trigger={
         <Button
           variant="ghost"
           size="icon"
@@ -48,22 +43,7 @@ export function DeleteButton({
         >
           <Trash2 aria-hidden />
         </Button>
-      </AlertDialogTrigger>
-      <AlertDialogContent dir="ltr" className="w-[calc(100%-2rem)] rounded-xl">
-        <AlertDialogHeader>
-          <AlertDialogTitle>Delete {name}?</AlertDialogTitle>
-          <AlertDialogDescription>This cannot be undone.</AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>Keep it</AlertDialogCancel>
-          <AlertDialogAction
-            className={buttonVariants({ variant: "destructive" })}
-            onClick={() => remove.mutate()}
-          >
-            Delete
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+      }
+    />
   );
 }

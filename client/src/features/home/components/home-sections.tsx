@@ -11,6 +11,7 @@ import {
 
 import aboutAsset from "@/assets/about.webp";
 import aboutSmallAsset from "@/assets/about-480.webp";
+import aboutMediumAsset from "@/assets/about-720.webp";
 import { Button } from "@/components/ui/button";
 import type { ExperienceItem } from "@/features/experience/data";
 import { ProjectCard } from "@/features/projects/components/project-card";
@@ -62,7 +63,7 @@ export function HomeSections({
     <div className="space-y-0">
       <section
         id="about"
-        className="mx-auto w-full max-w-6xl border-t border-border px-5 section-padding md:px-8"
+        className="mx-auto w-full max-w-7xl border-t border-border px-4 section-padding md:px-6"
       >
         <SectionHeader
           as="h2"
@@ -76,8 +77,12 @@ export function HomeSections({
             <div className="overflow-hidden rounded-[1.5rem] border border-border ember-glow">
               <img
                 src={site.aboutImage || aboutAsset}
-                srcSet={site.aboutImage ? undefined : `${aboutSmallAsset} 480w, ${aboutAsset} 960w`}
-                sizes="(min-width: 1024px) 460px, calc(100vw - 2.5rem)"
+                srcSet={
+                  site.aboutImage
+                    ? undefined
+                    : `${aboutSmallAsset} 480w, ${aboutMediumAsset} 720w, ${aboutAsset} 960w`
+                }
+                sizes="(min-width: 1024px) 460px, calc(100vw - 2rem)"
                 alt={t("a11y.portrait")}
                 loading="lazy"
                 decoding="async"
@@ -124,7 +129,7 @@ export function HomeSections({
 
       <section
         id="experience"
-        className="mx-auto w-full max-w-6xl border-t border-border px-5 section-padding md:px-8"
+        className="mx-auto w-full max-w-7xl border-t border-border px-4 section-padding md:px-6"
       >
         <SectionHeader
           as="h2"
@@ -169,7 +174,7 @@ export function HomeSections({
 
       <section
         id="projects"
-        className="mx-auto w-full max-w-6xl border-t border-border px-5 section-padding md:px-8"
+        className="mx-auto w-full max-w-7xl border-t border-border px-4 section-padding md:px-6"
       >
         <SectionHeader
           as="h2"
@@ -195,7 +200,7 @@ export function HomeSections({
 
       <section
         id="skills"
-        className="mx-auto w-full max-w-6xl border-t border-border px-5 section-padding md:px-8"
+        className="mx-auto w-full max-w-7xl border-t border-border px-4 section-padding md:px-6"
       >
         <SectionHeader
           as="h2"
@@ -233,7 +238,7 @@ export function HomeSections({
 
       <section
         id="contact"
-        className="mx-auto w-full max-w-6xl border-t border-border px-5 section-padding md:px-8"
+        className="mx-auto w-full max-w-7xl border-t border-border px-4 section-padding md:px-6"
       >
         <SectionHeader
           as="h2"

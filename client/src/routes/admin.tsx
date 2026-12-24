@@ -28,7 +28,8 @@ function AdminLayout() {
           <Outlet />
         </AdminShell>
       )}
-      <Toaster position="top-center" />
+      {/* The toasts draw themselves (see features/admin/notify), so no default skin. */}
+      <Toaster position="bottom-right" dir="ltr" toastOptions={{}} />
     </AuthProvider>
   );
 }

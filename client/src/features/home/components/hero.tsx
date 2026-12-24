@@ -4,6 +4,7 @@ import { Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 
 import heroAsset from "@/assets/hero.webp";
 import heroSmallAsset from "@/assets/hero-480.webp";
+import heroMediumAsset from "@/assets/hero-720.webp";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import { useSite } from "@/lib/site";
@@ -26,7 +27,7 @@ export function Hero({ projectCount }: { projectCount: number }) {
       <div className="pointer-events-none absolute inset-0 grid-lines opacity-60" aria-hidden />
       <div className="pointer-events-none absolute inset-0 veil" aria-hidden />
 
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 py-20 md:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:py-28">
+      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-4 py-20 md:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:py-28">
         <div>
           <p
             style={rise(0)}
@@ -122,8 +123,12 @@ export function Hero({ projectCount }: { projectCount: number }) {
           <div className="relative overflow-hidden rounded-[1.75rem] border border-border ember-glow">
             <img
               src={site.heroImage || heroAsset}
-              srcSet={site.heroImage ? undefined : `${heroSmallAsset} 480w, ${heroAsset} 960w`}
-              sizes="(min-width: 480px) 448px, calc(100vw - 2.5rem)"
+              srcSet={
+                site.heroImage
+                  ? undefined
+                  : `${heroSmallAsset} 480w, ${heroMediumAsset} 720w, ${heroAsset} 960w`
+              }
+              sizes="(min-width: 480px) 448px, calc(100vw - 2rem)"
               alt={t("a11y.portrait")}
               fetchPriority="high"
               width={960}

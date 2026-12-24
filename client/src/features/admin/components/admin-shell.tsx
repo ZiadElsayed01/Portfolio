@@ -1,19 +1,6 @@
-import { useQuery } from "@tanstack/react-query";
-import { Link, useNavigate } from "@tanstack/react-router";
-import {
-  BriefcaseBusiness,
-  ExternalLink,
-  FolderKanban,
-  LayoutDashboard,
-  LogOut,
-  Mail,
-  Menu,
-  Moon,
-  PanelsTopLeft,
-  Sparkles,
-  Sun,
-} from "lucide-react";
-import { useEffect, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
+import { LogOut, Menu } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -24,114 +11,37 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { Brand, SidebarContent } from "@/features/admin/components/admin-sidebar";
 import { AdminLoading } from "@/features/admin/components/admin-states";
-import { api } from "@/lib/api/client";
+import { ConfirmDialog } from "@/features/admin/components/confirm-dialog";
+import { notify } from "@/features/admin/notify";
 import { useAuth } from "@/lib/auth";
-import { useTheme } from "@/lib/theme";
+import { cn } from "@/lib/utils";
 
-const navItems = [
-  { to: "/admin", label: "Overview", icon: LayoutDashboard },
-  { to: "/admin/content", label: "Site content", icon: PanelsTopLeft },
-  { to: "/admin/projects", label: "Projects", icon: FolderKanban },
-  { to: "/admin/skills", label: "Skills", icon: Sparkles },
-  { to: "/admin/experience", label: "Experience", icon: BriefcaseBusiness },
-  { to: "/admin/messages", label: "Messages", icon: Mail },
-] as const;
-
-const itemClass =
-  "relative flex min-h-10 w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring";
-
-function Brand() {
-  return (
-    <Link to="/admin" className="flex items-center gap-3 rounded-lg px-1">
-      <span
-        aria-hidden
-        className="grid size-9 place-items-center rounded-lg bg-primary font-display text-base font-extrabold text-primary-foreground"
-      >
-        Z
-      </span>
-      <span className="font-display text-sm font-bold">Portfolio admin</span>
-    </Link>
-  );
-}
-
-function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
-  const { user, logout } = useAuth();
-  const { theme, toggleTheme } = useTheme();
-  const messages = useQuery({ queryKey: ["messages"], queryFn: api.getMessages });
-  const unread = messages.data?.filter((message) => !message.read).length ?? 0;
-
-  return (
-    <div className="flex h-full flex-col gap-4 p-4">
-      <Brand />
-
-      <nav aria-label="Dashboard" className="min-h-0 flex-1 overflow-y-auto">
-        <ul className="space-y-1">
-          {navItems.map((item) => (
-            <li key={item.to}>
-              <Link
-                to={item.to}
-                onClick={onNavigate}
-                activeOptions={{ exact: item.to === "/admin" }}
-                activeProps={{
-                  className:
-                    "bg-accent text-foreground before:absolute before:inset-y-2 before:start-0 before:w-1 before:rounded-full before:bg-primary",
-                }}
-                inactiveProps={{ className: "text-muted-foreground" }}
-                className={itemClass}
-              >
-                <item.icon className="size-4" aria-hidden />
-                {item.label}
-                {item.to === "/admin/messages" && unread > 0 ? (
-                  <span className="ms-auto min-w-6 rounded-full bg-primary px-1.5 text-center text-xs font-bold text-primary-foreground">
-                    {unread}
-                    <span className="sr-only"> unread</span>
-                  </span>
-                ) : null}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <div className="space-y-1 border-t border-border/40 pt-3">
-        <a
-          href="/"
-          target="_blank"
-          rel="noreferrer"
-          className={`${itemClass} text-muted-foreground`}
-        >
-          <ExternalLink className="size-4" aria-hidden />
-          View site
-        </a>
-        <button
-          type="button"
-          onClick={toggleTheme}
-          className={`${itemClass} text-muted-foreground`}
-        >
-          {theme === "dark" ? (
-            <Sun className="size-4" aria-hidden />
-          ) : (
-            <Moon className="size-4" aria-hidden />
-          )}
-          {theme === "dark" ? "Light theme" : "Dark theme"}
-        </button>
-        <button type="button" onClick={logout} className={`${itemClass} text-muted-foreground`}>
-          <LogOut className="size-4" aria-hidden />
-          Sign out
-        </button>
-        <p className="truncate px-3 pt-2 text-xs text-muted-foreground" title={user?.email}>
-          {user?.email}
-        </p>
-      </div>
-    </div>
-  );
-}
+const SIDEBAR_KEY = "ziad_admin_sidebar";
 
 export function AdminShell({ children }: { children: ReactNode }) {
-  const { status } = useAuth();
+  const { status, logout } = useAuth();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [confirmSignOut, setConfirmSignOut] = useState(false);
+  // The shell only renders in the browser once signed in, so this can't break hydration.
+  const [collapsed, setCollapsed] = useState(
+    () => typeof window !== "undefined" && window.localStorage.getItem(SIDEBAR_KEY) === "closed",
+  );
+  const accountButton = useRef<HTMLButtonElement>(null);
+  const openButton = useRef<HTMLButtonElement>(null);
+
+  function toggleSidebar() {
+    window.localStorage.setItem(SIDEBAR_KEY, collapsed ? "open" : "closed");
+    setCollapsed(!collapsed);
+  }
+
+  function askToSignOut() {
+    // The drawer goes first: the question shouldn't sit on top of another dialog.
+    setMenuOpen(false);
+    setConfirmSignOut(true);
+  }
 
   useEffect(() => {
     if (status === "anonymous") {
@@ -153,29 +63,69 @@ export function AdminShell({ children }: { children: ReactNode }) {
       </a>
 
       {/* Stays one screen tall and pinned, however long the page is. */}
-      <aside className="dark sticky top-0 hidden h-dvh w-64 shrink-0 bg-background text-foreground md:block">
-        <SidebarContent />
+      <aside
+        className={cn(
+          "sticky top-0 hidden h-dvh shrink-0 border-e border-sidebar-border bg-sidebar text-sidebar-foreground motion-safe:transition-[width] motion-safe:duration-200 md:block",
+          collapsed ? "w-16" : "w-64",
+        )}
+      >
+        <SidebarContent
+          collapsed={collapsed}
+          onToggle={toggleSidebar}
+          onSignOut={askToSignOut}
+          menuButtonRef={accountButton}
+        />
       </aside>
 
-      <header className="dark sticky top-0 z-40 flex items-center justify-between gap-3 bg-background px-3 py-2 text-foreground md:hidden">
+      <header className="sticky top-0 z-40 flex items-center justify-between gap-3 border-b border-sidebar-border bg-sidebar px-3 py-2 text-sidebar-foreground md:hidden">
         <Brand />
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="size-11" aria-label="Open menu">
+            <Button
+              ref={openButton}
+              variant="ghost"
+              size="icon"
+              className="size-11"
+              aria-label="Open menu"
+            >
               <Menu aria-hidden />
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" dir="ltr" className="dark w-72 p-0 text-foreground">
+          <SheetContent
+            side="left"
+            dir="ltr"
+            className="w-72 border-sidebar-border bg-sidebar p-0 text-sidebar-foreground"
+          >
             <SheetTitle className="sr-only">Menu</SheetTitle>
             <SheetDescription className="sr-only">Dashboard navigation</SheetDescription>
-            <SidebarContent onNavigate={() => setMenuOpen(false)} />
+            <SidebarContent onNavigate={() => setMenuOpen(false)} onSignOut={askToSignOut} />
           </SheetContent>
         </Sheet>
       </header>
 
-      <main id="admin-content" tabIndex={-1} className="min-w-0 flex-1 p-4 outline-none md:p-8">
-        <div className="mx-auto w-full max-w-5xl">{children}</div>
+      <main id="admin-content" tabIndex={-1} className="min-w-0 flex-1 p-3 outline-none md:p-4">
+        {children}
       </main>
+
+      <ConfirmDialog
+        open={confirmSignOut}
+        onOpenChange={setConfirmSignOut}
+        icon={LogOut}
+        title="Sign out of the dashboard?"
+        description="You will need your email and password to get back in."
+        confirmLabel="Sign out"
+        cancelLabel="Stay signed in"
+        onConfirm={() => {
+          logout();
+          notify.success("Signed out", "See you next time.");
+        }}
+        onCloseAutoFocus={(event) => {
+          // No trigger element to return to, so send focus back to where it started.
+          event.preventDefault();
+          const desktop = accountButton.current;
+          (desktop?.offsetParent ? desktop : openButton.current)?.focus();
+        }}
+      />
     </div>
   );
 }

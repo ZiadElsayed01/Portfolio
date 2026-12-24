@@ -5,6 +5,7 @@ import { useId, useRef, useState, type DragEvent, type KeyboardEvent } from "rea
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { ConfirmDialog } from "@/features/admin/components/confirm-dialog";
 import { imageSrc } from "@/lib/api/client";
 import { UPLOAD_KEY, uploadPicture } from "@/lib/image-upload";
 
@@ -219,16 +220,24 @@ export function ImageField({
             alt={`${label} preview`}
             className="h-36 max-w-full rounded-lg border border-border object-cover"
           />
-          <Button
-            type="button"
-            variant="secondary"
-            size="icon"
-            className="absolute top-2 right-2 size-7"
-            aria-label={`Remove ${label}`}
-            onClick={() => onChange("")}
-          >
-            <X className="size-4" />
-          </Button>
+          <ConfirmDialog
+            title={`Remove ${label.toLowerCase()}?`}
+            description="The change takes effect when you save."
+            confirmLabel="Remove"
+            cancelLabel="Keep it"
+            onConfirm={() => onChange("")}
+            trigger={
+              <Button
+                type="button"
+                variant="secondary"
+                size="icon"
+                className="absolute top-2 right-2 size-7"
+                aria-label={`Remove ${label}`}
+              >
+                <X className="size-4" />
+              </Button>
+            }
+          />
         </div>
       ) : builtIn ? (
         <BuiltIn
@@ -316,16 +325,24 @@ export function ImageListField({
                     <ArrowRight className="size-4" />
                   </Button>
                 </div>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="size-8"
-                  aria-label={`Remove ${label} ${index + 1}`}
-                  onClick={() => onChange((current) => current.filter((_, i) => i !== index))}
-                >
-                  <X className="size-4 text-destructive" />
-                </Button>
+                <ConfirmDialog
+                  title={`Remove picture ${index + 1}?`}
+                  description={`It leaves ${label.toLowerCase()} when you save.`}
+                  confirmLabel="Remove"
+                  cancelLabel="Keep it"
+                  onConfirm={() => onChange((current) => current.filter((_, i) => i !== index))}
+                  trigger={
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="size-8"
+                      aria-label={`Remove ${label} ${index + 1}`}
+                    >
+                      <X className="size-4 text-destructive" />
+                    </Button>
+                  }
+                />
               </div>
             </li>
           ))}
