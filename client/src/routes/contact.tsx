@@ -11,26 +11,13 @@ import { PageShell } from "@/features/shared/components/page-shell";
 import { Reveal } from "@/features/shared/components/reveal";
 import { SectionHeader } from "@/features/shared/components/section-header";
 import { api, isApiConfigured } from "@/lib/api/client";
+import { pageMeta } from "@/lib/page-meta";
 import { useI18n } from "@/lib/i18n";
 import { useSite } from "@/lib/site";
 import { whatsappUrl } from "@/lib/site/settings";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact — Ziad El-Sayed" },
-      {
-        name: "description",
-        content:
-          "Get in touch with Ziad El-Sayed, frontend developer based in Cairo, Egypt — email, phone, GitHub and LinkedIn.",
-      },
-      { property: "og:title", content: "Contact — Ziad El-Sayed" },
-      {
-        property: "og:description",
-        content: "Open to new opportunities and interesting frontend projects.",
-      },
-    ],
-  }),
+  head: ({ match }) => ({ meta: pageMeta("contact", match.context.getLocale()) }),
   component: ContactPage,
 });
 

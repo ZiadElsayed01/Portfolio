@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { LOCALE_COOKIE } from "./lib/i18n/url";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -44,8 +45,26 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+// Someone who chose Arabic and then types the address or opens a bookmark gets
+// Arabic. Links (and crawlers, which keep no cookies) get the page they ask for.
+function languageRedirect(request: Request): Response | undefined {
+  const url = new URL(request.url);
+  if (url.pathname !== "/" || request.headers.get("sec-fetch-site") !== "none") return undefined;
+
+  const cookies = request.headers.get("cookie") ?? "";
+  if (!cookies.split("; ").includes(`${LOCALE_COOKIE}=ar`)) return undefined;
+
+  return new Response(null, {
+    status: 302,
+    headers: { location: `/ar${url.search}`, "cache-control": "no-store" },
+  });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const redirect = languageRedirect(request);
+    if (redirect) return redirect;
+
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

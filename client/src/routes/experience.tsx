@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { loadExperience } from "@/lib/api/content";
+import { pageMeta } from "@/lib/page-meta";
 import { PageShell } from "@/features/shared/components/page-shell";
 import { Reveal } from "@/features/shared/components/reveal";
 import { SectionHeader } from "@/features/shared/components/section-header";
@@ -8,21 +9,7 @@ import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/experience")({
   loader: () => loadExperience(),
-  head: () => ({
-    meta: [
-      { title: "Experience — Ziad El-Sayed" },
-      {
-        name: "description",
-        content:
-          "Frontend roles at SavvyHost, Huma-Volve, Route Academy, DEPI and GDSC — dashboards, Next.js rendering strategies, React components and mentoring.",
-      },
-      { property: "og:title", content: "Experience — Ziad El-Sayed" },
-      {
-        property: "og:description",
-        content: "Professional frontend experience, internships and technical leadership.",
-      },
-    ],
-  }),
+  head: ({ match }) => ({ meta: pageMeta("experience", match.context.getLocale()) }),
   component: ExperiencePage,
 });
 
