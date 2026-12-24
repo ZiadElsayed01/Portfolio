@@ -143,9 +143,7 @@ function AdminSkills() {
                 <div className="min-w-0">
                   <p className="font-medium">{group.title.en || group.id}</p>
                   <p className="mt-0.5 text-xs text-muted-foreground">{group.title.ar}</p>
-                  <p className="mt-2 text-xs text-muted-foreground">
-                    {group.items.length} items
-                  </p>
+                  <p className="mt-2 text-xs text-muted-foreground">{group.items.length} items</p>
                 </div>
                 <div className="flex shrink-0 gap-1">
                   <Button variant="ghost" size="icon" onClick={() => startEdit(group)}>

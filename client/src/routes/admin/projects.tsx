@@ -197,7 +197,11 @@ function AdminProjects() {
           />
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <TextField label="Year" value={form.year} onChange={(year) => setForm({ ...form, year })} />
+            <TextField
+              label="Year"
+              value={form.year}
+              onChange={(year) => setForm({ ...form, year })}
+            />
             <TextField
               label="Order"
               type="number"
@@ -226,13 +230,21 @@ function AdminProjects() {
           />
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <TextField label="Demo URL" value={form.demo} onChange={(demo) => setForm({ ...form, demo })} />
+            <TextField
+              label="Demo URL"
+              value={form.demo}
+              onChange={(demo) => setForm({ ...form, demo })}
+            />
             <TextField
               label="Dashboard URL"
               value={form.dashboard}
               onChange={(dashboard) => setForm({ ...form, dashboard })}
             />
-            <TextField label="GitHub URL" value={form.github} onChange={(github) => setForm({ ...form, github })} />
+            <TextField
+              label="GitHub URL"
+              value={form.github}
+              onChange={(github) => setForm({ ...form, github })}
+            />
           </div>
 
           <LocalizedField

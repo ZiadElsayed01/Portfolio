@@ -126,10 +126,26 @@ function AdminExperience() {
             onChange={(id) => setForm({ ...form, id })}
             hint="Unique key, e.g. elevatetech. Leave empty to use the company name."
           />
-          <LocalizedField label="Role" value={form.role} onChange={(role) => setForm({ ...form, role })} />
-          <TextField label="Company" value={form.company} onChange={(company) => setForm({ ...form, company })} />
-          <LocalizedField label="Type" value={form.type} onChange={(type) => setForm({ ...form, type })} />
-          <LocalizedField label="Period" value={form.period} onChange={(period) => setForm({ ...form, period })} />
+          <LocalizedField
+            label="Role"
+            value={form.role}
+            onChange={(role) => setForm({ ...form, role })}
+          />
+          <TextField
+            label="Company"
+            value={form.company}
+            onChange={(company) => setForm({ ...form, company })}
+          />
+          <LocalizedField
+            label="Type"
+            value={form.type}
+            onChange={(type) => setForm({ ...form, type })}
+          />
+          <LocalizedField
+            label="Period"
+            value={form.period}
+            onChange={(period) => setForm({ ...form, period })}
+          />
 
           <div className="space-y-2">
             <Label>Highlights</Label>
