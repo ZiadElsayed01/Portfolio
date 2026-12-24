@@ -1,21 +1,23 @@
-import { createFileRoute, Outlet, useLocation } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useChildMatches } from "@tanstack/react-router";
 
+import { Toaster } from "@/components/ui/sonner";
 import { AdminShell } from "@/features/admin/components/admin-shell";
 import { AuthProvider } from "@/lib/auth";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
-    meta: [
-      { title: "Admin — Ziad El-Sayed" },
-      { name: "robots", content: "noindex, nofollow" },
-    ],
+    meta: [{ title: "Admin — Ziad El-Sayed" }, { name: "robots", content: "noindex, nofollow" }],
   }),
   component: AdminLayout,
 });
 
 function AdminLayout() {
-  const location = useLocation();
-  const isLogin = location.pathname.replace(/\/+$/, "") === "/admin/login";
+  // Decide from the matched route, not the URL. The URL changes to /admin/login
+  // before the login page has loaded, while <Outlet /> still renders the old
+  // protected page, which would show it without the guard.
+  const isLogin = useChildMatches({
+    select: (matches) => matches.some((match) => match.routeId === "/admin/login"),
+  });
 
   return (
     <AuthProvider>
@@ -26,6 +28,7 @@ function AdminLayout() {
           <Outlet />
         </AdminShell>
       )}
+      <Toaster position="top-center" />
     </AuthProvider>
   );
 }

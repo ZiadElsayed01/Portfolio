@@ -78,7 +78,7 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.205 0.008 45);
 
-  --primary: oklch(0.628 0.176 39.5);
+  --primary: oklch(0.53 0.165 39.5);
   --primary-foreground: oklch(0.99 0.005 60);
   --secondary: oklch(0.94 0.006 60);
   --secondary-foreground: oklch(0.26 0.01 45);
@@ -86,14 +86,14 @@
   --muted-foreground: oklch(0.505 0.012 50);
   --accent: oklch(0.93 0.02 45);
   --accent-foreground: oklch(0.26 0.01 45);
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: oklch(0.53 0.22 27.325);
   --destructive-foreground: oklch(0.985 0 0);
 
   --border: oklch(63.902% 0.00384 38.621 / 0.849);
   --input: oklch(0.898 0.006 60);
-  --ring: oklch(0.628 0.176 39.5);
+  --ring: oklch(0.53 0.165 39.5);
 
-  --ember: oklch(0.628 0.176 39.5);
+  --ember: oklch(0.53 0.165 39.5);
   --ember-soft: oklch(0.74 0.135 52);
   --surface: oklch(0.955 0.005 60);
   --surface-foreground: oklch(0.26 0.01 45);
@@ -183,6 +183,26 @@
     scroll-behavior: smooth;
   }
 
+  /* Keeps the sticky header from covering anchor targets and focused elements. */
+  html:has(body > div > header.sticky) {
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -211,7 +231,35 @@
   }
 }
 
+/* ---------- Entrance animation ---------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 0.94;
+  }
+}
+
 /* ---------- Custom utilities ---------- */
+
+@utility animate-rise {
+  animation: rise 0.6s var(--ease-out-expo) var(--rise-delay, 0s) both;
+}
+
+/* Scale only: the largest image on the page must paint right away. */
+@utility animate-settle {
+  animation: settle 0.9s var(--ease-out-expo) both;
+}
+
+@utility reveal-pending {
+  opacity: 0;
+}
 
 @utility text-ember-gradient {
   background-image: var(--gradient-ember);

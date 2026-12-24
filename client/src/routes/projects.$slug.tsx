@@ -9,6 +9,7 @@ import { loadProject } from "@/lib/api/content";
 import { ImagePreviewModal } from "@/features/shared/components/image-preview-modal";
 import { Reveal } from "@/features/shared/components/reveal";
 import { useI18n } from "@/lib/i18n";
+import { absoluteUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/projects/$slug")({
   loader: async ({ params }) => {
@@ -23,6 +24,7 @@ export const Route = createFileRoute("/projects/$slug")({
       };
     }
     const { project } = loaderData;
+    const image = project.banner ? absoluteUrl(project.banner) : undefined;
     return {
       meta: [
         { title: `${project.title} — Ziad El-Sayed` },
@@ -30,6 +32,18 @@ export const Route = createFileRoute("/projects/$slug")({
         { property: "og:title", content: `${project.title} — Ziad El-Sayed` },
         { property: "og:description", content: project.description.en },
         { property: "og:type", content: "article" },
+        ...(image ? [{ property: "og:image", content: image }] : []),
+        {
+          "script:ld+json": {
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            name: project.title,
+            description: project.description.en,
+            keywords: project.technologies.join(", "),
+            author: { "@type": "Person", name: "Ziad El-Sayed" },
+            ...(image ? { image } : {}),
+          },
+        },
       ],
     };
   },
@@ -38,14 +52,51 @@ export const Route = createFileRoute("/projects/$slug")({
 });
 
 function ProjectNotFound() {
+  const { t } = useI18n();
+
   return (
     <div className="mx-auto w-full max-w-6xl px-5 section-padding text-center md:px-8">
       <h1 className="font-display text-3xl font-extrabold">404</h1>
-      <p className="mt-2 text-muted-foreground">This project doesn't exist.</p>
+      <p className="mt-2 text-muted-foreground">{t("project.missing")}</p>
       <Link to="/projects" className="mt-6 inline-block text-sm font-semibold text-primary">
-        Back to projects
+        {t("common.back")}
       </Link>
     </div>
+  );
+}
+
+function ScreenshotButton({
+  src,
+  alt,
+  onOpen,
+  className,
+  eager = false,
+}: {
+  src: string;
+  alt: string;
+  onOpen: (src: string, alt: string) => void;
+  className: string;
+  eager?: boolean;
+}) {
+  const { t } = useI18n();
+
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(src, alt)}
+      aria-label={`${t("a11y.openImage")}: ${alt}`}
+      className={`group block cursor-pointer overflow-hidden border border-border ${className}`}
+    >
+      <img
+        src={src}
+        alt={alt}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        width={1280}
+        height={720}
+        className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+      />
+    </button>
   );
 }
 
@@ -71,13 +122,15 @@ function ProjectDetailsPage() {
     <article>
       <div className="relative border-b border-border">
         <div className="absolute inset-0" aria-hidden>
-          <img
-            src={project.banner}
-            alt=""
-            width={1280}
-            height={720}
-            className="size-full object-cover opacity-30"
-          />
+          {project.banner ? (
+            <img
+              src={project.banner}
+              alt=""
+              width={1280}
+              height={720}
+              className="size-full object-cover opacity-30"
+            />
+          ) : null}
           <div className="absolute inset-0 bg-linear-to-t from-background via-background/65 to-background/60" />
         </div>
 
@@ -132,20 +185,17 @@ function ProjectDetailsPage() {
       <div className="section-padding space-y-6">
         <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 md:px-8 lg:grid-cols-[1.35fr_0.65fr]">
           <div className="space-y-10">
-            <Reveal>
-              <div
-                className="overflow-hidden rounded-[1.5rem] border border-border cursor-pointer group"
-                onClick={() => handleImageClick(project.banner, `${project.title} banner`)}
-              >
-                <img
+            {project.banner ? (
+              <Reveal>
+                <ScreenshotButton
                   src={project.banner}
                   alt={`${project.title} banner`}
-                  width={1280}
-                  height={720}
-                  className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  onOpen={handleImageClick}
+                  className="w-full rounded-[1.5rem]"
+                  eager
                 />
-              </div>
-            </Reveal>
+              </Reveal>
+            ) : null}
 
             <Reveal delay={0.05}>
               <h2 className="font-display text-2xl font-bold">{t("common.overview")}</h2>
@@ -168,7 +218,7 @@ function ProjectDetailsPage() {
                 </div>
                 <dl className="mt-6 space-y-3 border-t border-border pt-4 text-sm">
                   <div className="flex items-center justify-between gap-4">
-                    <dt className="text-muted-foreground">Year</dt>
+                    <dt className="text-muted-foreground">{t("project.year")}</dt>
                     <dd className="font-semibold">{project.year}</dd>
                   </div>
                 </dl>
@@ -180,9 +230,9 @@ function ProjectDetailsPage() {
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           {project.testingCredentials ? (
             <>
-              <h3 className="font-display text-lg font-bold text-red-600 underline">
+              <h2 className="font-display text-lg font-bold text-destructive underline">
                 {t("common.testingCredentials")}
-              </h3>
+              </h2>
               <div className="surface-panel my-6 py-6 px-4 rounded-lg">
                 <p className="whitespace-pre-line text-zinc-900 dark:text-zinc-100">
                   {tl(project.testingCredentials)}
@@ -192,25 +242,18 @@ function ProjectDetailsPage() {
           ) : null}
           {project.dashboardImages && project.dashboardImages.length > 0 ? (
             <Reveal delay={0.1}>
-              <h2 className="font-display text-2xl font-bold mb-6">Dashboard</h2>
+              <h2 className="font-display text-2xl font-bold mb-6">
+                {t("project.dashboardShots")}
+              </h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
                 {project.dashboardImages.map((image, index) => (
-                  <div
+                  <ScreenshotButton
                     key={`${image}-${index}`}
-                    className="overflow-hidden h-75 rounded-xl border border-border cursor-pointer group"
-                    onClick={() =>
-                      handleImageClick(image, `${project.title} dashboard screenshot ${index + 1}`)
-                    }
-                  >
-                    <img
-                      src={image}
-                      alt={`${project.title} dashboard screenshot ${index + 1}`}
-                      loading="lazy"
-                      width={1280}
-                      height={720}
-                      className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  </div>
+                    src={image}
+                    alt={`${project.title} dashboard screenshot ${index + 1}`}
+                    onOpen={handleImageClick}
+                    className="h-75 rounded-xl"
+                  />
                 ))}
               </div>
             </Reveal>
@@ -218,25 +261,16 @@ function ProjectDetailsPage() {
 
           {project.websiteImages && project.websiteImages.length > 0 ? (
             <Reveal delay={0.15}>
-              <h2 className="font-display text-2xl font-bold mt-8">Website</h2>
+              <h2 className="font-display text-2xl font-bold mt-8">{t("project.websiteShots")}</h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
                 {project.websiteImages.map((image, index) => (
-                  <div
+                  <ScreenshotButton
                     key={`${image}-${index}`}
-                    className="overflow-hidden h-75 rounded-xl border border-border cursor-pointer group"
-                    onClick={() =>
-                      handleImageClick(image, `${project.title} website screenshot ${index + 1}`)
-                    }
-                  >
-                    <img
-                      src={image}
-                      alt={`${project.title} website screenshot ${index + 1}`}
-                      loading="lazy"
-                      width={1280}
-                      height={720}
-                      className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  </div>
+                    src={image}
+                    alt={`${project.title} website screenshot ${index + 1}`}
+                    onOpen={handleImageClick}
+                    className="h-75 rounded-xl"
+                  />
                 ))}
               </div>
             </Reveal>

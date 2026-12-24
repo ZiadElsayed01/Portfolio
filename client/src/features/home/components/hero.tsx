@@ -1,22 +1,22 @@
 import { Link } from "@tanstack/react-router";
-import { motion } from "motion/react";
-import { ArrowRight, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
+import type { CSSProperties } from "react";
+import { Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 
-import heroAsset from "@/assets/hero.png";
+import heroAsset from "@/assets/hero.webp";
+import heroSmallAsset from "@/assets/hero-480.webp";
 import { Button } from "@/components/ui/button";
 import { contactInfo } from "@/features/contact/data";
-import { projects } from "@/features/projects/data";
 import { useI18n } from "@/lib/i18n";
 
-const ease = [0.16, 1, 0.3, 1] as const;
+const rise = (delay: number) => ({ "--rise-delay": `${delay}s` }) as CSSProperties;
 
-export function Hero() {
+export function Hero({ projectCount }: { projectCount: number }) {
   const { t } = useI18n();
 
   const stats = [
     { value: "React | Next", label: t("home.stat.stack") },
     { value: "1+", label: t("home.stat.years") },
-    { value: `${projects.length}`, label: t("home.stat.projects") },
+    { value: `${projectCount}`, label: t("home.stat.projects") },
   ];
 
   return (
@@ -26,48 +26,35 @@ export function Hero() {
 
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 py-20 md:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:py-28">
         <div>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease }}
-            className="text-sm font-semibold tracking-[0.24em] text-primary uppercase"
+          <p
+            style={rise(0)}
+            className="animate-rise text-sm font-semibold tracking-[0.24em] text-primary uppercase"
           >
             {t("home.greeting")}
-          </motion.p>
+          </p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.05, ease }}
-            className="mt-4 text-5xl leading-[0.95] font-extrabold text-balance md:text-7xl"
+          <h1
+            style={rise(0.05)}
+            className="animate-rise mt-4 text-5xl leading-[0.95] font-extrabold text-balance md:text-7xl"
           >
             {t("home.name")}
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.12, ease }}
-            className="mt-3 font-display text-2xl font-bold text-ember-gradient md:text-3xl"
+          <p
+            style={rise(0.12)}
+            className="animate-rise mt-3 font-display text-2xl font-bold text-ember-gradient md:text-3xl"
           >
             {t("home.role")}
-          </motion.p>
+          </p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.18, ease }}
-            className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg"
+          <p
+            style={rise(0.18)}
+            className="animate-rise mt-6 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg"
           >
             {t("home.tagline")}
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.24, ease }}
-            className="mt-8 flex flex-wrap items-center gap-3"
-          >
+          <div style={rise(0.24)} className="animate-rise mt-8 flex flex-wrap items-center gap-3">
             <Button asChild size="lg" className="rounded-full px-6 bg-primary text-white">
               <a href={contactInfo.whatsapp} target="_blank" rel="noreferrer">
                 {t("home.cta.contact")}
@@ -93,57 +80,53 @@ export function Hero() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="grid size-10 place-items-center rounded-full border border-[#0077b5] text-[#0077b5] transition-colors hover:bg-[#0077b5] hover:text-white dark:bg-[#0077b5] dark:text-white dark:border-transparent"
+                className="grid size-10 place-items-center rounded-full border border-[#006699] text-[#006699] transition-colors hover:bg-[#0077b5] hover:text-white dark:bg-[#0077b5] dark:text-white dark:border-transparent"
               >
                 <Linkedin className="size-4" />
               </a>
               <a
                 href={`mailto:${contactInfo.email}`}
-                aria-label="Email"
+                aria-label={t("contact.email")}
                 className="grid size-10 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
               >
                 <Mail className="size-4" />
               </a>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.dl
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.35 }}
-            className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-border pt-6"
+          <dl
+            style={rise(0.3)}
+            className="animate-rise mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-border pt-6"
           >
             {stats.map((stat) => (
-              <div key={stat.label}>
-                <dt className="font-display text-xl font-extrabold text-balance md:text-2xl">
+              <div key={stat.label} className="flex flex-col-reverse justify-end">
+                <dt className="mt-1 text-xs text-muted-foreground">{stat.label}</dt>
+                <dd className="font-display text-xl font-extrabold text-balance md:text-2xl">
                   {stat.value}
-                </dt>
-                <dd className="mt-1 text-xs text-muted-foreground">{stat.label}</dd>
+                </dd>
               </div>
             ))}
-          </motion.dl>
+          </dl>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.1, ease }}
-          className="relative mx-auto w-full max-w-md"
-        >
+        <div className="relative mx-auto w-full max-w-md animate-settle">
           <div className="absolute -inset-4 rounded-[2rem] bg-primary/12 blur-2xl" aria-hidden />
           <div className="relative overflow-hidden rounded-[1.75rem] border border-border ember-glow">
             <img
               src={heroAsset}
-              alt="Ziad El-Sayed, frontend developer"
-              width={1024}
-              height={1024}
+              srcSet={`${heroSmallAsset} 480w, ${heroAsset} 960w`}
+              sizes="(min-width: 480px) 448px, calc(100vw - 2.5rem)"
+              alt={t("a11y.portrait")}
+              fetchPriority="high"
+              width={960}
+              height={960}
               className="size-full object-cover"
             />
             <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-background/85 to-transparent p-5">
               <p className="font-display text-sm font-bold">{t("contact.locationValue")}</p>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

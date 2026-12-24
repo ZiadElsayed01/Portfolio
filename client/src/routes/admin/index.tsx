@@ -1,13 +1,39 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { BriefcaseBusiness, FolderKanban, Mail, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
+import { panelClass, QueryList } from "@/features/admin/components/admin-states";
 import { AdminPageHeader } from "@/features/admin/components/admin-ui";
+import { ProjectThumb } from "@/features/admin/components/project-thumb";
+import { formatDate } from "@/features/admin/format";
 import { api } from "@/lib/api/client";
 
 export const Route = createFileRoute("/admin/")({
   component: AdminOverview,
 });
+
+function SectionHeading({
+  title,
+  to,
+  link,
+}: {
+  title: string;
+  to: "/admin/messages" | "/admin/projects";
+  link: string;
+}) {
+  return (
+    <div className="mb-3 flex items-center justify-between gap-3">
+      <h2 className="text-base font-semibold">{title}</h2>
+      <Link
+        to={to}
+        className="flex items-center gap-1 rounded-md py-1 text-sm text-muted-foreground hover:text-foreground"
+      >
+        {link}
+        <ArrowRight className="size-4" aria-hidden />
+      </Link>
+    </div>
+  );
+}
 
 function AdminOverview() {
   const projects = useQuery({ queryKey: ["projects"], queryFn: api.getProjects });
@@ -15,32 +41,34 @@ function AdminOverview() {
   const experience = useQuery({ queryKey: ["experience"], queryFn: api.getExperience });
   const messages = useQuery({ queryKey: ["messages"], queryFn: api.getMessages });
 
-  const unread = messages.data?.filter((message) => !message.read).length ?? 0;
+  const unread = messages.data?.filter((message) => !message.read).length;
+  const featured = projects.data?.filter((project) => project.featured).length;
+  const skillCount = skills.data?.reduce((total, group) => total + group.items.length, 0);
 
-  const cards = [
+  const totals = [
     {
       to: "/admin/projects" as const,
       label: "Projects",
-      value: projects.data ? String(projects.data.length) : "—",
-      icon: FolderKanban,
+      value: projects.data?.length,
+      note: featured === undefined ? "" : `${featured} featured`,
     },
     {
       to: "/admin/skills" as const,
       label: "Skill groups",
-      value: skills.data ? String(skills.data.length) : "—",
-      icon: Sparkles,
+      value: skills.data?.length,
+      note: skillCount === undefined ? "" : `${skillCount} skills`,
     },
     {
       to: "/admin/experience" as const,
-      label: "Experience entries",
-      value: experience.data ? String(experience.data.length) : "—",
-      icon: BriefcaseBusiness,
+      label: "Experience",
+      value: experience.data?.length,
+      note: "entries",
     },
     {
       to: "/admin/messages" as const,
       label: "Messages",
-      value: messages.data ? `${messages.data.length} (${unread} unread)` : "—",
-      icon: Mail,
+      value: messages.data?.length,
+      note: unread === undefined ? "" : `${unread} unread`,
     },
   ];
 
@@ -48,24 +76,96 @@ function AdminOverview() {
     <>
       <AdminPageHeader
         title="Overview"
-        description="Manage the content shown across your portfolio."
+        description="What your portfolio shows right now, and who has written to you."
       />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {cards.map((card) => (
-          <Link
-            key={card.to}
-            to={card.to}
-            className="surface-panel flex items-center gap-4 p-5 transition-colors hover:bg-accent"
-          >
-            <span className="grid size-11 place-items-center rounded-lg bg-primary/10 text-primary">
-              <card.icon className="size-5" />
-            </span>
-            <div>
-              <p className="text-2xl font-bold">{card.value}</p>
-              <p className="text-xs text-muted-foreground">{card.label}</p>
-            </div>
-          </Link>
+
+      <ul
+        className={`${panelClass} grid grid-cols-2 gap-px overflow-hidden bg-border/40 lg:grid-cols-4`}
+      >
+        {totals.map((total) => (
+          <li key={total.to} className="bg-card">
+            <Link to={total.to} className="block h-full p-4 transition-colors hover:bg-accent">
+              <span className="block text-sm text-muted-foreground">{total.label}</span>
+              <span className="mt-1 block font-display text-3xl font-bold tabular-nums">
+                {total.value ?? "–"}
+              </span>
+              <span className="block text-xs text-muted-foreground">{total.note || "\u00a0"}</span>
+            </Link>
+          </li>
         ))}
+      </ul>
+
+      <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
+        <section className="min-w-0">
+          <SectionHeading title="Latest messages" to="/admin/messages" link="Open inbox" />
+          <QueryList
+            query={messages}
+            what="messages"
+            empty={{ title: "No messages yet", hint: "Messages from your contact form land here." }}
+          >
+            {(all) => (
+              <ul className={`${panelClass} divide-y divide-border/40`}>
+                {all.slice(0, 4).map((message) => (
+                  <li key={message._id}>
+                    <Link to="/admin/messages" className="block p-3 hover:bg-accent">
+                      <span className="flex items-baseline justify-between gap-3">
+                        <span
+                          className={`truncate text-sm ${message.read ? "font-medium" : "font-bold"}`}
+                        >
+                          {message.read ? null : (
+                            <>
+                              <span
+                                aria-hidden
+                                className="me-2 inline-block size-2 rounded-full bg-primary"
+                              />
+                              <span className="sr-only">Unread: </span>
+                            </>
+                          )}
+                          {message.name}
+                        </span>
+                        <time
+                          dateTime={message.createdAt}
+                          className="shrink-0 text-xs text-muted-foreground"
+                        >
+                          {formatDate(message.createdAt)}
+                        </time>
+                      </span>
+                      <span
+                        dir="auto"
+                        className="mt-0.5 block truncate text-xs text-muted-foreground"
+                      >
+                        {message.message}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </QueryList>
+        </section>
+
+        <section className="min-w-0">
+          <SectionHeading title="Projects on your site" to="/admin/projects" link="Manage" />
+          <QueryList
+            query={projects}
+            what="projects"
+            empty={{ title: "No projects yet", hint: "Add your first one from Projects." }}
+          >
+            {(all) => (
+              <ul className={`${panelClass} divide-y divide-border/40`}>
+                {all.slice(0, 4).map((project) => (
+                  <li key={project._id} className="flex items-center gap-3 p-3">
+                    <ProjectThumb project={project} />
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium">{project.title}</p>
+                      <p className="text-xs text-muted-foreground">{project.year}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </QueryList>
+        </section>
       </div>
     </>
   );

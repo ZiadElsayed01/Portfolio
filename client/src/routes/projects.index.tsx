@@ -39,7 +39,7 @@ function ProjectsPage() {
       />
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((project, index) => (
-          <ProjectCard key={project.slug} project={project} index={index} />
+          <ProjectCard key={project.slug} project={project} index={index} as="h2" />
         ))}
       </div>
     </PageShell>

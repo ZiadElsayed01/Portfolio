@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Pencil, Plus, Trash2, X } from "lucide-react";
+import { Plus, X } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ import {
   LocalizedField,
   TextField,
 } from "@/features/admin/components/admin-ui";
+import { ExperienceList } from "@/features/admin/components/experience-list";
 import { slugify } from "@/features/admin/slug";
 import { api } from "@/lib/api/client";
 import type { ApiExperience, ExperienceInput } from "@/lib/api/types";
@@ -52,13 +53,12 @@ function AdminExperience() {
       setError(err instanceof Error ? err.message : "Could not save experience entry."),
   });
 
-  const remove = useMutation({
-    mutationFn: (id: string) => api.deleteExperience(id),
-    onSuccess: () => void queryClient.invalidateQueries({ queryKey: ["experience"] }),
-  });
-
   function startCreate() {
-    setForm({ ...emptyExperience, order: experience.data?.length ?? 0, bullets: [{ en: "", ar: "" }] });
+    setForm({
+      ...emptyExperience,
+      order: experience.data?.length ?? 0,
+      bullets: [{ en: "", ar: "" }],
+    });
     setEditId(null);
     setError("");
   }
@@ -108,13 +108,15 @@ function AdminExperience() {
   return (
     <>
       <AdminPageHeader
-        title="Experience"
+        title={form ? (editId ? "Edit entry" : "New entry") : "Experience"}
         description="Your work history and roles."
         action={
-          <Button onClick={startCreate} className="rounded-full">
-            <Plus className="size-4" />
-            New entry
-          </Button>
+          form ? null : (
+            <Button onClick={startCreate} className="rounded-full">
+              <Plus className="size-4" />
+              New entry
+            </Button>
+          )
         }
       />
 
@@ -203,45 +205,7 @@ function AdminExperience() {
           />
         </FormPanel>
       ) : (
-        <div className="space-y-3">
-          {experience.isLoading ? (
-            <p className="text-sm text-muted-foreground">Loading…</p>
-          ) : experience.isError ? (
-            <p className="text-sm text-destructive">Could not load experience.</p>
-          ) : experience.data && experience.data.length > 0 ? (
-            experience.data.map((item) => (
-              <div
-                key={item._id}
-                className="surface-panel flex items-start justify-between gap-4 p-4"
-              >
-                <div className="min-w-0">
-                  <p className="font-medium">
-                    {item.role.en} · {item.company}
-                  </p>
-                  <p className="mt-0.5 text-xs text-muted-foreground">{item.period.en}</p>
-                </div>
-                <div className="flex shrink-0 gap-1">
-                  <Button variant="ghost" size="icon" onClick={() => startEdit(item)}>
-                    <Pencil className="size-4" />
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => {
-                      if (confirm(`Delete "${item.role.en}"?`)) {
-                        remove.mutate(item._id);
-                      }
-                    }}
-                  >
-                    <Trash2 className="size-4 text-destructive" />
-                  </Button>
-                </div>
-              </div>
-            ))
-          ) : (
-            <p className="text-sm text-muted-foreground">No experience entries yet.</p>
-          )}
-        </div>
+        <ExperienceList query={experience} onEdit={startEdit} />
       )}
     </>
   );

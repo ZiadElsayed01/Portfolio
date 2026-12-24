@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import {
   LocalizedField,
   TextField,
 } from "@/features/admin/components/admin-ui";
+import { SkillsList } from "@/features/admin/components/skills-list";
 import { TagListField } from "@/features/admin/components/form-fields";
 import { slugify } from "@/features/admin/slug";
 import { api } from "@/lib/api/client";
@@ -47,11 +48,6 @@ function AdminSkills() {
     onError: (err) => setError(err instanceof Error ? err.message : "Could not save skill group."),
   });
 
-  const remove = useMutation({
-    mutationFn: (id: string) => api.deleteSkill(id),
-    onSuccess: () => void queryClient.invalidateQueries({ queryKey: ["skills"] }),
-  });
-
   function startCreate() {
     setForm({ ...emptySkill, order: skills.data?.length ?? 0 });
     setEditId(null);
@@ -80,13 +76,15 @@ function AdminSkills() {
   return (
     <>
       <AdminPageHeader
-        title="Skills"
+        title={form ? (editId ? "Edit group" : "New group") : "Skills"}
         description="Group the skills shown on your portfolio."
         action={
-          <Button onClick={startCreate} className="rounded-full">
-            <Plus className="size-4" />
-            New group
-          </Button>
+          form ? null : (
+            <Button onClick={startCreate} className="rounded-full">
+              <Plus className="size-4" />
+              New group
+            </Button>
+          )
         }
       />
 
@@ -129,44 +127,7 @@ function AdminSkills() {
           />
         </FormPanel>
       ) : (
-        <div className="space-y-3">
-          {skills.isLoading ? (
-            <p className="text-sm text-muted-foreground">Loading…</p>
-          ) : skills.isError ? (
-            <p className="text-sm text-destructive">Could not load skill groups.</p>
-          ) : skills.data && skills.data.length > 0 ? (
-            skills.data.map((group) => (
-              <div
-                key={group._id}
-                className="surface-panel flex items-start justify-between gap-4 p-4"
-              >
-                <div className="min-w-0">
-                  <p className="font-medium">{group.title.en || group.id}</p>
-                  <p className="mt-0.5 text-xs text-muted-foreground">{group.title.ar}</p>
-                  <p className="mt-2 text-xs text-muted-foreground">{group.items.length} items</p>
-                </div>
-                <div className="flex shrink-0 gap-1">
-                  <Button variant="ghost" size="icon" onClick={() => startEdit(group)}>
-                    <Pencil className="size-4" />
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => {
-                      if (confirm(`Delete "${group.title.en || group.id}"?`)) {
-                        remove.mutate(group._id);
-                      }
-                    }}
-                  >
-                    <Trash2 className="size-4 text-destructive" />
-                  </Button>
-                </div>
-              </div>
-            ))
-          ) : (
-            <p className="text-sm text-muted-foreground">No skill groups yet.</p>
-          )}
-        </div>
+        <SkillsList query={skills} onEdit={startEdit} />
       )}
     </>
   );
