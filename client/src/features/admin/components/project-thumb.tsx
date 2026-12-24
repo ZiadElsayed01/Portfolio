@@ -1,11 +1,13 @@
 import { ImageOff } from "lucide-react";
 
 import { projects as bundledProjects } from "@/features/projects/data";
+import { imageSrc } from "@/lib/api/client";
 import type { ApiProject } from "@/lib/api/types";
 
 /** The banner the public site shows: the saved one, else the bundled image for the slug. */
 export function ProjectThumb({ project }: { project: ApiProject }) {
-  const src = project.banner || bundledProjects.find((item) => item.slug === project.slug)?.banner;
+  const src =
+    imageSrc(project.banner) || bundledProjects.find((item) => item.slug === project.slug)?.banner;
 
   return src ? (
     <img

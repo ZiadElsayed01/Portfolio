@@ -4,6 +4,7 @@ import { z } from "zod";
 import { ExperienceModel } from "../models/Experience.js";
 import { requireAuth } from "../middleware/auth.js";
 import { asyncHandler } from "../middleware/error.js";
+import { invalid } from "../lib/validation.js";
 
 const router = Router();
 
@@ -13,7 +14,7 @@ const localizedSchema = z.object({
 });
 
 const experienceBodySchema = z.object({
-  id: z.string().min(1),
+  id: z.string().trim().min(1),
   role: localizedSchema.optional(),
   company: z.string().optional(),
   type: localizedSchema.optional(),
@@ -36,7 +37,7 @@ router.post(
   asyncHandler(async (req, res) => {
     const parsed = experienceBodySchema.safeParse(req.body);
     if (!parsed.success) {
-      res.status(400).json({ error: "Invalid experience data" });
+      res.status(400).json({ error: invalid("experience", parsed.error) });
       return;
     }
     const created = await ExperienceModel.create(parsed.data);
@@ -54,7 +55,7 @@ router.put(
     }
     const parsed = experienceBodySchema.partial().safeParse(req.body);
     if (!parsed.success) {
-      res.status(400).json({ error: "Invalid experience data" });
+      res.status(400).json({ error: invalid("experience", parsed.error) });
       return;
     }
     const updated = await ExperienceModel.findByIdAndUpdate(req.params.id, parsed.data, {

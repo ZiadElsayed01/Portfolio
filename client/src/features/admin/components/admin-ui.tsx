@@ -112,45 +112,6 @@ export function LocalizedField({
   );
 }
 
-export function ListField({
-  label,
-  value,
-  onChange,
-  hint,
-  rows = 4,
-}: {
-  label: string;
-  value: string[];
-  onChange: (value: string[]) => void;
-  hint?: string;
-  rows?: number;
-}) {
-  const id = useId();
-  return (
-    <div className="space-y-2">
-      <Label htmlFor={id}>{label}</Label>
-      <Textarea
-        id={id}
-        aria-describedby={`${id}-hint`}
-        rows={rows}
-        value={value.join("\n")}
-        placeholder="One item per line"
-        onChange={(event) =>
-          onChange(
-            event.target.value
-              .split("\n")
-              .map((item) => item.trim())
-              .filter(Boolean),
-          )
-        }
-      />
-      <p id={`${id}-hint`} className="text-xs text-muted-foreground">
-        {hint ?? "One item per line."}
-      </p>
-    </div>
-  );
-}
-
 export function FormActions({
   onSave,
   onCancel,

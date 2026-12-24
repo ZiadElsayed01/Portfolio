@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useIsMutating, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 import { useState } from "react";
 
@@ -10,12 +10,16 @@ import {
   AdminPageHeader,
   FormActions,
   FormPanel,
-  ListField,
   LocalizedField,
   TextField,
 } from "@/features/admin/components/admin-ui";
 import { ProjectsList } from "@/features/admin/components/projects-list";
+import { TagListField } from "@/features/admin/components/form-fields";
+import { ImageField, ImageListField } from "@/features/admin/components/image-fields";
+import { slugify } from "@/features/admin/slug";
+import { projects as builtInProjects } from "@/features/projects/data";
 import { api } from "@/lib/api/client";
+import { UPLOAD_KEY } from "@/lib/image-upload";
 import type { ApiProject, ProjectInput } from "@/lib/api/types";
 
 export const Route = createFileRoute("/admin/projects")({
@@ -39,6 +43,28 @@ const emptyProject: ProjectInput = {
   order: 0,
 };
 
+const LINKS = [
+  ["demo", "Demo URL"],
+  ["dashboard", "Dashboard URL"],
+  ["github", "GitHub URL"],
+] as const;
+
+/** What would leave the project broken on the site, or be refused when saving. */
+function findProblems(form: ProjectInput, hasBuiltInBanner: boolean): string[] {
+  const problems: string[] = [];
+  if (!form.title.trim()) problems.push("Add a title.");
+  if (!/^[^\s/?#]+$/.test(form.slug.trim())) {
+    problems.push("Add a slug without spaces, such as my-project.");
+  }
+  if (!form.banner && !hasBuiltInBanner) problems.push("Add a banner image.");
+  for (const [key, label] of LINKS) {
+    if (form[key] && !/^https?:\/\/\S+$/i.test(form[key].trim())) {
+      problems.push(`${label} must start with https://`);
+    }
+  }
+  return problems;
+}
+
 function AdminProjects() {
   const queryClient = useQueryClient();
   const [form, setForm] = useState<ProjectInput | null>(null);
@@ -46,6 +72,9 @@ function AdminProjects() {
   const [error, setError] = useState("");
 
   const projects = useQuery({ queryKey: ["projects"], queryFn: api.getProjects });
+  const uploading = useIsMutating({ mutationKey: UPLOAD_KEY }) > 0;
+  // The pictures the site falls back to while a project has none of its own.
+  const builtIn = builtInProjects.find((project) => project.slug === form?.slug);
 
   const save = useMutation({
     mutationFn: (data: ProjectInput) =>
@@ -87,6 +116,28 @@ function AdminProjects() {
     setError("");
   }
 
+  function setImages(
+    key: "websiteImages" | "dashboardImages",
+    update: (current: string[]) => string[],
+  ) {
+    setForm((current) => current && { ...current, [key]: update(current[key]) });
+  }
+
+  function submit() {
+    if (!form) return;
+    const problems = findProblems(form, Boolean(builtIn?.banner));
+    if (uploading) problems.push("Wait for the pictures to finish uploading.");
+    setError(problems.join(" "));
+    if (problems.length) return;
+    save.mutate({
+      ...form,
+      slug: form.slug.trim(),
+      demo: form.demo.trim(),
+      dashboard: form.dashboard.trim(),
+      github: form.github.trim(),
+    });
+  }
+
   return (
     <>
       <AdminPageHeader
@@ -103,15 +154,24 @@ function AdminProjects() {
       />
 
       {form ? (
-        <FormPanel>
+        // A new panel per project, so nothing typed or uploading carries over.
+        <FormPanel key={editId ?? "new"}>
           <div className="grid gap-4 sm:grid-cols-2">
+            <TextField
+              label="Title"
+              value={form.title}
+              onChange={(title) => {
+                // On a new project the slug follows the title until it is edited by hand.
+                const follows = !editId && form.slug === slugify(form.title);
+                setForm({ ...form, title, slug: follows ? slugify(title) : form.slug });
+              }}
+            />
             <TextField
               label="Slug"
               value={form.slug}
               onChange={(slug) => setForm({ ...form, slug })}
               hint="Unique key used in the project URL."
             />
-            <TextField label="Title" value={form.title} onChange={(title) => setForm({ ...form, title })} />
           </div>
 
           <LocalizedField
@@ -127,14 +187,18 @@ function AdminProjects() {
             multiline
             rows={4}
           />
-          <ListField
+          <TagListField
             label="Technologies"
             value={form.technologies}
             onChange={(technologies) => setForm({ ...form, technologies })}
           />
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <TextField label="Year" value={form.year} onChange={(year) => setForm({ ...form, year })} />
+            <TextField
+              label="Year"
+              value={form.year}
+              onChange={(year) => setForm({ ...form, year })}
+            />
             <TextField
               label="Order"
               type="number"
@@ -143,32 +207,41 @@ function AdminProjects() {
             />
           </div>
 
-          <TextField
-            label="Banner image URL"
+          <ImageField
+            label="Banner image"
             value={form.banner}
-            onChange={(banner) => setForm({ ...form, banner })}
+            builtIn={builtIn?.banner}
+            onChange={(banner) => setForm((current) => current && { ...current, banner })}
           />
-          <ListField
+          <ImageListField
             label="Website images"
             value={form.websiteImages}
-            onChange={(websiteImages) => setForm({ ...form, websiteImages })}
-            hint="One image URL per line."
+            builtIn={builtIn?.websiteImages}
+            onChange={(update) => setImages("websiteImages", update)}
           />
-          <ListField
+          <ImageListField
             label="Dashboard images"
             value={form.dashboardImages}
-            onChange={(dashboardImages) => setForm({ ...form, dashboardImages })}
-            hint="One image URL per line."
+            builtIn={builtIn?.dashboardImages}
+            onChange={(update) => setImages("dashboardImages", update)}
           />
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <TextField label="Demo URL" value={form.demo} onChange={(demo) => setForm({ ...form, demo })} />
+            <TextField
+              label="Demo URL"
+              value={form.demo}
+              onChange={(demo) => setForm({ ...form, demo })}
+            />
             <TextField
               label="Dashboard URL"
               value={form.dashboard}
               onChange={(dashboard) => setForm({ ...form, dashboard })}
             />
-            <TextField label="GitHub URL" value={form.github} onChange={(github) => setForm({ ...form, github })} />
+            <TextField
+              label="GitHub URL"
+              value={form.github}
+              onChange={(github) => setForm({ ...form, github })}
+            />
           </div>
 
           <LocalizedField
@@ -187,9 +260,13 @@ function AdminProjects() {
             <Label htmlFor="featured">Featured on the home page</Label>
           </div>
 
-          {error ? <p className="text-sm text-destructive">{error}</p> : null}
+          {error ? (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          ) : null}
           <FormActions
-            onSave={() => save.mutate(form)}
+            onSave={submit}
             onCancel={() => {
               setForm(null);
               setEditId(null);

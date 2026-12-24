@@ -62,7 +62,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       setLocale,
       toggleLocale: () => setLocale(locale === "en" ? "ar" : "en"),
       t: (key) => dictionaries[locale][key] ?? dictionaries.en[key],
-      tl: (value) => value[locale] ?? value.en,
+      // A field left empty in one language shows the other, not a blank.
+      tl: (value) => value[locale] || value.en || value.ar,
     }),
     [locale, setLocale],
   );

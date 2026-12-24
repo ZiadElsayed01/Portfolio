@@ -5,6 +5,7 @@ import { CORS_ORIGIN } from "./config/env.js";
 import { errorHandler, notFound } from "./middleware/error.js";
 import authRouter from "./routes/auth.js";
 import experienceRouter from "./routes/experience.js";
+import imagesRouter from "./routes/images.js";
 import messagesRouter from "./routes/messages.js";
 import projectsRouter from "./routes/projects.js";
 import skillsRouter from "./routes/skills.js";
@@ -54,6 +55,7 @@ app.use("/api/projects", projectsRouter);
 app.use("/api/skills", skillsRouter);
 app.use("/api/experience", experienceRouter);
 app.use("/api/messages", messagesRouter);
+app.use("/api/images", imagesRouter);
 
 app.use(notFound);
 app.use(errorHandler);

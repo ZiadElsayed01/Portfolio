@@ -1,9 +1,11 @@
 import { Router } from "express";
 import mongoose from "mongoose";
 import { z } from "zod";
+import { pruneUnusedImages } from "../lib/images.js";
 import { ProjectModel } from "../models/Project.js";
 import { requireAuth } from "../middleware/auth.js";
 import { asyncHandler } from "../middleware/error.js";
+import { invalid } from "../lib/validation.js";
 
 const router = Router();
 
@@ -12,9 +14,13 @@ const localizedSchema = z.object({
   ar: z.string().default(""),
 });
 
+/** Empty, or a full web address: these become links on the public site. */
+const linkSchema = z.union([z.literal(""), z.url({ protocol: /^https?$/ })]);
+
 const projectBodySchema = z.object({
-  slug: z.string().min(1),
-  title: z.string().min(1),
+  // The slug is part of the page address, so it cannot hold spaces or separators.
+  slug: z.string().trim().regex(/^[^\s/?#]+$/),
+  title: z.string().trim().min(1),
   year: z.string().optional(),
   description: localizedSchema.optional(),
   longDescription: localizedSchema.optional(),
@@ -22,9 +28,9 @@ const projectBodySchema = z.object({
   banner: z.string().optional(),
   dashboardImages: z.array(z.string()).optional(),
   websiteImages: z.array(z.string()).optional(),
-  demo: z.string().optional(),
-  dashboard: z.string().optional(),
-  github: z.string().optional(),
+  demo: linkSchema.optional(),
+  dashboard: linkSchema.optional(),
+  github: linkSchema.optional(),
   featured: z.boolean().optional(),
   testingCredentials: localizedSchema.optional(),
   order: z.number().optional(),
@@ -56,10 +62,11 @@ router.post(
   asyncHandler(async (req, res) => {
     const parsed = projectBodySchema.safeParse(req.body);
     if (!parsed.success) {
-      res.status(400).json({ error: "Invalid project data" });
+      res.status(400).json({ error: invalid("project", parsed.error) });
       return;
     }
     const created = await ProjectModel.create(parsed.data);
+    await pruneUnusedImages();
     res.status(201).json(created);
   }),
 );
@@ -74,7 +81,7 @@ router.put(
     }
     const parsed = projectBodySchema.partial().safeParse(req.body);
     if (!parsed.success) {
-      res.status(400).json({ error: "Invalid project data" });
+      res.status(400).json({ error: invalid("project", parsed.error) });
       return;
     }
     const updated = await ProjectModel.findByIdAndUpdate(req.params.id, parsed.data, {
@@ -84,6 +91,7 @@ router.put(
       res.status(404).json({ error: "Project not found" });
       return;
     }
+    await pruneUnusedImages();
     res.json(updated);
   }),
 );
@@ -101,6 +109,7 @@ router.delete(
       res.status(404).json({ error: "Project not found" });
       return;
     }
+    await pruneUnusedImages();
     res.json({ success: true });
   }),
 );

@@ -14,6 +14,7 @@ import {
   TextField,
 } from "@/features/admin/components/admin-ui";
 import { ExperienceList } from "@/features/admin/components/experience-list";
+import { slugify } from "@/features/admin/slug";
 import { api } from "@/lib/api/client";
 import type { ApiExperience, ExperienceInput } from "@/lib/api/types";
 
@@ -53,7 +54,11 @@ function AdminExperience() {
   });
 
   function startCreate() {
-    setForm({ ...emptyExperience, order: experience.data?.length ?? 0, bullets: [{ en: "", ar: "" }] });
+    setForm({
+      ...emptyExperience,
+      order: experience.data?.length ?? 0,
+      bullets: [{ en: "", ar: "" }],
+    });
     setEditId(null);
     setError("");
   }
@@ -76,6 +81,18 @@ function AdminExperience() {
     if (!form) return;
     const bullets = form.bullets.map((bullet, i) => (i === index ? value : bullet));
     setForm({ ...form, bullets });
+  }
+
+  function submit() {
+    if (!form) return;
+    if (!(form.role.en || form.role.ar).trim()) return setError("Add a role.");
+    if (!form.company.trim()) return setError("Add a company.");
+    setError("");
+    save.mutate({
+      ...form,
+      id: form.id.trim() || slugify(form.company) || "experience",
+      bullets: form.bullets.filter((b) => b.en || b.ar),
+    });
   }
 
   function addBullet() {
@@ -105,11 +122,32 @@ function AdminExperience() {
 
       {form ? (
         <FormPanel>
-          <TextField label="ID" value={form.id} onChange={(id) => setForm({ ...form, id })} hint="Unique key, e.g. elevatetech" />
-          <LocalizedField label="Role" value={form.role} onChange={(role) => setForm({ ...form, role })} />
-          <TextField label="Company" value={form.company} onChange={(company) => setForm({ ...form, company })} />
-          <LocalizedField label="Type" value={form.type} onChange={(type) => setForm({ ...form, type })} />
-          <LocalizedField label="Period" value={form.period} onChange={(period) => setForm({ ...form, period })} />
+          <TextField
+            label="ID"
+            value={form.id}
+            onChange={(id) => setForm({ ...form, id })}
+            hint="Unique key, e.g. elevatetech. Leave empty to use the company name."
+          />
+          <LocalizedField
+            label="Role"
+            value={form.role}
+            onChange={(role) => setForm({ ...form, role })}
+          />
+          <TextField
+            label="Company"
+            value={form.company}
+            onChange={(company) => setForm({ ...form, company })}
+          />
+          <LocalizedField
+            label="Type"
+            value={form.type}
+            onChange={(type) => setForm({ ...form, type })}
+          />
+          <LocalizedField
+            label="Period"
+            value={form.period}
+            onChange={(period) => setForm({ ...form, period })}
+          />
 
           <div className="space-y-2">
             <Label>Highlights</Label>
@@ -119,16 +157,23 @@ function AdminExperience() {
                   <Input
                     value={bullet.en}
                     placeholder="English"
+                    aria-label={`Highlight ${index + 1} in English`}
                     onChange={(event) => updateBullet(index, { ...bullet, en: event.target.value })}
                   />
                   <Input
                     value={bullet.ar}
                     placeholder="العربية"
+                    aria-label={`Highlight ${index + 1} in Arabic`}
                     dir="rtl"
                     onChange={(event) => updateBullet(index, { ...bullet, ar: event.target.value })}
                   />
                 </div>
-                <Button variant="ghost" size="icon" onClick={() => removeBullet(index)}>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={`Remove highlight ${index + 1}`}
+                  onClick={() => removeBullet(index)}
+                >
                   <X className="size-4" />
                 </Button>
               </div>
@@ -145,11 +190,13 @@ function AdminExperience() {
             value={String(form.order ?? 0)}
             onChange={(value) => setForm({ ...form, order: Number(value) || 0 })}
           />
-          {error ? <p className="text-sm text-destructive">{error}</p> : null}
+          {error ? (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          ) : null}
           <FormActions
-            onSave={() =>
-              save.mutate({ ...form, bullets: form.bullets.filter((b) => b.en || b.ar) })
-            }
+            onSave={submit}
             onCancel={() => {
               setForm(null);
               setEditId(null);

@@ -5,7 +5,7 @@ import { experiences as staticExperience } from "@/features/experience/data";
 import { projects as staticProjects } from "@/features/projects/data";
 import { skillGroups as staticSkills } from "@/features/skills/data";
 
-import { api, ApiError, isApiConfigured } from "./client";
+import { api, ApiError, imageSrc, isApiConfigured } from "./client";
 import type { ApiExperience, ApiProject, ApiSkillGroup } from "./types";
 
 // Static images live in the frontend bundle (Vite hashed asset URLs), so the
@@ -20,11 +20,13 @@ function toProject(p: ApiProject): Project {
     description: p.description,
     longDescription: p.longDescription,
     technologies: p.technologies?.length ? p.technologies : (fallback?.technologies ?? []),
-    banner: p.banner || fallback?.banner || "",
+    banner: imageSrc(p.banner) || fallback?.banner || "",
     dashboardImages: p.dashboardImages?.length
-      ? p.dashboardImages
+      ? p.dashboardImages.map(imageSrc)
       : (fallback?.dashboardImages ?? []),
-    websiteImages: p.websiteImages?.length ? p.websiteImages : (fallback?.websiteImages ?? []),
+    websiteImages: p.websiteImages?.length
+      ? p.websiteImages.map(imageSrc)
+      : (fallback?.websiteImages ?? []),
     demo: p.demo,
     dashboard: p.dashboard,
     github: p.github,
