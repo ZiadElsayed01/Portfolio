@@ -149,7 +149,7 @@ function ContactPage() {
               <Button
                 asChild
                 variant="outline"
-                className="rounded-full border-[#0077b5] text-[#0077b5] hover:bg-[#0077b5] hover:text-white dark:bg-[#0077b5] dark:text-white dark:border-transparent"
+                className="rounded-full border-[#006699] text-[#006699] hover:bg-[#0077b5] hover:text-white dark:bg-[#0077b5] dark:text-white dark:border-transparent"
               >
                 <a href={contactInfo.linkedin} target="_blank" rel="noreferrer">
                   <Linkedin className="size-4" />
