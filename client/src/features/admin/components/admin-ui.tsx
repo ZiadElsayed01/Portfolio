@@ -1,8 +1,12 @@
+import { Loader2 } from "lucide-react";
+import { useEffect, useId } from "react";
 import type { ReactNode } from "react";
 
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { panelClass } from "@/features/admin/components/admin-states";
 
 export function AdminPageHeader({
   title,
@@ -39,16 +43,23 @@ export function TextField({
   type?: string;
   hint?: string;
 }) {
+  const id = useId();
   return (
     <div className="space-y-2">
-      <Label>{label}</Label>
+      <Label htmlFor={id}>{label}</Label>
       <Input
+        id={id}
+        aria-describedby={hint ? `${id}-hint` : undefined}
         type={type}
         value={value}
         placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}
       />
-      {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
+      {hint ? (
+        <p id={`${id}-hint`} className="text-xs text-muted-foreground">
+          {hint}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -67,31 +78,37 @@ export function LocalizedField({
   rows?: number;
 }) {
   const Control = multiline ? Textarea : Input;
+  const id = useId();
   return (
-    <div className="space-y-2">
-      <Label>{label}</Label>
-      <div className="grid gap-2 sm:grid-cols-2">
+    <fieldset className="space-y-2">
+      <legend className="mb-2 text-sm font-medium">{label}</legend>
+      <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1">
           <Control
+            id={`${id}-en`}
             value={value.en}
-            placeholder="English"
             rows={multiline ? rows : undefined}
             onChange={(event) => onChange({ ...value, en: event.target.value })}
           />
-          <span className="text-[11px] text-muted-foreground">English</span>
+          <label htmlFor={`${id}-en`} className="block text-xs text-muted-foreground">
+            English
+          </label>
         </div>
         <div className="space-y-1">
           <Control
+            id={`${id}-ar`}
             value={value.ar}
-            placeholder="العربية"
             dir="rtl"
+            lang="ar"
             rows={multiline ? rows : undefined}
             onChange={(event) => onChange({ ...value, ar: event.target.value })}
           />
-          <span className="text-[11px] text-muted-foreground">العربية</span>
+          <label htmlFor={`${id}-ar`} className="block text-xs text-muted-foreground">
+            العربية
+          </label>
         </div>
       </div>
-    </div>
+    </fieldset>
   );
 }
 
@@ -108,10 +125,13 @@ export function ListField({
   hint?: string;
   rows?: number;
 }) {
+  const id = useId();
   return (
     <div className="space-y-2">
-      <Label>{label}</Label>
+      <Label htmlFor={id}>{label}</Label>
       <Textarea
+        id={id}
+        aria-describedby={`${id}-hint`}
         rows={rows}
         value={value.join("\n")}
         placeholder="One item per line"
@@ -124,7 +144,9 @@ export function ListField({
           )
         }
       />
-      <p className="text-xs text-muted-foreground">{hint ?? "One item per line."}</p>
+      <p id={`${id}-hint`} className="text-xs text-muted-foreground">
+        {hint ?? "One item per line."}
+      </p>
     </div>
   );
 }
@@ -141,27 +163,29 @@ export function FormActions({
   saveLabel?: string;
 }) {
   return (
-    <div className="flex items-center gap-2 pt-2">
-      <button
-        type="button"
-        onClick={onSave}
-        disabled={saving}
-        className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
-      >
+    <div className="sticky bottom-0 -mx-4 -mb-4 flex items-center gap-2 rounded-b-xl border-t border-border/50 bg-card px-4 py-3 sm:-mx-6 sm:-mb-6 sm:px-6">
+      <Button type="button" onClick={onSave} disabled={saving} className="rounded-full px-5">
+        {saving ? <Loader2 className="motion-safe:animate-spin" aria-hidden /> : null}
         {saving ? "Saving…" : saveLabel}
-      </button>
-      <button
+      </Button>
+      <Button
         type="button"
+        variant="outline"
         onClick={onCancel}
         disabled={saving}
-        className="inline-flex items-center justify-center rounded-full border border-input px-5 py-2.5 text-sm font-medium transition-colors hover:bg-accent disabled:opacity-60"
+        className="rounded-full px-5"
       >
         Cancel
-      </button>
+      </Button>
     </div>
   );
 }
 
 export function FormPanel({ children }: { children: ReactNode }) {
-  return <div className="surface-panel space-y-4 p-6">{children}</div>;
+  // The form replaces a list the user may have scrolled down, so start at the top.
+  useEffect(() => {
+    // Braces matter: newer browsers return a promise here, which is not a cleanup function.
+    window.scrollTo({ top: 0 });
+  }, []);
+  return <div className={`${panelClass} space-y-5 p-4 sm:p-6`}>{children}</div>;
 }

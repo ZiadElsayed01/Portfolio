@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useState } from "react";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
@@ -15,6 +14,7 @@ import {
   LocalizedField,
   TextField,
 } from "@/features/admin/components/admin-ui";
+import { ProjectsList } from "@/features/admin/components/projects-list";
 import { api } from "@/lib/api/client";
 import type { ApiProject, ProjectInput } from "@/lib/api/types";
 
@@ -59,11 +59,6 @@ function AdminProjects() {
     onError: (err) => setError(err instanceof Error ? err.message : "Could not save project."),
   });
 
-  const remove = useMutation({
-    mutationFn: (id: string) => api.deleteProject(id),
-    onSuccess: () => void queryClient.invalidateQueries({ queryKey: ["projects"] }),
-  });
-
   function startCreate() {
     setForm({ ...emptyProject, order: projects.data?.length ?? 0 });
     setEditId(null);
@@ -95,13 +90,15 @@ function AdminProjects() {
   return (
     <>
       <AdminPageHeader
-        title="Projects"
+        title={form ? (editId ? "Edit project" : "New project") : "Projects"}
         description="Add, edit and order the projects shown on your portfolio."
         action={
-          <Button onClick={startCreate} className="rounded-full">
-            <Plus className="size-4" />
-            New project
-          </Button>
+          form ? null : (
+            <Button onClick={startCreate} className="rounded-full">
+              <Plus className="size-4" />
+              New project
+            </Button>
+          )
         }
       />
 
@@ -201,46 +198,7 @@ function AdminProjects() {
           />
         </FormPanel>
       ) : (
-        <div className="space-y-3">
-          {projects.isLoading ? (
-            <p className="text-sm text-muted-foreground">Loading…</p>
-          ) : projects.isError ? (
-            <p className="text-sm text-destructive">Could not load projects.</p>
-          ) : projects.data && projects.data.length > 0 ? (
-            projects.data.map((project) => (
-              <div
-                key={project._id}
-                className="surface-panel flex items-start justify-between gap-4 p-4"
-              >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <p className="truncate font-medium">{project.title}</p>
-                    {project.featured ? <Badge>Featured</Badge> : null}
-                  </div>
-                  <p className="mt-0.5 text-xs text-muted-foreground">
-                    {project.slug} · {project.year}
-                  </p>
-                </div>
-                <div className="flex shrink-0 gap-1">
-                  <Button variant="ghost" size="icon" onClick={() => startEdit(project)}>
-                    <Pencil className="size-4" />
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => {
-                      if (confirm(`Delete "${project.title}"?`)) remove.mutate(project._id);
-                    }}
-                  >
-                    <Trash2 className="size-4 text-destructive" />
-                  </Button>
-                </div>
-              </div>
-            ))
-          ) : (
-            <p className="text-sm text-muted-foreground">No projects yet.</p>
-          )}
-        </div>
+        <ProjectsList query={projects} onEdit={startEdit} />
       )}
     </>
   );
