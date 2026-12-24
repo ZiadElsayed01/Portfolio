@@ -12,6 +12,8 @@ import { Reveal } from "@/features/shared/components/reveal";
 import { SectionHeader } from "@/features/shared/components/section-header";
 import { api, isApiConfigured } from "@/lib/api/client";
 import { useI18n } from "@/lib/i18n";
+import { useSite } from "@/lib/site";
+import { whatsappUrl } from "@/lib/site/settings";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -33,7 +35,8 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
-  const { t } = useI18n();
+  const { t, tl } = useI18n();
+  const site = useSite();
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
@@ -42,18 +45,18 @@ function ContactPage() {
     {
       icon: Mail,
       label: t("contact.email"),
-      value: contactInfo.email,
-      href: `mailto:${contactInfo.email}`,
+      value: site.email,
+      href: `mailto:${site.email}`,
     },
     {
       icon: MessageCircle,
       label: t("contact.phone"),
-      value: contactInfo.phone,
-      href: contactInfo.whatsapp,
+      value: site.phone,
+      href: whatsappUrl(site.phone),
       whatsapp: true,
     },
-    { icon: MapPin, label: t("contact.location"), value: t("contact.locationValue") },
-  ];
+    { icon: MapPin, label: t("contact.location"), value: tl(site.location) },
+  ].filter((detail) => detail.value);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -136,26 +139,30 @@ function ContactPage() {
 
           <Reveal delay={0.15}>
             <div className="flex flex-wrap gap-3">
-              <Button
-                asChild
-                variant="outline"
-                className="rounded-full border-[#24292f] text-[#24292f] hover:bg-[#24292f] hover:text-white dark:bg-[#24292f] dark:text-white dark:border-transparent"
-              >
-                <a href={contactInfo.github} target="_blank" rel="noreferrer">
-                  <Github className="size-4" />
-                  GitHub
-                </a>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                className="rounded-full border-[#006699] text-[#006699] hover:bg-[#0077b5] hover:text-white dark:bg-[#0077b5] dark:text-white dark:border-transparent"
-              >
-                <a href={contactInfo.linkedin} target="_blank" rel="noreferrer">
-                  <Linkedin className="size-4" />
-                  LinkedIn
-                </a>
-              </Button>
+              {site.github ? (
+                <Button
+                  asChild
+                  variant="outline"
+                  className="rounded-full border-[#24292f] text-[#24292f] hover:bg-[#24292f] hover:text-white dark:bg-[#24292f] dark:text-white dark:border-transparent"
+                >
+                  <a href={site.github} target="_blank" rel="noreferrer">
+                    <Github className="size-4" />
+                    GitHub
+                  </a>
+                </Button>
+              ) : null}
+              {site.linkedin ? (
+                <Button
+                  asChild
+                  variant="outline"
+                  className="rounded-full border-[#006699] text-[#006699] hover:bg-[#0077b5] hover:text-white dark:bg-[#0077b5] dark:text-white dark:border-transparent"
+                >
+                  <a href={site.linkedin} target="_blank" rel="noreferrer">
+                    <Linkedin className="size-4" />
+                    LinkedIn
+                  </a>
+                </Button>
+              ) : null}
             </div>
           </Reveal>
         </div>

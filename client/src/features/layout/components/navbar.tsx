@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import { LanguageToggle, ThemeToggle } from "./toggles";
 import { useI18n } from "@/lib/i18n";
+import { useSite } from "@/lib/site";
 import type { TranslationKey } from "@/lib/i18n/dictionaries";
 
 const links: { to: string; key: TranslationKey }[] = [
@@ -16,7 +17,8 @@ const links: { to: string; key: TranslationKey }[] = [
 ];
 
 export function Navbar() {
-  const { t } = useI18n();
+  const { t, tl } = useI18n();
+  const site = useSite();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -37,14 +39,14 @@ export function Navbar() {
         <Link
           to="/"
           className="group flex items-center gap-2"
-          aria-label={t("nav.brand")}
+          aria-label={tl(site.name)}
           onClick={() => setOpen(false)}
         >
           <span className="grid size-10 place-items-center rounded-md bg-primary font-display text-lg font-extrabold text-primary-foreground">
             Z
           </span>
           <span className="hidden font-display text-md font-bold tracking-tight sm:block">
-            {t("nav.brand")}
+            {tl(site.name)}
           </span>
         </Link>
 

@@ -1,3 +1,4 @@
+import type { SiteSettings } from "@/lib/site/settings";
 import type {
   ApiExperience,
   ApiMessage,
@@ -101,6 +102,11 @@ export const api = {
   getExperience: () => request<ApiExperience[]>("/api/experience"),
   createMessage: (data: MessageInput) =>
     request<ApiMessage>("/api/messages", { method: "POST", body: data }),
+
+  // ---- Site content ----
+  getSettings: () => request<Partial<SiteSettings>>("/api/settings"),
+  saveSettings: (data: SiteSettings) =>
+    request<SiteSettings>("/api/settings", { method: "PUT", body: data, auth: true }),
 
   // ---- Images (admin) ----
   uploadImage: (file: Blob) =>

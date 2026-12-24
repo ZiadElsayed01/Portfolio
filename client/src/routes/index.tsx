@@ -4,9 +4,11 @@ import { Hero } from "@/features/home/components/hero";
 import { HomeSections } from "@/features/home/components/home-sections";
 import { loadExperience, loadProjects, loadSkills } from "@/lib/api/content";
 import { personSchema } from "@/lib/seo";
+import { defaultSettings, type SiteSettings } from "@/lib/site/settings";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
+  // The first match is the root route, which loaded the site content.
+  head: ({ matches }) => ({
     meta: [
       { title: "Ziad El-Sayed — Frontend Developer Portfolio" },
       {
@@ -19,7 +21,11 @@ export const Route = createFileRoute("/")({
         property: "og:description",
         content: "React and Next.js developer building responsive, scalable web applications.",
       },
-      { "script:ld+json": personSchema() },
+      {
+        "script:ld+json": personSchema(
+          (matches[0]?.loaderData as SiteSettings | undefined) ?? defaultSettings,
+        ),
+      },
     ],
   }),
   loader: async () => {

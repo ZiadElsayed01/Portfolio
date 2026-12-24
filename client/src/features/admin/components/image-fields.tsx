@@ -162,7 +162,8 @@ function BuiltIn({
 }: {
   images: string[];
   busy: boolean;
-  onCopy: () => void;
+  /** Leave out where there is nothing to edit in the copy. */
+  onCopy?: (() => void) | undefined;
 }) {
   return (
     <div className="space-y-2 rounded-lg bg-muted p-3">
@@ -181,9 +182,11 @@ function BuiltIn({
           />
         ))}
       </div>
-      <Button type="button" variant="outline" size="sm" disabled={busy} onClick={onCopy}>
-        {images.length === 1 ? "Keep it" : "Keep them"} and edit
-      </Button>
+      {onCopy ? (
+        <Button type="button" variant="outline" size="sm" disabled={busy} onClick={onCopy}>
+          {images.length === 1 ? "Keep it" : "Keep them"} and edit
+        </Button>
+      ) : null}
     </div>
   );
 }
@@ -194,11 +197,14 @@ export function ImageField({
   value,
   onChange,
   builtIn,
+  copyable = true,
 }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
   builtIn?: string | undefined;
+  /** Offers to copy the built-in picture into storage. */
+  copyable?: boolean;
 }) {
   const id = useId();
   const { start, busy, progress, error } = useUpload(([url]) => onChange(url ?? ""));
@@ -225,7 +231,11 @@ export function ImageField({
           </Button>
         </div>
       ) : builtIn ? (
-        <BuiltIn images={[builtIn]} busy={busy} onCopy={() => start([builtIn])} />
+        <BuiltIn
+          images={[builtIn]}
+          busy={busy}
+          onCopy={copyable ? () => start([builtIn]) : undefined}
+        />
       ) : null}
       <DropZone
         busy={busy}

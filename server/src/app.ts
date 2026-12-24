@@ -8,6 +8,7 @@ import experienceRouter from "./routes/experience.js";
 import imagesRouter from "./routes/images.js";
 import messagesRouter from "./routes/messages.js";
 import projectsRouter from "./routes/projects.js";
+import settingsRouter from "./routes/settings.js";
 import skillsRouter from "./routes/skills.js";
 
 const app = express();
@@ -56,6 +57,7 @@ app.use("/api/skills", skillsRouter);
 app.use("/api/experience", experienceRouter);
 app.use("/api/messages", messagesRouter);
 app.use("/api/images", imagesRouter);
+app.use("/api/settings", settingsRouter);
 
 app.use(notFound);
 app.use(errorHandler);

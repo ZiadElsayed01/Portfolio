@@ -5,6 +5,8 @@ import { experiences as staticExperience } from "@/features/experience/data";
 import { projects as staticProjects } from "@/features/projects/data";
 import { skillGroups as staticSkills } from "@/features/skills/data";
 
+import { defaultSettings, withDefaults, type SiteSettings } from "@/lib/site/settings";
+
 import { api, ApiError, imageSrc, isApiConfigured } from "./client";
 import type { ApiExperience, ApiProject, ApiSkillGroup } from "./types";
 
@@ -60,6 +62,20 @@ function withTimeout<T>(request: Promise<T>, ms = 8000): Promise<T> {
     timer = setTimeout(() => reject(new Error("The API took too long to answer.")), ms);
   });
   return Promise.race([request, timeout]).finally(() => clearTimeout(timer));
+}
+
+export async function loadSettings(): Promise<SiteSettings> {
+  if (!isApiConfigured) return defaultSettings;
+  try {
+    const settings = withDefaults(await withTimeout(api.getSettings()));
+    return {
+      ...settings,
+      heroImage: imageSrc(settings.heroImage),
+      aboutImage: imageSrc(settings.aboutImage),
+    };
+  } catch {
+    return defaultSettings;
+  }
 }
 
 export async function loadProjects(): Promise<Project[]> {
