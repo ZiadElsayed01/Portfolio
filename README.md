@@ -1,78 +1,158 @@
-# Ziad Portfolio
+<div align="center">
 
-المشروع مقسوم إلى تطبيقين مستقلين:
+# Hi, I'm Ziad El-Sayed 👋
 
-- `client/`: واجهة React وTanStack Start.
-- `server/`: Express API وقاعدة MongoDB.
+**Frontend Developer · Cairo, Egypt**
 
-## التشغيل المحلي
+I build modern, responsive, and intuitive digital products that turn real business ideas into smooth everyday experiences — from large-scale newsrooms and educational platforms to e-commerce stores, healthcare systems, and company portals.
 
-```powershell
-cd client
-npm.cmd install
-npm.cmd run dev
-```
+[![Live Portfolio](https://img.shields.io/badge/Live%20Portfolio-portfolioziad.vercel.app-ea580c?style=for-the-badge&logo=vercel&logoColor=white)](https://portfolioziad.vercel.app)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Ziad%20El--Sayed-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/ziadel-sayed)
+[![GitHub](https://img.shields.io/badge/GitHub-ZiadElsayed01-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ZiadElsayed01)
+[![Email](https://img.shields.io/badge/Email-ziadelsayed046%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ziadelsayed046@gmail.com)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-Chat%20with%20me-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/201226642557)
 
-```powershell
-cd server
-npm.cmd install
-Copy-Item .env.example .env
-# عدّل MONGODB_URI وبيانات المدير في .env
-npm.cmd run dev
-```
+</div>
 
-ضع رابط الـAPI المحلي في `client/.env`:
+---
 
-```env
-VITE_API_URL=http://localhost:5000
-```
+## About Me
 
-لإنشاء مستخدم المدير وبيانات الموقع الأولية، شغّل `npm run seed` من مجلد `server`.
-لا تستخدم بيانات المدير الافتراضية في الإنتاج.
+I'm a Computer Science Engineering graduate from **Suez Canal University** (2020–2025) based in **Cairo, Egypt**, focused on crafting clean, reliable, and user-friendly web experiences in both **Arabic and English**.
 
-## قاعدة البيانات على MongoDB Atlas
+Over the past period, I've worked with teams and businesses across Egypt and the Gulf to ship real-world products serving students, teachers, doctors, journalists, pharmacies, schools, and growing companies. Beyond building products, I genuinely enjoy **teaching, mentoring**, and helping others grow in the tech community.
 
-1. أنشئ حساباً ومشروعاً ثم Cluster في [MongoDB Atlas](https://www.mongodb.com/atlas).
-2. من **Database Access** أنشئ مستخدم قاعدة بيانات بكلمة مرور قوية. لا تستخدم كلمة مرور حساب Atlas.
-3. من **Network Access** اسمح باتصال تطبيق Vercel. عند عدم توفر عنوان خروج ثابت، يمكن مؤقتاً إضافة `0.0.0.0/0`؛ هذا يسمح بالاتصال من أي IP، لذلك استخدم كلمة مرور قوية وصلاحيات أقل ما يمكن.
-4. من **Database > Connect > Drivers** انسخ connection string. استبدل `<db_password>` واسم قاعدة البيانات، مثلاً:
+**What I enjoy building most:**
+- Bilingual Arabic & English platforms designed for real everyday users
+- Online stores, marketplaces, and digital ordering experiences
+- Content platforms, newsrooms, and specialized industry portals
+- Management systems and custom dashboards tailored for teams and organizations
 
-   ```text
-   mongodb+srv://<user>:<password>@<cluster>.mongodb.net/portfolio?retryWrites=true&w=majority
-   ```
+---
 
-   إذا احتوت كلمة المرور على رموز خاصة، قم بعمل URL-encoding لها.
+## Featured Projects
 
-5. أضف `MONGODB_URI` إلى إعدادات متغيرات البيئة في مشروع الـAPI على Vercel، وليس إلى الفرونت أو Git.
-6. لتعبئة قاعدة جديدة بالبيانات الأولية، بعد ضبط `.env` المحلي شغّل `npm run seed` من `server`. إذا كانت لديك قاعدة محلية تريد نقل بياناتها، استخدم `mongodump` ثم `mongorestore` مع connection string الخاص بـAtlas.
+A showcase of the products and websites I've built and contributed to — ordered by priority.
 
-## النشر على Vercel
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://www.vet-pen.com/" target="_blank">
+        <img src="./client/src/assets/Projects/vet-pen/Website/Home.webp" alt="Vet Pen — قلم بيطري" width="100%" />
+      </a>
+      <h3>1. Vet Pen (قلم بيطري)</h3>
+      <p>A comprehensive Arabic & English portal serving the veterinary, poultry, livestock, and agricultural market in Egypt — featuring live commodity and feed prices, daily market news, port ship movement tracking, company directories, a veterinary marketplace, and specialized jobs, backed by a private company management dashboard.</p>
+      <p><a href="https://www.vet-pen.com/" target="_blank"><strong>Visit Live Site ↗</strong></a> · <em>Private Dashboard & Repository</em></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://www.sabortk.com/ar" target="_blank">
+        <img src="./client/src/assets/Projects/sabortk/Website/Home.webp" alt="Sabortk" width="100%" />
+      </a>
+      <h3>2. Sabortk</h3>
+      <p>An Egyptian educational marketplace connecting high-school students with verified teachers to purchase instant lesson activation codes, study books, and school supplies, paired with an interactive student community and a private operations dashboard.</p>
+      <p><a href="https://www.sabortk.com/ar" target="_blank"><strong>Visit Live Site ↗</strong></a> · <em>Private Dashboard & Repository</em></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://www.businessindexsentiments.com/" target="_blank">
+        <img src="./client/src/assets/Projects/business-index-sentiments/Website/Home.webp" alt="Business Index Sentiments" width="100%" />
+      </a>
+      <h3>3. Business Index Sentiments</h3>
+      <p>A business education and executive training platform offering expert-led courses, VIP memberships, a book and resource store, live events, editorial blogs, a job bank, and corporate team training programs, supported by a private admin dashboard.</p>
+      <p><a href="https://www.businessindexsentiments.com/" target="_blank"><strong>Visit Live Site ↗</strong></a> · <em>Private Dashboard & Repository</em></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://tech.target-group.org/ar" target="_blank">
+        <img src="./client/src/assets/Projects/target-digital-solutions/Website/Home.webp" alt="Target Digital Solutions — تارجت للحلول الرقمية" width="100%" />
+      </a>
+      <h3>4. Target Digital Solutions (تارجت للحلول الرقمية)</h3>
+      <p>The official bilingual corporate website for Target Digital Solutions, presenting digital transformation services, enterprise solutions, success partners, career opportunities, and consultation booking with an engaging, motion-rich design.</p>
+      <p><a href="https://tech.target-group.org/ar" target="_blank"><strong>Visit Live Site ↗</strong></a> · <em>Private Dashboard & Repository</em></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://news.target-group.org/ar/login" target="_blank">
+        <img src="./client/src/assets/Projects/newsroom/Dashboard/Analytics.webp" alt="Newsroom — صالة التحرير" width="100%" />
+      </a>
+      <h3>5. Newsroom (صالة التحرير)</h3>
+      <p>An intelligent digital newsroom and editorial workspace uniting an interactive newsroom map, central editorial desk, live news wires, smart AI writing assistants, commercial studio bookings, social media publishing hub, and digital newspaper management.</p>
+      <p><a href="https://news.target-group.org/ar/login" target="_blank"><strong>Visit Live Demo ↗</strong></a> · <em>Private Repository</em></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://alomran-ph.vercel.app/ar" target="_blank">
+        <img src="./client/src/assets/Projects/al-omran-pharmacy/Website/Home.webp" alt="Al Omran Pharmacy — صيدلية آل عمران" width="100%" />
+      </a>
+      <h3>6. Al Omran Pharmacy (صيدلية آل عمران)</h3>
+      <p>A modern bilingual online pharmacy serving Suez with categorized medicines and daily-care catalogs, special offers, brand directories, online prescription uploads, medical insurance requests, branch discovery, and order tracking.</p>
+      <p><a href="https://alomran-ph.vercel.app/ar" target="_blank"><strong>Visit Live Site ↗</strong></a> · <em>Private Dashboard & Repository</em></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://schools-managment-system.vercel.app/" target="_blank">
+        <img src="./client/src/assets/Projects/SMS/Dashborad/Bannar.webp" alt="School Management System" width="100%" />
+      </a>
+      <h3>7. School Management System</h3>
+      <p>A complete school operations platform for attendance tracking, grades, teachers, departments, classes, and school events with dedicated views for managers, assistants, and teachers. Accepted by the Directorate of Education in Al-Jahra City, Kuwait.</p>
+      <p><a href="https://schools-managment-system.vercel.app/" target="_blank"><strong>Visit Live Demo ↗</strong></a></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://medical-systems.vercel.app/" target="_blank">
+        <img src="./client/src/assets/Projects/medical-system/Website/Bannar.webp" alt="Medical System" width="100%" />
+      </a>
+      <h3>8. Medical System</h3>
+      <p>A medical catalog and company management platform combining a public showcase website for medical products and partner companies with an integrated dashboard for managing listings and inquiries.</p>
+      <p><a href="https://medical-systems.vercel.app/" target="_blank"><strong>Visit Live Demo ↗</strong></a> · <a href="https://medical-systems.vercel.app/dashboard" target="_blank">Dashboard ↗</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://exams-management-systems.vercel.app/" target="_blank">
+        <img src="./client/src/assets/Projects/exam-app/Website/Diplomas.webp" alt="Exam App" width="100%" />
+      </a>
+      <h3>9. Exam App</h3>
+      <p>An online examination platform allowing learners to browse diplomas, take timed exams, and review results, alongside an admin dashboard for managing diplomas, exams, question banks, and activity logs.</p>
+      <p><a href="https://exams-management-systems.vercel.app/" target="_blank"><strong>Visit Live Demo ↗</strong></a></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://grad-project-mis.vercel.app/" target="_blank">
+        <img src="./client/src/assets/Projects/MIS/Website/Bannar.webp" alt="MIS" width="100%" />
+      </a>
+      <h3>10. MIS (Management Information System)</h3>
+      <p>An academic management system built for educational institutions to streamline student subject registration, faculty coordination, administrative requests, and institutional reporting.</p>
+      <p><a href="https://grad-project-mis.vercel.app/" target="_blank"><strong>Visit Live Demo ↗</strong></a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://fresh-cart-route.vercel.app/" target="_blank">
+        <img src="./client/src/assets/Projects/fresh-cart/Website/Bannar.webp" alt="FreshCart" width="100%" />
+      </a>
+      <h3>11. FreshCart</h3>
+      <p>An online shopping experience featuring category browsing, product discovery, shopping cart management, order history, and customer accounts designed for quick and effortless checkout.</p>
+      <p><a href="https://fresh-cart-route.vercel.app/" target="_blank"><strong>Visit Live Demo ↗</strong></a></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://elfareeda-kw.vercel.app/" target="_blank">
+        <img src="./client/src/assets/Projects/elfaredaa/Website/Bannar.webp" alt="Elfaredaa" width="100%" />
+      </a>
+      <h3>12. Elfaredaa</h3>
+      <p>A clean, modern company website highlighting business services, company background, service details, and direct contact channels with a focus on clarity and effortless navigation.</p>
+      <p><a href="https://elfareeda-kw.vercel.app/" target="_blank"><strong>Visit Live Demo ↗</strong></a></p>
+    </td>
+  </tr>
+</table>
 
-أنشئ مشروعين منفصلين من نفس مستودع GitHub. لا تضع أسرار السيرفر في مشروع الفرونت.
+---
 
-### 1. نشر الباك إند
+## Let's Connect
 
-1. في Vercel اختر **Add New > Project** وحدد المستودع.
-2. اجعل **Root Directory** هو `server`.
-3. اختر **Other** إذا طُلب إطار العمل. أمر البناء `npm run build`، وInstall Command `npm install`. لا تحدد مجلد `dist` كمجلد static output؛ Vercel يشغّل `api/[...path].ts` كـ Serverless Function.
-4. أضف متغيرات البيئة التالية إلى **Project Settings > Environment Variables** لبيئات Production، وأضف Preview عند الحاجة:
+I'm always open to exciting opportunities, collaborations, and new projects. Feel free to explore the full interactive showcase or reach out directly:
 
-   - `MONGODB_URI`: connection string من Atlas.
-   - `JWT_SECRET`: قيمة عشوائية طويلة وفريدة (مثلاً ناتج مولّد أسرار آمن).
-   - `ADMIN_EMAIL`: بريد المدير.
-   - `ADMIN_PASSWORD`: كلمة مرور قوية مؤقتة لإنشاء المدير.
-   - `CORS_ORIGIN`: رابط الفرونت النهائي، مثل `https://your-client.vercel.app`، ويمكن إضافة أكثر من origin مفصولة بفواصل.
-
-5. انشر المشروع، ثم شغّل `npm run seed` مرة واحدة من جهازك بعد إعداد `server/.env` الذي يحتوي على نفس متغيرات الإنتاج، أو نفّذ خطوة seed آمنة لمرة واحدة. ينشئ/يحدّث المستخدم الإداري، ويضيف بيانات المشاريع والمهارات والخبرات فقط إذا كانت مجموعاتها فارغة؛ لا تشغّله على كل طلب أو نشر.
-6. تحقق من `https://<api-domain>/api/health`؛ المتوقع `{"status":"ok"}`. استخدم هذا الـorigin في `CORS_ORIGIN`، من دون `/api`.
-
-### 2. نشر الفرونت إند
-
-1. أنشئ مشروع Vercel آخر من نفس المستودع واجعل **Root Directory** هو `client`.
-2. أمر البناء `npm run build`، وInstall Command `npm install`. إعداد Nitro في `client/vite.config.ts` يبني نسخة Vercel.
-3. أضف متغير البيئة `VITE_API_URL` بقيمة رابط API المنشور، مثل `https://your-api.vercel.app`، من دون `/api` أو `/` في النهاية.
-4. انشر الفرونت. بعد النشر تأكد أن قيمة `CORS_ORIGIN` في مشروع API تسمح بعنوان الفرونت الفعلي. عند استخدام Preview Deployments أضف عناوينها المطلوبة أيضاً.
-
-## API Collection
-
-استورد [ملف Postman](./server/postman/portfolio-api.postman_collection.json) إلى Postman. غيّر متغير `baseUrl` إلى رابط API، نفّذ **Login** لحفظ الـJWT تلقائياً في `token`، ثم استخدم مجلدات الإدارة. المجموعات المحمية تتطلب تسجيل الدخول.
+- **Portfolio:** [portfolioziad.vercel.app](https://portfolioziad.vercel.app)
+- **Email:** [ziadelsayed046@gmail.com](mailto:ziadelsayed046@gmail.com)
+- **WhatsApp:** [+20 122 664 2557](https://wa.me/201226642557)
+- **LinkedIn:** [linkedin.com/in/ziadel-sayed](https://linkedin.com/in/ziadel-sayed)
+- **GitHub:** [github.com/ZiadElsayed01](https://github.com/ZiadElsayed01)
