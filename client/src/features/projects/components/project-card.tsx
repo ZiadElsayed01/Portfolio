@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
-import type { Project } from "../data";
+import { getProjectTitle, type Project } from "../data";
 import { Reveal } from "@/features/shared/components/reveal";
 import { useI18n } from "@/lib/i18n";
 
@@ -15,7 +15,8 @@ export function ProjectCard({
   index?: number;
   as?: "h2" | "h3";
 }) {
-  const { t, tl } = useI18n();
+  const { locale, t, tl } = useI18n();
+  const displayTitle = getProjectTitle(project, locale);
 
   return (
     <Reveal delay={(index % 3) * 0.08} className="h-full">
@@ -44,7 +45,7 @@ export function ProjectCard({
         </Link>
 
         <div className="flex flex-1 flex-col p-5">
-          <Heading className="font-display text-xl font-bold">{project.title}</Heading>
+          <Heading className="font-display text-xl font-bold">{displayTitle}</Heading>
           <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">
             {tl(project.description)}
           </p>
@@ -68,7 +69,7 @@ export function ProjectCard({
             className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary"
           >
             {t("projects.details")}
-            <span className="sr-only">: {project.title}</span>
+            <span className="sr-only">: {displayTitle}</span>
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
           </Link>
         </div>

@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { type Project } from "@/features/projects/data";
+import { getProjectTitle, type Project } from "@/features/projects/data";
 import { loadProject } from "@/lib/api/content";
 import { ImagePreviewModal } from "@/features/shared/components/image-preview-modal";
 import { Reveal } from "@/features/shared/components/reveal";
@@ -30,14 +30,15 @@ export const Route = createFileRoute("/projects/$slug")({
       };
     }
     const { project } = loaderData;
+    const displayTitle = getProjectTitle(project, locale);
     const description = project.description[locale] || project.description.en;
     const author = locale === "ar" ? "زياد السيد" : "Ziad El-Sayed";
     const image = project.banner ? absoluteUrl(project.banner) : undefined;
     return {
       meta: [
-        { title: `${project.title} — ${author}` },
+        { title: `${displayTitle} — ${author}` },
         { name: "description", content: description },
-        { property: "og:title", content: `${project.title} — ${author}` },
+        { property: "og:title", content: `${displayTitle} — ${author}` },
         { property: "og:description", content: description },
         { property: "og:type", content: "article" },
         ...(image ? [{ property: "og:image", content: image }] : []),
@@ -48,14 +49,14 @@ export const Route = createFileRoute("/projects/$slug")({
               name: dictionaries[locale]["nav.projects"],
               path: localizePath("/projects", locale),
             },
-            { name: project.title, path: localizePath(`/projects/${project.slug}`, locale) },
+            { name: displayTitle, path: localizePath(`/projects/${project.slug}`, locale) },
           ]),
         },
         {
           "script:ld+json": {
             "@context": "https://schema.org",
             "@type": "CreativeWork",
-            name: project.title,
+            name: displayTitle,
             description,
             inLanguage: locale,
             keywords: project.technologies.join(", "),
@@ -121,7 +122,8 @@ function ScreenshotButton({
 
 function ProjectDetailsPage() {
   const { project } = Route.useLoaderData() as { project: Project };
-  const { t, tl } = useI18n();
+  const { locale, t, tl } = useI18n();
+  const displayTitle = getProjectTitle(project, locale);
   const [isModalOpen, setIsModalOpen] = React.useState(false);
   const [selectedImage, setSelectedImage] = React.useState<{ src: string; alt: string } | null>(
     null,
@@ -162,7 +164,7 @@ function ProjectDetailsPage() {
             {t("common.back")}
           </Link>
 
-          <h1 className="mt-6 text-4xl font-extrabold text-balance md:text-6xl">{project.title}</h1>
+          <h1 className="mt-6 text-4xl font-extrabold text-balance md:text-6xl">{displayTitle}</h1>
           <p className="mt-4 max-w-2xl text-base text-muted-foreground md:text-lg">
             {tl(project.description)}
           </p>
@@ -274,6 +276,25 @@ function ProjectDetailsPage() {
                     className="h-75 rounded-xl"
                   />
                 ))}
+              </div>
+            </Reveal>
+          ) : project.privateDashboard ? (
+            <Reveal delay={0.1}>
+              <h2 className="font-display text-2xl font-bold mb-6">
+                {t("project.dashboardShots")}
+              </h2>
+              <div className="surface-panel flex flex-col items-start gap-4 rounded-2xl border border-dashed border-border p-6 sm:flex-row sm:items-center">
+                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-primary/12 text-primary">
+                  <Lock className="size-5" aria-hidden />
+                </span>
+                <div className="space-y-1">
+                  <h3 className="font-display text-base font-bold">
+                    {t("project.privateDashboardTitle")}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {t("project.privateDashboardNotice")}
+                  </p>
+                </div>
               </div>
             </Reveal>
           ) : null}

@@ -117,6 +117,8 @@ export const api = {
     request<ApiProject>("/api/projects", { method: "POST", body: data, auth: true }),
   updateProject: (id: string, data: Partial<ProjectInput>) =>
     request<ApiProject>(`/api/projects/${id}`, { method: "PUT", body: data, auth: true }),
+  reorderProjects: (ids: string[]) =>
+    request<ApiProject[]>("/api/projects/reorder", { method: "PATCH", body: { ids }, auth: true }),
   deleteProject: (id: string) =>
     request<{ success: boolean }>(`/api/projects/${id}`, { method: "DELETE", auth: true }),
 

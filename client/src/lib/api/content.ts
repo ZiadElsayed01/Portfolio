@@ -18,6 +18,7 @@ function toProject(p: ApiProject): Project {
   const project: Project = {
     slug: p.slug,
     title: p.title,
+    titleAr: p.titleAr || fallback?.titleAr || undefined,
     year: p.year,
     description: p.description,
     longDescription: p.longDescription,
@@ -33,6 +34,8 @@ function toProject(p: ApiProject): Project {
     dashboard: p.dashboard,
     github: p.github,
     featured: p.featured,
+    privateDashboard: p.privateDashboard ?? fallback?.privateDashboard ?? false,
+    order: p.order,
   };
   if (p.testingCredentials && (p.testingCredentials.en || p.testingCredentials.ar)) {
     project.testingCredentials = p.testingCredentials;
@@ -81,7 +84,10 @@ export async function loadSettings(): Promise<SiteSettings> {
 export async function loadProjects(): Promise<Project[]> {
   if (!isApiConfigured) return staticProjects;
   try {
-    return (await withTimeout(api.getProjects())).map(toProject);
+    return (await withTimeout(api.getProjects()))
+      .slice()
+      .sort((a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER))
+      .map(toProject);
   } catch {
     return staticProjects;
   }

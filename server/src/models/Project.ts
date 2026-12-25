@@ -12,6 +12,7 @@ const projectSchema = new Schema(
   {
     slug: { type: String, required: true, unique: true, index: true, lowercase: true, trim: true },
     title: { type: String, required: true },
+    titleAr: { type: String, default: "" },
     year: { type: String, default: "" },
     description: { type: localizedSchema, default: () => ({ en: "", ar: "" }) },
     longDescription: { type: localizedSchema, default: () => ({ en: "", ar: "" }) },
@@ -23,6 +24,7 @@ const projectSchema = new Schema(
     dashboard: { type: String, default: "" },
     github: { type: String, default: "" },
     featured: { type: Boolean, default: false },
+    privateDashboard: { type: Boolean, default: false },
     testingCredentials: { type: localizedSchema },
     order: { type: Number, default: 0 },
   },

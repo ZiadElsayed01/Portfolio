@@ -108,6 +108,9 @@ export const dictionaries = {
     "github.alt": "Ziad El-Sayed's GitHub contribution graph",
     "project.year": "Year",
     "project.dashboardShots": "Dashboard",
+    "project.privateDashboardTitle": "Private Admin Dashboard",
+    "project.privateDashboardNotice":
+      "This project includes a private admin dashboard built for the company. Due to company confidentiality and privacy policies, dashboard screenshots and direct access cannot be shared publicly.",
     "project.websiteShots": "Website",
     "project.missing": "This project doesn't exist.",
     "footer.built": "Frontend Developer, Building modern web applications.",
@@ -216,6 +219,9 @@ export const dictionaries = {
     "github.alt": "رسم مساهمات زياد السيد على GitHub",
     "project.year": "السنة",
     "project.dashboardShots": "لوحة التحكم",
+    "project.privateDashboardTitle": "لوحة تحكم خاصة",
+    "project.privateDashboardNotice":
+      "يضم هذا المشروع لوحة تحكم إدارية خاصة بالشركة. نظراً لسياسات الخصوصية وسرية بيانات الشركة، لا يمكن مشاركة صور أو رابط مباشر للوحة التحكم بشكل عام.",
     "project.websiteShots": "الموقع",
     "project.missing": "هذا المشروع غير موجود.",
     "footer.built": "مطور واجهات أمامية، بناء تطبيقات الويب الحديثة.",

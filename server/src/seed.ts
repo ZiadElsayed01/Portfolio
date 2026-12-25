@@ -11,6 +11,239 @@ type Localized = { en: string; ar: string };
 
 const projects = [
   {
+    slug: "vet-pen",
+    title: "Vet Pen",
+    titleAr: "قلم بيطري",
+    year: "2026",
+    description: {
+      en: "A comprehensive Arabic & English veterinary, poultry, livestock, and agribusiness portal featuring live commodity exchanges, market news, ship tracking, company directories, veterinary jobs, and an integrated private admin dashboard.",
+      ar: "بوابة متكاملة للقطاع البيطري والداجني والثروة الحيوانية باللغتين العربية والإنجليزية، تضم بورصات السلع والأعلاف اليومية، أخبار السوق، حركة السفن بالموانئ، دليل الشركات، سوق ووظائف بيطرية، مع لوحة تحكم إدارية خاصة.",
+    },
+    longDescription: {
+      en: "Vet Pen (قلم بيطري) is a large-scale digital portal serving the veterinary, poultry, livestock, aquaculture, and agricultural sectors in Egypt and the region. Built with React 19, Redux Toolkit, React Router DOM, Tailwind CSS, Bootstrap, and i18next for full bilingual (Arabic/English) support. The platform delivers real-time commodity and feed price tickers, poultry and livestock exchanges, bank exchange rates, local and global agricultural news, ship movement and corn shipment tracking at Egyptian ports, a GPS-enabled directory of farms, feed mills, and companies, a veterinary marketplace, a jobs board, scientific veterinary articles, and podcasts. Alongside the public portal, it is powered by a comprehensive private admin dashboard (built with React 19, Redux Toolkit, TanStack React Table, CKEditor 5, ApexCharts, Formik, and Yup) for managing news, daily commodity prices, sponsors, ads, companies, jobs, and subscribers.",
+      ar: "قلم بيطري (Vet Pen) هو بوابة رقمية متكاملة تخدم القطاع البيطري والداجني والثروة الحيوانية والاستزراع السمكي والزراعة في مصر والمنطقة. تم تطوير المنصة باستخدام React 19 وRedux Toolkit وReact Router DOM وTailwind CSS وBootstrap وi18next لدعم كامل للغتين العربية والإنجليزية. توفر المنصة شريط أسعار مباشر للسلع والأعلاف، بورصات الدواجن والماشية والبيض والأسماك، أسعار البنوك والصرف، أخبار محلية وعالمية واقتصادية، متابعة حركة السفن وشحنات الذرة والإفراجات بالموانئ المصرية، دليل GPS للمزارع ومصانع الأعلاف والشركات، سوقاً بيطرياً، بوابة وظائف بيطرية، مقالات علمية متخصصة، وبودكاست. إلى جانب الموقع العام، يدير المنصة لوحة تحكم إدارية خاصة وشاملة (مبنية بـ React 19 وRedux Toolkit وTanStack React Table وCKEditor 5 وApexCharts وFormik وYup) لإدارة الأخبار والبورصات اليومية والشركات والإعلانات والوظائف والمشتركين.",
+    },
+    technologies: [
+      "React 19",
+      "Redux Toolkit",
+      "React Router DOM",
+      "Tailwind CSS",
+      "Bootstrap",
+      "DaisyUI",
+      "Headless UI",
+      "Axios",
+      "i18next",
+      "React-i18next",
+      "Framer Motion",
+      "Recharts",
+      "ApexCharts",
+      "Chart.js",
+      "TanStack React Table",
+      "Formik",
+      "Yup",
+      "CKEditor 5",
+      "Swiper",
+      "DOMPurify",
+    ],
+    banner: "",
+    dashboardImages: [],
+    websiteImages: [],
+    featured: true,
+    privateDashboard: true,
+    demo: "https://www.vet-pen.com/",
+    order: 0,
+  },
+  {
+    slug: "sabortk",
+    title: "Sabortk",
+    titleAr: "",
+    year: "2026",
+    description: {
+      en: "An Egyptian EdTech marketplace connecting high-school students with verified teachers to buy instant lesson activation codes, study books, and school supplies, with an active student community and a private admin dashboard.",
+      ar: "منصة تعليمية وسوق رقمي مصري يربط طلاب المرحلة الثانوية بأفضل المدرسين لشراء أكواد الدروس الفورية والكتب والمستلزمات الدراسية، مع مجتمع طلابي نشط ولوحة تحكم إدارية خاصة.",
+    },
+    longDescription: {
+      en: "Sabortk is a bilingual (Arabic/English) EdTech e-commerce platform and learning marketplace built with Next.js 16, React 19, Tailwind CSS, next-intl, Redux Toolkit, and TanStack React Query. It enables students to purchase instant digital lesson activation codes, browse teacher stores and study books, interact in a student-teacher community, manage wishlists and orders, and authenticate via email or Google OAuth. Behind the scenes, the platform is powered by a private admin dashboard (built with React 19, Redux Toolkit, TanStack React Table, CKEditor 5, ApexCharts, Formik, and Yup) for managing teachers, lesson codes, products, orders, community posts, and analytics.",
+      ar: "سبورتك (Sabortk) هي منصة تعليمية ومتجر إلكتروني ثنائي اللغة (عربي/إنجليزي) مبنية باستخدام Next.js 16 وReact 19 وTailwind CSS وnext-intl وRedux Toolkit وTanStack React Query. تتيح المنصة للطلاب شراء أكواد تفعيل الدروس أونلاين وتسلّمها خلال ثوانٍ، تصفح متجر سبورتك ومتاجر المدرسين والكتب والمستلزمات الدراسية، التفاعل داخل مجتمع طلابي مع المدرسين، إدارة الطلبات والمفضلة، وتسجيل الدخول بالبريد الإلكتروني أو Google OAuth. كما تعتمد المنصة على لوحة تحكم إدارية خاصة (مبنية بـ React 19 وRedux Toolkit وTanStack React Table وCKEditor 5 وApexCharts وFormik وYup) لإدارة المدرسين والأكواد والمنتجات والطلبات والمجتمع والتقارير.",
+    },
+    technologies: [
+      "Next.js 16",
+      "React 19",
+      "Tailwind CSS",
+      "next-intl",
+      "Redux Toolkit",
+      "TanStack React Query",
+      "React Hook Form",
+      "Axios",
+      "Google OAuth",
+      "Swiper",
+      "Lucide React",
+      "TanStack React Table",
+      "CKEditor 5",
+      "ApexCharts",
+      "Formik",
+      "Yup",
+    ],
+    banner: "",
+    dashboardImages: [],
+    websiteImages: [],
+    featured: true,
+    privateDashboard: true,
+    demo: "https://www.sabortk.com/ar",
+    order: 1,
+  },
+  {
+    slug: "business-index-sentiments",
+    title: "Business Index Sentiments",
+    titleAr: "",
+    year: "2026",
+    description: {
+      en: "A comprehensive business education, executive training, and knowledge platform offering expert-led courses, VIP memberships, a book store, events, a job bank, enterprise training solutions, and a private admin dashboard.",
+      ar: "منصة متكاملة للتعليم والتدريب الإداري والمعرفة المؤسسية، تضم دورات تدريبية متخصصة، باقات عضويات واشتراكات، متجر كتب، فعاليات، بنك وظائف، حلول تدريب للشركات، ولوحة تحكم إدارية خاصة.",
+    },
+    longDescription: {
+      en: "Business Index Sentiments (BIS) is a full-scale business knowledge and corporate training ecosystem built with React, React Router DOM, Tailwind CSS, Material Tailwind, Headless UI, TanStack React Query, React Hook Form, Zod, and Axios. The platform provides expert-led business courses with advanced filtering, instructor profiles, tiered membership packages, an integrated book and resource store with checkout, live events and webinars, editorial blogs, a dedicated BIS Job Bank, and enterprise team training and strategic advisory programs. It is managed through a private admin dashboard (built with React 19, Redux Toolkit, TanStack React Table, ApexCharts, Formik, and Yup) handling courses, memberships, orders, events, and content.",
+      ar: "منصة Business Index Sentiments (BIS) هي منظومة متكاملة للمعرفة الإدارية والتدريب المهني وتطوير فرق العمل، مبنية باستخدام React وReact Router DOM وTailwind CSS وMaterial Tailwind وHeadless UI وTanStack React Query وReact Hook Form وZod وAxios. تقدم المنصة دورات تدريبية احترافية مع بحث وفلترة متقدمة، ملفات المدربين والخبراء، باقات عضويات واشتراكات متنوعة، متجر للكتب والموارد التعليمية مع سلة ومراحل دفع، فعاليات وندوات، مدونة متخصصة، بنك وظائف، وبرامج تدريب واستشارات للشركات. وتُدار المنصة عبر لوحة تحكم إدارية خاصة (مبنية بـ React 19 وRedux Toolkit وTanStack React Table وApexCharts وFormik وYup) لإدارة الدورات والعضويات والطلبات والفعاليات والمحتوى.",
+    },
+    technologies: [
+      "React",
+      "React Router DOM",
+      "Tailwind CSS",
+      "Material Tailwind",
+      "Headless UI",
+      "TanStack React Query",
+      "React Hook Form",
+      "Zod",
+      "Axios",
+      "Swiper",
+      "Redux Toolkit",
+      "TanStack React Table",
+      "ApexCharts",
+      "Formik",
+      "Yup",
+      "Bootstrap",
+    ],
+    banner: "",
+    dashboardImages: [],
+    websiteImages: [],
+    featured: true,
+    privateDashboard: true,
+    demo: "https://www.businessindexsentiments.com/",
+    order: 2,
+  },
+  {
+    slug: "target-digital-solutions",
+    title: "Target Digital Solutions",
+    titleAr: "تارجت للحلول الرقمية",
+    year: "2026",
+    description: {
+      en: "An interactive bilingual corporate website for Target Digital Solutions showcasing digital transformation services, enterprise software solutions, clients, careers, and smooth motion-driven user experiences.",
+      ar: "الموقع الرسمي ثنائي اللغة لشركة تارجت للحلول الرقمية، يعرض خدمات التحول الرقمي والأنظمة والحلول البرمجية وشركاء النجاح والوظائف بتجربة تفاعلية غنية بالحركة والوضعين الليلي والنهاري.",
+    },
+    longDescription: {
+      en: "Target Digital Solutions (تارجت للحلول الرقمية) is the official bilingual (Arabic/English) corporate web presence for Target Group's digital engineering arm. Built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, Shadcn UI, Base UI, and next-intl with seamless RTL/LTR and Light/Dark theme switching. The site delivers an interactive, motion-rich experience powered by Framer Motion, GSAP, SplitType, and Lenis smooth scrolling, featuring dedicated pages for services, industry solutions, client success partners, job openings with category filters, FAQs, and consultation requests backed by React Hook Form, Zod, and TanStack React Query.",
+      ar: "تارجت للحلول الرقمية (Target Digital Solutions) هو الموقع المؤسسي الرسمي ثنائي اللغة (عربي/إنجليزي) لشركة تارجت، مبني باستخدام Next.js 16 وReact 19 وTypeScript وTailwind CSS v4 وShadcn UI وBase UI وnext-intl مع دعم كامل للاتجاهين RTL/LTR والتبديل بين الوضع الليلي والنهاري. يتميز الموقع بتجربة بصرية وحركية سلسة عبر Framer Motion وGSAP وSplitType وLenis، ويضم صفحات متكاملة للخدمات والحلول الرقمية وشركاء النجاح والوظائف مع فلترة حسب التخصص والأسئلة الشائعة وحجز الاستشارات باستخدام React Hook Form وZod وTanStack React Query.",
+    },
+    technologies: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Shadcn UI",
+      "Base UI",
+      "next-intl",
+      "next-themes",
+      "Framer Motion",
+      "GSAP",
+      "Lenis",
+      "TanStack React Query",
+      "React Hook Form",
+      "Zod",
+      "Embla Carousel",
+      "Lucide React",
+    ],
+    banner: "",
+    dashboardImages: [],
+    websiteImages: [],
+    featured: true,
+    privateDashboard: true,
+    demo: "https://tech.target-group.org/ar",
+    order: 3,
+  },
+  {
+    slug: "newsroom",
+    title: "Newsroom",
+    titleAr: "صالة التحرير",
+    year: "2026",
+    description: {
+      en: "An AI-powered digital newsroom and editorial management suite featuring an interactive isometric newsroom hub, central Kanban desk, live wires, Tiptap editorial workflows, AI writing tools, commercial studio, social media hub, and digital newspaper publishing.",
+      ar: "منظومة ذكية متكاملة لإدارة صالات التحرير والمؤسسات الإعلامية، تضم خريطة تفاعلية لصالة التحرير، ديسك مركزي بنظام كانبان، وكالات أنباء لحظية، أدوات ذكاء اصطناعي للتدقيق والـ SEO، ستوديو تجاري، سوشيال هاب، وإدارة الجريدة الرقمية.",
+    },
+    longDescription: {
+      en: "Newsroom (صالة التحرير) is an enterprise-grade editorial CMS and newsroom operations platform built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, Shadcn UI, Base UI, next-intl, next-themes, TanStack React Query, Tiptap rich-text editor, React Hook Form, and Zod. It unifies the entire media production lifecycle in one workspace: an interactive isometric newsroom overview with real-time KPIs, a multi-stage Kanban Central Desk for editorial approvals, live news wires and breaking tickers, news & opinion articles management, AI editorial tools (Arabic proofreader, diacritization, translation, SEO optimizer, and RAG assistant), a Commercial Studio for bookings and production, a Social Media Hub for scheduling and unified inbox, and Digital Newspaper issue publishing.",
+      ar: "صالة التحرير (Newsroom) هي منظومة تشغيل وإدارة تحريرية شاملة للمؤسسات الإعلامية والصحفية، مبنية باستخدام Next.js 16 وReact 19 وTypeScript وTailwind CSS v4 وShadcn UI وBase UI وnext-intl وnext-themes وTanStack React Query ومحرر النصوص Tiptap وReact Hook Form وZod. تجمع المنصة دورة العمل الإعلامي بالكامل في مكان واحد: خريطة ثلاثية الأبعاد تفاعلية لصالة التحرير مع مؤشرات الأداء، الديسك المركزي بنظام كانبان لمتابعة المسودات والاعتماد والجدولة، وكالات الأنباء والتريند اللحظي، إدارة الأخبار ومقالات الرأي، أدوات ذكاء اصطناعي تحريرية (مصحح لغوي، تشكيل، ترجمة، تحسين SEO، ومساعد ذكي RAG)، ستوديو تجاري لإدارة الحجوزات والإنتاج، لوحة سوشيال ميديا موحدة للنشر وصندوق الوارد، وإدارة أعداد الجريدة الرقمية.",
+    },
+    technologies: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Shadcn UI",
+      "Base UI",
+      "next-intl",
+      "next-themes",
+      "TanStack React Query",
+      "Tiptap",
+      "React Hook Form",
+      "Zod",
+      "Lucide React",
+    ],
+    banner: "",
+    dashboardImages: [],
+    websiteImages: [],
+    featured: true,
+    privateDashboard: false,
+    demo: "https://news.target-group.org/ar/login",
+    order: 4,
+  },
+  {
+    slug: "al-omran-pharmacy",
+    title: "Al Omran Pharmacy",
+    titleAr: "صيدلية آل عمران",
+    year: "2026",
+    description: {
+      en: "A modern bilingual online pharmacy platform serving Suez with medicine & skincare catalogs, special offers, brand directories, prescription upload, medical insurance requests, branch locator, and order tracking.",
+      ar: "منصة صيدلية إلكترونية حديثة ثنائية اللغة لخدمة مدينة السويس، تضم تصفح الأدوية ومنتجات العناية، العروض والبراندات، طلب صرف الروشتة الطبية أونلاين، طلبات التأمين الطبي، دليل الفروع، وتتبع الطلبات.",
+    },
+    longDescription: {
+      en: "Al Omran Pharmacy (صيدلية آل عمران) is a full-featured bilingual (Arabic/English) pharmacy e-commerce web application built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, Shadcn UI, Radix UI, next-intl, next-themes (Light/Dark), NextAuth v5, TanStack React Query, React Hook Form, and Zod. Designed for seamless local healthcare delivery in Suez, it features categorized medicine and daily-care browsing, special promotional offers, alphabetical brand filtering, online medical prescription upload for pharmacist review, medical insurance claim requests, medication reminders, interactive cart, wishlist, order tracking, Suez branch locator, and a private pharmacy management dashboard.",
+      ar: "صيدلية آل عمران (Al Omran Pharmacy) هي منصة صيدلية وتجارة إلكترونية طبية متكاملة باللغتين العربية والإنجليزية، مبنية باستخدام Next.js 16 وReact 19 وTypeScript وTailwind CSS v4 وShadcn UI وRadix UI وnext-intl وnext-themes (وضع فاتح وداكن) وNextAuth v5 وTanStack React Query وReact Hook Form وZod. صُممت المنصة لتسهيل الرعاية الصيدلانية والتوصيل داخل مدينة السويس، وتشمل تصفح أقسام الأدوية والعناية بالبشرة والشعر والفيتامينات، العروض والتخفيضات، دليل البراندات بفلترة أبجدية، خدمة رفع الروشتة الطبية لمراجعتها من الصيدلي، طلبات التأمين الطبي، تذكيرات الأدوية، سلة التسوق والمفضلة وتتبع الطلبات، دليل الفروع، بالإضافة إلى لوحة تحكم خاصة لإدارة الصيدلية والطلبات.",
+    },
+    technologies: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Shadcn UI",
+      "Radix UI",
+      "next-intl",
+      "next-themes",
+      "NextAuth v5",
+      "TanStack React Query",
+      "React Hook Form",
+      "Zod",
+      "Sonner",
+      "Lucide React",
+    ],
+    banner: "",
+    dashboardImages: [],
+    websiteImages: [],
+    featured: true,
+    privateDashboard: true,
+    demo: "https://alomran-ph.vercel.app/ar",
+    order: 5,
+  },
+  {
     slug: "school-management-system",
     title: "School Management System",
     year: "2026",
@@ -49,7 +282,7 @@ const projects = [
       ar: "المدير: 28503151234567 / كلمة المرور : Admin123\nالمساعد: 30206040400518 / كلمة المرور : Admin123\nالمعلم (مثلاً أحمد): 30205040400518 / كلمة المرور : teacher123",
     },
     demo: "https://schools-managment-system.vercel.app/",
-    order: 0,
+    order: 6,
   },
   {
     slug: "medical-system",
@@ -74,7 +307,7 @@ const projects = [
     },
     demo: "https://medical-systems.vercel.app/",
     dashboard: "https://medical-systems.vercel.app/dashboard",
-    order: 1,
+    order: 7,
   },
   {
     slug: "exam-app",
@@ -110,7 +343,7 @@ const projects = [
       en: "Admin: Ziad / Password: Ziadelsayed_100\nUser: Ziad0 / Password: Ziadelsayed_100",
       ar: "المدير: Ziad / كلمة السر: Ziadelsayed_100\nالمستخدم: Ziad0 / كلمة السر: Ziadelsayed_100",
     },
-    order: 2,
+    order: 8,
   },
   {
     slug: "mis",
@@ -135,7 +368,7 @@ const projects = [
       en: "Admin: youssef.ali@example.com / Password: test123\nStudent: mohamed.ali@example.com / Password: test123",
       ar: "المدير: youssef.ali@example.com / كلمة السر: test123\nالطالب: mohamed.ali@example.com / كلمة السر: test123",
     },
-    order: 3,
+    order: 9,
   },
   {
     slug: "fresh-cart",
@@ -160,7 +393,7 @@ const projects = [
     },
     github: "https://github.com/ZiadElsayed01/FreshCart",
     demo: "https://fresh-cart-route.vercel.app/",
-    order: 4,
+    order: 10,
   },
   {
     slug: "elfaredaa",
@@ -181,7 +414,7 @@ const projects = [
     featured: true,
     github: "https://github.com/ZiadElsayed01/ElfareedaKW",
     demo: "https://elfareeda-kw.vercel.app/",
-    order: 5,
+    order: 11,
   },
 ];
 
@@ -401,13 +634,23 @@ async function main(): Promise<void> {
 
   await seedAdmin();
 
-  const projectCount = await ProjectModel.countDocuments().exec();
-  if (projectCount === 0) {
-    await ProjectModel.insertMany(projects);
-    console.log(`Seeded ${projects.length} projects`);
-  } else {
-    console.log(`Projects collection is not empty (${projectCount} docs), skipping`);
+  let insertedProjects = 0;
+  for (const project of projects) {
+    const { titleAr, ...rest } = project as typeof project & { titleAr?: string };
+    const update: Record<string, unknown> = { $setOnInsert: rest };
+    if (titleAr) {
+      update.$set = { titleAr };
+    }
+    const result = await ProjectModel.updateOne({ slug: project.slug }, update, {
+      upsert: true,
+    }).exec();
+    if (result.upsertedCount > 0) insertedProjects += 1;
   }
+  console.log(
+    insertedProjects > 0
+      ? `Seeded ${insertedProjects} new project(s)`
+      : `All ${projects.length} seed projects already exist, skipping`,
+  );
 
   const skillCount = await SkillGroupModel.countDocuments().exec();
   if (skillCount === 0) {

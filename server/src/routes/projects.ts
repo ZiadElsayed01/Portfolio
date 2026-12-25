@@ -21,6 +21,7 @@ const projectBodySchema = z.object({
   // The slug is part of the page address, so it cannot hold spaces or separators.
   slug: z.string().trim().regex(/^[^\s/?#]+$/),
   title: z.string().trim().min(1),
+  titleAr: z.string().trim().optional(),
   year: z.string().optional(),
   description: localizedSchema.optional(),
   longDescription: localizedSchema.optional(),
@@ -32,6 +33,7 @@ const projectBodySchema = z.object({
   dashboard: linkSchema.optional(),
   github: linkSchema.optional(),
   featured: z.boolean().optional(),
+  privateDashboard: z.boolean().optional(),
   testingCredentials: localizedSchema.optional(),
   order: z.number().optional(),
 });
@@ -68,6 +70,52 @@ router.post(
     const created = await ProjectModel.create(parsed.data);
     await pruneUnusedImages();
     res.status(201).json(created);
+  }),
+);
+
+const reorderSchema = z.object({
+  ids: z
+    .array(z.string().refine((id) => mongoose.isValidObjectId(id), "Invalid project id"))
+    .min(1),
+});
+
+router.patch(
+  "/reorder",
+  requireAuth,
+  asyncHandler(async (req, res) => {
+    const parsed = reorderSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: invalid("reorder", parsed.error) });
+      return;
+    }
+
+    const uniqueIds = [...new Set(parsed.data.ids)];
+    const existing = await ProjectModel.find()
+      .sort({ order: 1, createdAt: 1 })
+      .select("_id")
+      .exec();
+    const existingIds = new Set(existing.map((doc) => doc._id.toString()));
+
+    const orderedIds = [
+      ...uniqueIds.filter((id) => existingIds.has(id)),
+      ...existing
+        .map((doc) => doc._id.toString())
+        .filter((id) => !uniqueIds.includes(id)),
+    ];
+
+    if (orderedIds.length > 0) {
+      await ProjectModel.bulkWrite(
+        orderedIds.map((id, index) => ({
+          updateOne: {
+            filter: { _id: new mongoose.Types.ObjectId(id) },
+            update: { $set: { order: index } },
+          },
+        })),
+      );
+    }
+
+    const projects = await ProjectModel.find().sort({ order: 1, createdAt: 1 }).exec();
+    res.json(projects);
   }),
 );
 

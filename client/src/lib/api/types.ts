@@ -6,6 +6,7 @@ export type ApiProject = {
   id: string;
   slug: string;
   title: string;
+  titleAr?: string;
   year: string;
   description: Localized;
   longDescription: Localized;
@@ -17,6 +18,7 @@ export type ApiProject = {
   dashboard: string;
   github: string;
   featured: boolean;
+  privateDashboard?: boolean;
   testingCredentials?: Localized;
   order: number;
   createdAt?: string;

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useIsMutating, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Plus } from "lucide-react";
+import { ArrowUpDown, Plus } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,7 @@ import {
   TextField,
 } from "@/features/admin/components/admin-ui";
 import { ProjectsList } from "@/features/admin/components/projects-list";
+import { ProjectsReorder } from "@/features/admin/components/projects-reorder";
 import { TagListField } from "@/features/admin/components/form-fields";
 import { ImageField, ImageListField } from "@/features/admin/components/image-fields";
 import { slugify } from "@/features/admin/slug";
@@ -30,6 +31,7 @@ export const Route = createFileRoute("/admin/projects")({
 const emptyProject: ProjectInput = {
   slug: "",
   title: "",
+  titleAr: "",
   year: "",
   description: { en: "", ar: "" },
   longDescription: { en: "", ar: "" },
@@ -41,6 +43,7 @@ const emptyProject: ProjectInput = {
   dashboard: "",
   github: "",
   featured: false,
+  privateDashboard: false,
   order: 0,
 };
 
@@ -69,6 +72,7 @@ function findProblems(form: ProjectInput, hasBuiltInBanner: boolean): string[] {
 function AdminProjects() {
   const queryClient = useQueryClient();
   const [form, setForm] = useState<ProjectInput | null>(null);
+  const [reordering, setReordering] = useState(false);
   const [editId, setEditId] = useState<string | null>(null);
   const [error, setError] = useState("");
   // The form as it was opened, to tell whether anything has changed since.
@@ -78,6 +82,21 @@ function AdminProjects() {
   const uploading = useIsMutating({ mutationKey: UPLOAD_KEY }) > 0;
   // The pictures the site falls back to while a project has none of its own.
   const builtIn = builtInProjects.find((project) => project.slug === form?.slug);
+
+  const reorder = useMutation({
+    mutationFn: (ids: string[]) => api.reorderProjects(ids),
+    onSuccess: (updated) => {
+      queryClient.setQueryData(["projects"], updated);
+      notify.success("Project order saved", "Home and Projects pages now follow this priority.");
+      setReordering(false);
+      setError("");
+    },
+    onError: (err) => {
+      const message = err instanceof Error ? err.message : "Could not save project order.";
+      setError(message);
+      notify.error("Order not saved", message);
+    },
+  });
 
   const save = useMutation({
     mutationFn: (data: ProjectInput) =>
@@ -108,6 +127,7 @@ function AdminProjects() {
     const next: ProjectInput = {
       slug: project.slug,
       title: project.title,
+      titleAr: project.titleAr ?? "",
       year: project.year,
       description: project.description,
       longDescription: project.longDescription,
@@ -119,6 +139,7 @@ function AdminProjects() {
       dashboard: project.dashboard,
       github: project.github,
       featured: project.featured,
+      privateDashboard: project.privateDashboard ?? false,
       testingCredentials: project.testingCredentials ?? { en: "", ar: "" },
       order: project.order,
     };
@@ -153,14 +174,37 @@ function AdminProjects() {
   return (
     <>
       <AdminPageHeader
-        title={form ? (editId ? "Edit project" : "New project") : "Projects"}
+        title={
+          form
+            ? editId
+              ? "Edit project"
+              : "New project"
+            : reordering
+              ? "Reorder projects"
+              : "Projects"
+        }
         description="Add, edit and order the projects shown on your portfolio."
         action={
-          form ? null : (
-            <Button onClick={startCreate} className="rounded-full">
-              <Plus className="size-4" />
-              New project
-            </Button>
+          form || reordering ? null : (
+            <div className="flex flex-wrap items-center gap-2">
+              {projects.data && projects.data.length > 1 ? (
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setError("");
+                    setReordering(true);
+                  }}
+                  className="rounded-full"
+                >
+                  <ArrowUpDown className="size-4" />
+                  Reorder
+                </Button>
+              ) : null}
+              <Button onClick={startCreate} className="rounded-full">
+                <Plus className="size-4" />
+                New project
+              </Button>
+            </div>
           )
         }
       />
@@ -168,15 +212,21 @@ function AdminProjects() {
       {form ? (
         // A new panel per project, so nothing typed or uploading carries over.
         <FormPanel key={editId ?? "new"}>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-3">
             <TextField
-              label="Title"
+              label="Title (English)"
               value={form.title}
               onChange={(title) => {
                 // On a new project the slug follows the title until it is edited by hand.
                 const follows = !editId && form.slug === slugify(form.title);
                 setForm({ ...form, title, slug: follows ? slugify(title) : form.slug });
               }}
+            />
+            <TextField
+              label="Title (Arabic, optional)"
+              value={form.titleAr ?? ""}
+              onChange={(titleAr) => setForm({ ...form, titleAr })}
+              hint="Leave empty to use the English title in Arabic too."
             />
             <TextField
               label="Slug"
@@ -212,10 +262,11 @@ function AdminProjects() {
               onChange={(year) => setForm({ ...form, year })}
             />
             <TextField
-              label="Order"
+              label="Priority order"
               type="number"
               value={String(form.order ?? 0)}
               onChange={(value) => setForm({ ...form, order: Number(value) || 0 })}
+              hint="Lower numbers appear first on Home and Projects (or use Reorder)."
             />
           </div>
 
@@ -263,13 +314,23 @@ function AdminProjects() {
             multiline
           />
 
-          <div className="flex items-center gap-3">
-            <Switch
-              id="featured"
-              checked={form.featured ?? false}
-              onCheckedChange={(featured) => setForm({ ...form, featured })}
-            />
-            <Label htmlFor="featured">Featured on the home page</Label>
+          <div className="flex flex-wrap items-center gap-6">
+            <div className="flex items-center gap-3">
+              <Switch
+                id="featured"
+                checked={form.featured ?? false}
+                onCheckedChange={(featured) => setForm({ ...form, featured })}
+              />
+              <Label htmlFor="featured">Featured on the home page</Label>
+            </div>
+            <div className="flex items-center gap-3">
+              <Switch
+                id="privateDashboard"
+                checked={form.privateDashboard ?? false}
+                onCheckedChange={(privateDashboard) => setForm({ ...form, privateDashboard })}
+              />
+              <Label htmlFor="privateDashboard">Private dashboard (hide screenshots notice)</Label>
+            </div>
           </div>
 
           {error ? (
@@ -287,6 +348,18 @@ function AdminProjects() {
             dirty={JSON.stringify(form) !== opened}
           />
         </FormPanel>
+      ) : reordering && projects.data ? (
+        <ProjectsReorder
+          key={projects.data.map((project) => project._id).join(",")}
+          projects={projects.data}
+          saving={reorder.isPending}
+          error={error}
+          onSave={(ids) => reorder.mutate(ids)}
+          onCancel={() => {
+            setReordering(false);
+            setError("");
+          }}
+        />
       ) : (
         <ProjectsList query={projects} onEdit={startEdit} />
       )}
