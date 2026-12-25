@@ -102,12 +102,20 @@ export async function sendContactNotification(payload: ContactMessage): Promise<
     </div>
   `;
 
+  const cleanName = payload.name.replace(/["\r\n<>]/g, "").trim() || "Portfolio Visitor";
+
   try {
     await transporter.sendMail({
-      from: `"Portfolio Contact" <${SMTP_USER}>`,
+      from: {
+        name: `${cleanName} (${payload.email})`,
+        address: SMTP_USER,
+      },
       to: NOTIFY_EMAIL,
-      replyTo: `"${payload.name.replace(/["\r\n]/g, "")}" <${payload.email}>`,
-      subject: `New Portfolio Message from ${payload.name}`,
+      replyTo: {
+        name: cleanName,
+        address: payload.email,
+      },
+      subject: `New Portfolio Message from ${cleanName}`,
       text,
       html,
     });
