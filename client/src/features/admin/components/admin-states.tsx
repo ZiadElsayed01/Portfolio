@@ -1,20 +1,8 @@
-import { CircleAlert, Loader2 } from "lucide-react";
+import { CircleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-
-export function AdminLoading({ label }: { label: string }) {
-  return (
-    <div
-      role="status"
-      className="flex min-h-dvh items-center justify-center gap-2 bg-background text-sm text-muted-foreground"
-    >
-      <Loader2 className="size-4 motion-safe:animate-spin" aria-hidden />
-      {label}
-    </div>
-  );
-}
 
 export function ListSkeleton({ rows = 3 }: { rows?: number }) {
   return (

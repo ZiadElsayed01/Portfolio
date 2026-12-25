@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import type { ExperienceItem } from "@/features/experience/data";
 import { ProjectCard } from "@/features/projects/components/project-card";
 import type { Project } from "@/features/projects/data";
-import { ContributionGridSnake } from "@/features/shared/components/contribution-grid-snake";
+import { ContributionGraph } from "@/features/shared/components/contribution-graph";
 import { Reveal } from "@/features/shared/components/reveal";
 import { SectionHeader } from "@/features/shared/components/section-header";
 import type { SkillGroup } from "@/features/skills/data";
@@ -231,7 +231,7 @@ export function HomeSections({
 
         <Reveal delay={0.2}>
           <div className="mt-8">
-            <ContributionGridSnake />
+            <ContributionGraph />
           </div>
         </Reveal>
       </section>

@@ -12,9 +12,10 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Brand, SidebarContent } from "@/features/admin/components/admin-sidebar";
-import { AdminLoading } from "@/features/admin/components/admin-states";
+import { CarLoader } from "@/features/admin/components/car-loader";
 import { ConfirmDialog } from "@/features/admin/components/confirm-dialog";
 import { notify } from "@/features/admin/notify";
+import { useArrival } from "@/features/admin/use-arrival";
 import { useAuth } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
@@ -24,6 +25,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const { status, logout } = useAuth();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+  const arrival = useArrival(status === "authenticated");
   const [confirmSignOut, setConfirmSignOut] = useState(false);
   // The shell only renders in the browser once signed in, so this can't break hydration.
   const [collapsed, setCollapsed] = useState(
@@ -49,8 +51,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
     }
   }, [status, navigate]);
 
-  if (status !== "authenticated") {
-    return <AdminLoading label="Loading dashboard…" />;
+  if (status !== "authenticated" || arrival !== "arrived") {
+    return <CarLoader label="Loading dashboard…" braking={arrival === "braking"} />;
   }
 
   return (

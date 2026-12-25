@@ -300,6 +300,124 @@
   }
 }
 
+/* ---------- Dashboard loading car ---------- */
+
+@keyframes loader-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes road-run {
+  to {
+    stroke-dashoffset: 40;
+  }
+}
+
+@keyframes wind {
+  from {
+    opacity: 0;
+    translate: 10px 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: -10px 0;
+  }
+}
+
+@keyframes ride {
+  to {
+    translate: 0 -1.5px;
+  }
+}
+
+/* Lurches forward, dips its nose, rocks back and settles. */
+@keyframes brake {
+  35% {
+    translate: 22px 0;
+    rotate: 4deg;
+  }
+  60% {
+    translate: 17px 0;
+    rotate: -2deg;
+  }
+  80% {
+    translate: 19px 0;
+    rotate: 0.8deg;
+  }
+  100% {
+    translate: 18px 0;
+    rotate: 0deg;
+  }
+}
+
+@keyframes skid {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes puff {
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.2;
+    translate: -10px -8px;
+  }
+}
+
+/* ---------- Sign-in page ---------- */
+
+@keyframes road-arrive {
+  from {
+    scale: 1.12;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
+/* Two names for one movement: swapping between them plays it again. */
+@keyframes refused {
+  20%,
+  60% {
+    translate: -8px 0;
+  }
+  40%,
+  80% {
+    translate: 8px 0;
+  }
+}
+
+@keyframes refused-again {
+  20%,
+  60% {
+    translate: -8px 0;
+  }
+  40%,
+  80% {
+    translate: 8px 0;
+  }
+}
+
+@keyframes drive-across {
+  from {
+    left: -1.5rem;
+  }
+  to {
+    left: 100%;
+  }
+}
+
 /* ---------- Custom utilities ---------- */
 
 @utility animate-rise {

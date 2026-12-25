@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { loadSkills } from "@/lib/api/content";
 import { pageMeta } from "@/lib/page-meta";
-import { ContributionGridSnake } from "@/features/shared/components/contribution-grid-snake";
+import { ContributionGraph } from "@/features/shared/components/contribution-graph";
 import { PageShell } from "@/features/shared/components/page-shell";
 import { Reveal } from "@/features/shared/components/reveal";
 import { SectionHeader } from "@/features/shared/components/section-header";
@@ -48,7 +48,7 @@ function SkillsPage() {
 
       <Reveal delay={0.2}>
         <div className="mt-8">
-          <ContributionGridSnake />
+          <ContributionGraph />
         </div>
       </Reveal>
     </PageShell>
