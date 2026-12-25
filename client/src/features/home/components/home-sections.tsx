@@ -139,7 +139,7 @@ export function HomeSections({
         />
 
         <ol className="mt-12 space-y-5 border-s border-border ps-6 md:ps-10">
-          {experience.slice(0, 4).map((item, index) => (
+          {experience.map((item, index) => (
             <li key={item.id} className="relative">
               <span className="absolute inset-s-[-1.9rem] top-7 size-3 rounded-full bg-primary ring-4 ring-background md:inset-s-[-2.9rem]" />
               <Reveal delay={index * 0.05}>

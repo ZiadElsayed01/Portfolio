@@ -20,13 +20,14 @@ const experienceBodySchema = z.object({
   type: localizedSchema.optional(),
   period: localizedSchema.optional(),
   bullets: z.array(localizedSchema).optional(),
+  featured: z.boolean().optional(),
   order: z.number().optional(),
 });
 
 router.get(
   "/",
   asyncHandler(async (_req, res) => {
-    const items = await ExperienceModel.find().sort({ order: 1 }).exec();
+    const items = await ExperienceModel.find().sort({ order: 1, createdAt: 1 }).exec();
     res.json(items);
   }),
 );

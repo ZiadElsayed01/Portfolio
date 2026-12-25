@@ -43,6 +43,7 @@ function AdminOverview() {
 
   const unread = messages.data?.filter((message) => !message.read).length;
   const featured = projects.data?.filter((project) => project.featured).length;
+  const visibleExperience = experience.data?.filter((item) => item.featured !== false).length;
   const skillCount = skills.data?.reduce((total, group) => total + group.items.length, 0);
 
   const totals = [
@@ -62,7 +63,7 @@ function AdminOverview() {
       to: "/admin/experience" as const,
       label: "Experience",
       value: experience.data?.length,
-      note: "entries",
+      note: visibleExperience === undefined ? "" : `${visibleExperience} visible`,
     },
     {
       to: "/admin/messages" as const,

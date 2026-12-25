@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import {
   AdminPageHeader,
   FormActions,
@@ -31,6 +32,7 @@ const emptyExperience: ExperienceInput = {
   type: { en: "", ar: "" },
   period: { en: "", ar: "" },
   bullets: [],
+  featured: true,
   order: 0,
 };
 
@@ -84,6 +86,7 @@ function AdminExperience() {
       type: item.type,
       period: item.period,
       bullets: item.bullets.length ? item.bullets : [{ en: "", ar: "" }],
+      featured: item.featured ?? true,
       order: item.order,
     };
     setForm(next);
@@ -225,6 +228,16 @@ function AdminExperience() {
             value={String(form.order ?? 0)}
             onChange={(value) => setForm({ ...form, order: Number(value) || 0 })}
           />
+          <div className="flex items-center gap-3">
+            <Switch
+              id="experience-featured"
+              checked={form.featured ?? true}
+              onCheckedChange={(featured) => setForm({ ...form, featured })}
+            />
+            <Label htmlFor="experience-featured">
+              Show on website (Home &amp; Experience pages)
+            </Label>
+          </div>
           {error ? (
             <p role="alert" className="text-sm text-destructive">
               {error}

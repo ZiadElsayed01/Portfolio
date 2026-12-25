@@ -16,6 +16,7 @@ const experienceSchema = new Schema(
     type: { type: localizedSchema, default: () => ({ en: "", ar: "" }) },
     period: { type: localizedSchema, default: () => ({ en: "", ar: "" }) },
     bullets: { type: [localizedSchema], default: [] },
+    featured: { type: Boolean, default: true },
     order: { type: Number, default: 0 },
   },
   {

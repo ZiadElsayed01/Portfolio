@@ -41,6 +41,7 @@ export type ApiExperience = {
   type: Localized;
   period: Localized;
   bullets: Localized[];
+  featured?: boolean;
   order: number;
 };
 

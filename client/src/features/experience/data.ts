@@ -7,17 +7,47 @@ export type ExperienceItem = {
   type: Localized;
   period: Localized;
   bullets: Localized[];
+  featured?: boolean;
 };
 
 export const experiences: ExperienceItem[] = [
+  {
+    id: "target-digital-solutions",
+    role: { en: "Frontend Developer", ar: "مطوّر واجهات أمامية" },
+    company: "Target Digital Solutions",
+    type: { en: "Full-time", ar: "دوام كامل" },
+    period: {
+      en: "August 2026 — Present",
+      ar: "أغسطس 2026 — حتى الآن",
+    },
+    bullets: [
+      {
+        en: "Built and maintained bilingual (Arabic/English) production web platforms using Next.js, React, Tailwind CSS, and Shadcn UI, including Vet Pen, Sabortk, Business Index Sentiments, Newsroom, and Target Digital Solutions",
+        ar: "طوّرت وصُنت منصات ويب إنتاجية ثنائية اللغة (عربي/إنجليزي) باستخدام Next.js وReact وTailwind CSS وShadcn UI، من بينها قلم بيطري وSabortk وBusiness Index Sentiments وصالة التحرير وموقع تارجت للحلول الرقمية",
+      },
+      {
+        en: "Engineered complex user experiences including live commodity exchanges, EdTech marketplaces, corporate training portals, and AI-assisted editorial newsrooms with full RTL/LTR support",
+        ar: "بنيت تجارب مستخدم متقدمة شملت بورصات السلع اللحظية، المتاجر التعليمية، منصات التدريب المؤسسي، وصالات التحرير الرقمية المدعومة بالذكاء الاصطناعي مع دعم كامل للاتجاهين RTL/LTR",
+      },
+      {
+        en: "Integrated frontend applications with RESTful APIs and Node.js backend services, optimizing authentication, data fetching, state management, and SEO",
+        ar: "دمجت الواجهات الأمامية مع واجهات RESTful APIs وخدمات Node.js الخلفية مع تحسين المصادقة وجلب البيانات وإدارة الحالة وتحسين محركات البحث (SEO)",
+      },
+      {
+        en: "Developed and enhanced private internal company dashboards for content management, commerce operations, editorial workflows, and analytics",
+        ar: "طوّرت وحسّنت لوحات تحكم داخلية خاصة بالشركة لإدارة المحتوى والعمليات التجارية وسير العمل التحريري والتحليلات",
+      },
+    ],
+    featured: true,
+  },
   {
     id: "elevatetech",
     role: { en: "Frontend Developer", ar: "مطوّر واجهات أمامية" },
     company: "Elevate Tech",
     type: { en: "Part-time", ar: "دوام جزئي" },
     period: {
-      en: "February 2026 — Present",
-      ar: "فبراير 2026 — حتى الآن",
+      en: "February 2026 — August 2026",
+      ar: "فبراير 2026 — أغسطس 2026",
     },
     bullets: [
       {
@@ -37,6 +67,7 @@ export const experiences: ExperienceItem[] = [
         ar: "عملت ضمن فريق Agile في تطوير الميزات، وإصلاح الأخطاء، والتحسين المستمر للتطبيق",
       },
     ],
+    featured: true,
   },
   {
     id: "savvyhost",
@@ -58,6 +89,7 @@ export const experiences: ExperienceItem[] = [
         ar: "حسّنت سهولة الاستخدام للعملاء والفرق الداخلية عبر تصميم واجهات بديهية",
       },
     ],
+    featured: true,
   },
   {
     id: "huma-volve",
@@ -79,6 +111,7 @@ export const experiences: ExperienceItem[] = [
         ar: "حسّنت تجربة المستخدم والأداء عبر كود نظيف ومُحسَّن",
       },
     ],
+    featured: false,
   },
   {
     id: "route",
@@ -104,6 +137,7 @@ export const experiences: ExperienceItem[] = [
         ar: "تعاونت مع فرق أجايل باستخدام Git لإدارة الإصدارات",
       },
     ],
+    featured: false,
   },
   {
     id: "depi",
@@ -129,5 +163,6 @@ export const experiences: ExperienceItem[] = [
         ar: "حسّنت أداء التطبيقات بنسبة 20% عبر تحسين الكود",
       },
     ],
+    featured: false,
   },
 ];

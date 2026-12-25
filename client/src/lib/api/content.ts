@@ -55,6 +55,7 @@ function toExperience(e: ApiExperience): ExperienceItem {
     type: e.type,
     period: e.period,
     bullets: e.bullets ?? [],
+    featured: e.featured ?? true,
   };
 }
 
@@ -116,11 +117,14 @@ export async function loadSkills(): Promise<SkillGroup[]> {
 }
 
 export async function loadExperience(): Promise<ExperienceItem[]> {
-  if (!isApiConfigured) return staticExperience;
+  const visibleStatic = staticExperience.filter((item) => item.featured !== false);
+  if (!isApiConfigured) return visibleStatic;
   try {
     const items = await withTimeout(api.getExperience());
-    return items.length ? items.map(toExperience) : staticExperience;
+    return items.length
+      ? items.map(toExperience).filter((item) => item.featured !== false)
+      : visibleStatic;
   } catch {
-    return staticExperience;
+    return visibleStatic;
   }
 }
