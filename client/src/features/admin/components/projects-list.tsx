@@ -120,7 +120,8 @@ function ProjectCard({
   onEdit: (project: ApiProject) => void;
 }) {
   const banner = projectBanner(project);
-  const hidden = project.technologies.length - 4;
+  const visibleTechs = project.technologies.slice(0, 3);
+  const hidden = project.technologies.length - visibleTechs.length;
 
   return (
     <li className={`${panelClass} flex flex-col overflow-hidden`}>
@@ -155,26 +156,32 @@ function ProjectCard({
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col gap-2 p-4">
+      <div className="flex flex-1 flex-col gap-2.5 p-4">
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="min-w-0 text-base font-semibold wrap-break-word">{project.title}</h2>
+          <h2 className="min-w-0 truncate text-base font-semibold" title={project.title}>
+            {project.title}
+          </h2>
           <span className="shrink-0 text-xs text-muted-foreground">{project.year}</span>
         </div>
-        {project.description.en ? (
-          <p className="line-clamp-2 text-sm text-muted-foreground">{project.description.en}</p>
-        ) : null}
-        {project.technologies.length ? (
-          <ul className="mt-auto flex flex-wrap gap-1.5 pt-1">
-            {project.technologies.slice(0, 4).map((technology) => (
-              <li key={technology} className="rounded-md bg-muted px-2 py-1 text-xs">
-                {technology}
-              </li>
-            ))}
-            {hidden > 0 ? (
-              <li className="px-1 py-1 text-xs text-muted-foreground">+{hidden} more</li>
-            ) : null}
-          </ul>
-        ) : null}
+        <p className="line-clamp-2 min-h-10 text-sm leading-5 text-muted-foreground">
+          {project.description.en || "\u00a0"}
+        </p>
+        <ul className="flex h-7 items-center gap-1.5 overflow-hidden">
+          {visibleTechs.map((technology) => (
+            <li
+              key={technology}
+              title={technology}
+              className="min-w-0 truncate rounded-md bg-muted px-2 py-1 text-xs leading-none whitespace-nowrap"
+            >
+              {technology}
+            </li>
+          ))}
+          {hidden > 0 ? (
+            <li className="shrink-0 px-1 py-1 text-xs leading-none whitespace-nowrap text-muted-foreground">
+              +{hidden}
+            </li>
+          ) : null}
+        </ul>
       </div>
 
       <div className="flex items-center justify-between gap-2 border-t border-border/50 px-2 py-1.5">

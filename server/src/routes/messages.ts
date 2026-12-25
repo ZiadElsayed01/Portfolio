@@ -1,6 +1,7 @@
 import { Router } from "express";
 import mongoose from "mongoose";
 import { z } from "zod";
+import { sendContactNotification } from "../lib/mailer.js";
 import { MessageModel } from "../models/Message.js";
 import { requireAuth } from "../middleware/auth.js";
 import { asyncHandler } from "../middleware/error.js";
@@ -28,6 +29,7 @@ router.post(
       return;
     }
     const created = await MessageModel.create(parsed.data);
+    await sendContactNotification(parsed.data);
     res.status(201).json(created);
   }),
 );

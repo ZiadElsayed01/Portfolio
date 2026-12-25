@@ -18,7 +18,6 @@ function toProject(p: ApiProject): Project {
   const project: Project = {
     slug: p.slug,
     title: p.title,
-    titleAr: p.titleAr || fallback?.titleAr || undefined,
     year: p.year,
     description: p.description,
     longDescription: p.longDescription,
@@ -37,6 +36,10 @@ function toProject(p: ApiProject): Project {
     privateDashboard: p.privateDashboard ?? fallback?.privateDashboard ?? false,
     order: p.order,
   };
+  const titleAr = p.titleAr || fallback?.titleAr;
+  if (titleAr) {
+    project.titleAr = titleAr;
+  }
   if (p.testingCredentials && (p.testingCredentials.en || p.testingCredentials.ar)) {
     project.testingCredentials = p.testingCredentials;
   }

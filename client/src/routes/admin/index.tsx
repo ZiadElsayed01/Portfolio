@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 
 import { panelClass, QueryList } from "@/features/admin/components/admin-states";
 import { AdminPageHeader } from "@/features/admin/components/admin-ui";
-import { ProjectThumb } from "@/features/admin/components/project-thumb";
+import { OverviewProjects } from "@/features/admin/components/overview-projects";
 import { formatDate } from "@/features/admin/format";
 import { api } from "@/lib/api/client";
 
@@ -97,25 +97,7 @@ function AdminOverview() {
       <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
         <section className="min-w-0">
           <SectionHeading title="Projects on your site" to="/admin/projects" link="Manage" />
-          <QueryList
-            query={projects}
-            what="projects"
-            empty={{ title: "No projects yet", hint: "Add your first one from Projects." }}
-          >
-            {(all) => (
-              <ul className={`${panelClass} divide-y divide-border/40`}>
-                {all.slice(0, 4).map((project) => (
-                  <li key={project._id} className="flex items-center gap-3 p-3">
-                    <ProjectThumb project={project} />
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-medium">{project.title}</p>
-                      <p className="text-xs text-muted-foreground">{project.year}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </QueryList>
+          <OverviewProjects query={projects} />
         </section>
 
         <section className="min-w-0">
