@@ -25,6 +25,7 @@ import { absoluteUrl, GOOGLE_SITE_VERIFICATION } from "@/lib/seo";
 import { ThemeProvider, themeBootstrapScript } from "@/lib/theme";
 import { Navbar } from "@/features/layout/components/navbar";
 import { Footer } from "@/features/layout/components/footer";
+import { Toaster } from "@/components/ui/sonner";
 
 const primaryAction =
   "inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90";
@@ -205,6 +206,17 @@ function SkipLink() {
   );
 }
 
+function PublicToaster() {
+  const { locale } = useI18n();
+  return (
+    <Toaster
+      richColors
+      dir={locale === "ar" ? "rtl" : "ltr"}
+      position={locale === "ar" ? "bottom-left" : "bottom-right"}
+    />
+  );
+}
+
 function RootComponent() {
   const { queryClient, getLocale } = Route.useRouteContext();
   const location = useLocation();
@@ -227,6 +239,7 @@ function RootComponent() {
                   <Outlet />
                 </main>
                 <Footer />
+                <PublicToaster />
               </div>
             </SiteProvider>
           )}
