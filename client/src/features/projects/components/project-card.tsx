@@ -45,8 +45,10 @@ export function ProjectCard({
         </Link>
 
         <div className="flex flex-1 flex-col p-5">
-          <Heading className="font-display text-xl font-bold">{displayTitle}</Heading>
-          <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">
+          <Heading className="truncate font-display text-xl font-bold" title={displayTitle}>
+            {displayTitle}
+          </Heading>
+          <p className="mt-2 line-clamp-2 min-h-10 text-sm leading-5 text-muted-foreground">
             {tl(project.description)}
           </p>
 
@@ -66,7 +68,7 @@ export function ProjectCard({
           <Link
             to="/projects/$slug"
             params={{ slug: project.slug }}
-            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary"
+            className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-primary"
           >
             {t("projects.details")}
             <span className="sr-only">: {displayTitle}</span>
