@@ -6,7 +6,7 @@
 
 I build modern, responsive, and intuitive digital products that turn real business ideas into smooth everyday experiences — from large-scale newsrooms and educational platforms to e-commerce stores, healthcare systems, and company portals.
 
-[![Live Portfolio](https://img.shields.io/badge/Live%20Portfolio-portfolioziad.vercel.app-ea580c?style=for-the-badge&logo=vercel&logoColor=white)](https://portfolioziad.vercel.app)
+[![Live Portfolio](https://img.shields.io/badge/Live%20Portfolio-ziad--elsayed--eg.vercel.app-ea580c?style=for-the-badge&logo=vercel&logoColor=white)](https://ziad-elsayed-eg.vercel.app/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Ziad%20El--Sayed-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/ziadel-sayed)
 [![GitHub](https://img.shields.io/badge/GitHub-ZiadElsayed01-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ZiadElsayed01)
 [![Email](https://img.shields.io/badge/Email-ziadelsayed046%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ziadelsayed046@gmail.com)
@@ -36,111 +36,234 @@ A showcase of the products and websites I've built and contributed to — ordere
 
 <table>
   <tr>
-    <td width="50%" valign="top">
+    <td width="50%" align="center">
       <a href="https://www.vet-pen.com/" target="_blank">
         <img src="./client/src/assets/Projects/vet-pen/Website/Home.webp" alt="Vet Pen — قلم بيطري" width="100%" />
       </a>
-      <h3>1. Vet Pen (قلم بيطري)</h3>
-      <p>A comprehensive Arabic & English portal serving the veterinary, poultry, livestock, and agricultural market in Egypt — featuring live commodity and feed prices, daily market news, port ship movement tracking, company directories, a veterinary marketplace, and specialized jobs, backed by a private company management dashboard.</p>
-      <p><a href="https://www.vet-pen.com/" target="_blank"><strong>Visit Live Site ↗</strong></a> · <em>Private Dashboard & Repository</em></p>
     </td>
-    <td width="50%" valign="top">
+    <td width="50%" align="center">
       <a href="https://www.sabortk.com/ar" target="_blank">
         <img src="./client/src/assets/Projects/sabortk/Website/Home.webp" alt="Sabortk" width="100%" />
       </a>
-      <h3>2. Sabortk</h3>
-      <p>An Egyptian educational marketplace connecting high-school students with verified teachers to purchase instant lesson activation codes, study books, and school supplies, paired with an interactive student community and a private operations dashboard.</p>
-      <p><a href="https://www.sabortk.com/ar" target="_blank"><strong>Visit Live Site ↗</strong></a> · <em>Private Dashboard & Repository</em></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <strong>1. Vet Pen (قلم بيطري)</strong>
+    </td>
+    <td width="50%" valign="top">
+      <strong>2. Sabortk</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      A bilingual veterinary, poultry, and agricultural portal featuring live commodity exchanges, market news, ship tracking, company directories, and jobs.
+    </td>
+    <td width="50%" valign="top">
+      An Egyptian educational marketplace connecting students with verified teachers to buy instant lesson codes, study books, and school supplies online.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="middle">
+      <a href="https://www.vet-pen.com/" target="_blank"><strong>Live Site ↗</strong></a> · <em>Private Dashboard & Repo</em>
+    </td>
+    <td width="50%" valign="middle">
+      <a href="https://www.sabortk.com/ar" target="_blank"><strong>Live Site ↗</strong></a> · <em>Private Dashboard & Repo</em>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
       <a href="https://www.businessindexsentiments.com/" target="_blank">
         <img src="./client/src/assets/Projects/business-index-sentiments/Website/Home.webp" alt="Business Index Sentiments" width="100%" />
       </a>
-      <h3>3. Business Index Sentiments</h3>
-      <p>A business education and executive training platform offering expert-led courses, VIP memberships, a book and resource store, live events, editorial blogs, a job bank, and corporate team training programs, supported by a private admin dashboard.</p>
-      <p><a href="https://www.businessindexsentiments.com/" target="_blank"><strong>Visit Live Site ↗</strong></a> · <em>Private Dashboard & Repository</em></p>
     </td>
-    <td width="50%" valign="top">
+    <td width="50%" align="center">
       <a href="https://tech.target-group.org/ar" target="_blank">
         <img src="./client/src/assets/Projects/target-digital-solutions/Website/Home.webp" alt="Target Digital Solutions — تارجت للحلول الرقمية" width="100%" />
       </a>
-      <h3>4. Target Digital Solutions (تارجت للحلول الرقمية)</h3>
-      <p>The official bilingual corporate website for Target Digital Solutions, presenting digital transformation services, enterprise solutions, success partners, career opportunities, and consultation booking with an engaging, motion-rich design.</p>
-      <p><a href="https://tech.target-group.org/ar" target="_blank"><strong>Visit Live Site ↗</strong></a> · <em>Private Dashboard & Repository</em></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <strong>3. Business Index Sentiments</strong>
+    </td>
+    <td width="50%" valign="top">
+      <strong>4. Target Digital Solutions</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      A business learning and executive training platform with expert-led courses, VIP memberships, a book store, live events, blogs, and a job bank.
+    </td>
+    <td width="50%" valign="top">
+      The official bilingual corporate site for Target Digital Solutions, showcasing services, digital solutions, success partners, careers, and inquiries.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="middle">
+      <a href="https://www.businessindexsentiments.com/" target="_blank"><strong>Live Site ↗</strong></a> · <em>Private Dashboard & Repo</em>
+    </td>
+    <td width="50%" valign="middle">
+      <a href="https://tech.target-group.org/ar" target="_blank"><strong>Live Site ↗</strong></a> · <em>Private Dashboard & Repo</em>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
       <a href="https://news.target-group.org/ar/login" target="_blank">
         <img src="./client/src/assets/Projects/newsroom/Dashboard/Analytics.webp" alt="Newsroom — صالة التحرير" width="100%" />
       </a>
-      <h3>5. Newsroom (صالة التحرير)</h3>
-      <p>An intelligent digital newsroom and editorial workspace uniting an interactive newsroom map, central editorial desk, live news wires, smart AI writing assistants, commercial studio bookings, social media publishing hub, and digital newspaper management.</p>
-      <p><a href="https://news.target-group.org/ar/login" target="_blank"><strong>Visit Live Demo ↗</strong></a> · <em>Private Repository</em></p>
     </td>
-    <td width="50%" valign="top">
+    <td width="50%" align="center">
       <a href="https://alomran-ph.vercel.app/ar" target="_blank">
         <img src="./client/src/assets/Projects/al-omran-pharmacy/Website/Home.webp" alt="Al Omran Pharmacy — صيدلية آل عمران" width="100%" />
       </a>
-      <h3>6. Al Omran Pharmacy (صيدلية آل عمران)</h3>
-      <p>A modern bilingual online pharmacy serving Suez with categorized medicines and daily-care catalogs, special offers, brand directories, online prescription uploads, medical insurance requests, branch discovery, and order tracking.</p>
-      <p><a href="https://alomran-ph.vercel.app/ar" target="_blank"><strong>Visit Live Site ↗</strong></a> · <em>Private Dashboard & Repository</em></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <strong>5. Newsroom (صالة التحرير)</strong>
+    </td>
+    <td width="50%" valign="top">
+      <strong>6. Al Omran Pharmacy (صيدلية آل عمران)</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      A smart editorial workspace featuring an interactive newsroom map, central desk, live news wires, smart writing assistants, social hub, and digital newspaper.
+    </td>
+    <td width="50%" valign="top">
+      A bilingual online pharmacy serving Suez with medicine and skincare catalogs, special offers, online prescription uploads, insurance requests, and tracking.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="middle">
+      <a href="https://news.target-group.org/ar/login" target="_blank"><strong>Live Demo ↗</strong></a> · <em>Private Repo</em>
+    </td>
+    <td width="50%" valign="middle">
+      <a href="https://alomran-ph.vercel.app/ar" target="_blank"><strong>Live Site ↗</strong></a> · <em>Private Dashboard & Repo</em>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
       <a href="https://schools-managment-system.vercel.app/" target="_blank">
-        <img src="./client/src/assets/Projects/SMS/Dashborad/Bannar.webp" alt="School Management System" width="100%" />
+        <img src="./docs/previews/sms.webp" alt="School Management System" width="100%" />
       </a>
-      <h3>7. School Management System</h3>
-      <p>A complete school operations platform for attendance tracking, grades, teachers, departments, classes, and school events with dedicated views for managers, assistants, and teachers. Accepted by the Directorate of Education in Al-Jahra City, Kuwait.</p>
-      <p><a href="https://schools-managment-system.vercel.app/" target="_blank"><strong>Visit Live Demo ↗</strong></a></p>
     </td>
-    <td width="50%" valign="top">
+    <td width="50%" align="center">
       <a href="https://medical-systems.vercel.app/" target="_blank">
-        <img src="./client/src/assets/Projects/medical-system/Website/Bannar.webp" alt="Medical System" width="100%" />
+        <img src="./docs/previews/medical-system.webp" alt="Medical System" width="100%" />
       </a>
-      <h3>8. Medical System</h3>
-      <p>A medical catalog and company management platform combining a public showcase website for medical products and partner companies with an integrated dashboard for managing listings and inquiries.</p>
-      <p><a href="https://medical-systems.vercel.app/" target="_blank"><strong>Visit Live Demo ↗</strong></a> · <a href="https://medical-systems.vercel.app/dashboard" target="_blank">Dashboard ↗</a></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <strong>7. School Management System</strong>
+    </td>
+    <td width="50%" valign="top">
+      <strong>8. Medical System</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      A complete school operations platform for attendance, grades, teachers, classes, and events — accepted by Al-Jahra Directorate of Education in Kuwait.
+    </td>
+    <td width="50%" valign="top">
+      A medical catalog and company management platform combining a public showcase website for medical products with an integrated admin dashboard.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="middle">
+      <a href="https://schools-managment-system.vercel.app/" target="_blank"><strong>Live Demo ↗</strong></a>
+    </td>
+    <td width="50%" valign="middle">
+      <a href="https://medical-systems.vercel.app/" target="_blank"><strong>Live Demo ↗</strong></a> · <a href="https://medical-systems.vercel.app/dashboard" target="_blank">Dashboard ↗</a>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
       <a href="https://exams-management-systems.vercel.app/" target="_blank">
-        <img src="./client/src/assets/Projects/exam-app/Website/Diplomas.webp" alt="Exam App" width="100%" />
+        <img src="./docs/previews/exam-app.webp" alt="Exam App" width="100%" />
       </a>
-      <h3>9. Exam App</h3>
-      <p>An online examination platform allowing learners to browse diplomas, take timed exams, and review results, alongside an admin dashboard for managing diplomas, exams, question banks, and activity logs.</p>
-      <p><a href="https://exams-management-systems.vercel.app/" target="_blank"><strong>Visit Live Demo ↗</strong></a></p>
     </td>
-    <td width="50%" valign="top">
+    <td width="50%" align="center">
       <a href="https://grad-project-mis.vercel.app/" target="_blank">
-        <img src="./client/src/assets/Projects/MIS/Website/Bannar.webp" alt="MIS" width="100%" />
+        <img src="./docs/previews/mis.webp" alt="MIS — Management Information System" width="100%" />
       </a>
-      <h3>10. MIS (Management Information System)</h3>
-      <p>An academic management system built for educational institutions to streamline student subject registration, faculty coordination, administrative requests, and institutional reporting.</p>
-      <p><a href="https://grad-project-mis.vercel.app/" target="_blank"><strong>Visit Live Demo ↗</strong></a></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://fresh-cart-route.vercel.app/" target="_blank">
-        <img src="./client/src/assets/Projects/fresh-cart/Website/Bannar.webp" alt="FreshCart" width="100%" />
-      </a>
-      <h3>11. FreshCart</h3>
-      <p>An online shopping experience featuring category browsing, product discovery, shopping cart management, order history, and customer accounts designed for quick and effortless checkout.</p>
-      <p><a href="https://fresh-cart-route.vercel.app/" target="_blank"><strong>Visit Live Demo ↗</strong></a></p>
+      <strong>9. Exam App</strong>
     </td>
     <td width="50%" valign="top">
-      <a href="https://elfareeda-kw.vercel.app/" target="_blank">
-        <img src="./client/src/assets/Projects/elfaredaa/Website/Bannar.webp" alt="Elfaredaa" width="100%" />
+      <strong>10. MIS (Management Information System)</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      An online examination platform where learners browse diplomas and take timed tests, paired with a full dashboard for exams, question banks, and logs.
+    </td>
+    <td width="50%" valign="top">
+      An academic management system built for educational institutions to streamline subject registration, faculty coordination, requests, and reporting.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="middle">
+      <a href="https://exams-management-systems.vercel.app/" target="_blank"><strong>Live Demo ↗</strong></a>
+    </td>
+    <td width="50%" valign="middle">
+      <a href="https://grad-project-mis.vercel.app/" target="_blank"><strong>Live Demo ↗</strong></a>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://fresh-cart-route.vercel.app/" target="_blank">
+        <img src="./docs/previews/fresh-cart.webp" alt="FreshCart" width="100%" />
       </a>
-      <h3>12. Elfaredaa</h3>
-      <p>A clean, modern company website highlighting business services, company background, service details, and direct contact channels with a focus on clarity and effortless navigation.</p>
-      <p><a href="https://elfareeda-kw.vercel.app/" target="_blank"><strong>Visit Live Demo ↗</strong></a></p>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://elfareeda-kw.vercel.app/" target="_blank">
+        <img src="./docs/previews/elfaredaa.webp" alt="Elfaredaa" width="100%" />
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>11. FreshCart</strong>
+    </td>
+    <td width="50%" valign="top">
+      <strong>12. Elfaredaa</strong>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      An online shopping platform featuring category browsing, product discovery, shopping cart management, order history, and smooth customer checkout.
+    </td>
+    <td width="50%" valign="top">
+      A clean, modern company website highlighting business services, company background, service details, and direct contact channels for customers in Kuwait.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="middle">
+      <a href="https://fresh-cart-route.vercel.app/" target="_blank"><strong>Live Demo ↗</strong></a>
+    </td>
+    <td width="50%" valign="middle">
+      <a href="https://elfareeda-kw.vercel.app/" target="_blank"><strong>Live Demo ↗</strong></a>
     </td>
   </tr>
 </table>
@@ -151,7 +274,7 @@ A showcase of the products and websites I've built and contributed to — ordere
 
 I'm always open to exciting opportunities, collaborations, and new projects. Feel free to explore the full interactive showcase or reach out directly:
 
-- **Portfolio:** [portfolioziad.vercel.app](https://portfolioziad.vercel.app)
+- **Portfolio:** [ziad-elsayed-eg.vercel.app](https://ziad-elsayed-eg.vercel.app/)
 - **Email:** [ziadelsayed046@gmail.com](mailto:ziadelsayed046@gmail.com)
 - **WhatsApp:** [+20 122 664 2557](https://wa.me/201226642557)
 - **LinkedIn:** [linkedin.com/in/ziadel-sayed](https://linkedin.com/in/ziadel-sayed)
