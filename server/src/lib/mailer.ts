@@ -44,6 +44,16 @@ function escapeHtml(value: string): string {
     .replaceAll("'", "&#39;");
 }
 
+const TOPIC_PREFIX_RE = /^\[([^\]]+)\]\r?\n([\s\S]*)$/;
+const ARABIC_CHAR_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/g;
+const LATIN_CHAR_RE = /[A-Za-z]/g;
+
+function detectTextDir(text: string): "rtl" | "ltr" {
+  const arabicCount = (text.match(ARABIC_CHAR_RE) ?? []).length;
+  const latinCount = (text.match(LATIN_CHAR_RE) ?? []).length;
+  return arabicCount > latinCount ? "rtl" : "ltr";
+}
+
 /**
  * Sends a notification email to the portfolio owner whenever a visitor submits
  * the contact form. Failures are logged and never block saving to MongoDB.
@@ -55,9 +65,23 @@ export async function sendContactNotification(payload: ContactMessage): Promise<
     return;
   }
 
+  const topicMatch = payload.message.match(TOPIC_PREFIX_RE);
+  const topic = topicMatch?.[1]?.trim() || null;
+  const body = topicMatch ? (topicMatch[2] ?? "").trimStart() : payload.message;
+  const bodyDir = detectTextDir(body);
+  const bodyAlign = bodyDir === "rtl" ? "right" : "left";
+
   const safeName = escapeHtml(payload.name);
   const safeEmail = escapeHtml(payload.email);
-  const safeMessage = escapeHtml(payload.message).replace(/\n/g, "<br />");
+  const safeTopic = topic ? escapeHtml(topic) : null;
+  const safeMessageHtml = body
+    .split(/\r?\n/)
+    .map((line) => {
+      if (line.trim() === "") return '<div style="height: 8px;"></div>';
+      const lineDir = detectTextDir(line);
+      return `<p dir="${lineDir}" style="margin: 0 0 6px; text-align: ${lineDir === "rtl" ? "right" : "left"};">${escapeHtml(line)}</p>`;
+    })
+    .join("");
   const safeDashboardUrl = escapeHtml(DASHBOARD_URL);
 
   const text = [
@@ -65,9 +89,10 @@ export async function sendContactNotification(payload: ContactMessage): Promise<
     "",
     `Name: ${payload.name}`,
     `Email: ${payload.email}`,
+    ...(topic ? [`Topic: ${topic}`] : []),
     "",
     "Message:",
-    payload.message,
+    body,
     "",
     `Open Dashboard: ${DASHBOARD_URL}`,
   ].join("\n");
@@ -80,14 +105,19 @@ export async function sendContactNotification(payload: ContactMessage): Promise<
         </div>
         <div style="padding: 24px;">
           <p style="margin: 0 0 12px; font-size: 14px; color: #52525b;">
-            <strong style="color: #18181b;">From:</strong> ${safeName}
+            <strong style="color: #18181b;">From:</strong> <bdi>${safeName}</bdi>
           </p>
-          <p style="margin: 0 0 20px; font-size: 14px; color: #52525b;">
+          <p style="margin: 0 0 ${safeTopic ? "12px" : "20px"}; font-size: 14px; color: #52525b;">
             <strong style="color: #18181b;">Email:</strong>
             <a href="mailto:${safeEmail}" style="color: #ea580c; text-decoration: none;">${safeEmail}</a>
           </p>
-          <div style="padding: 16px; border-radius: 10px; background: #f4f4f5; font-size: 14px; line-height: 1.6; color: #18181b;">
-            ${safeMessage}
+          ${
+            safeTopic
+              ? `<p style="margin: 0 0 20px; font-size: 13px;"><span style="display: inline-block; padding: 4px 12px; border-radius: 999px; background: #f4f4f5; color: #3f3f46; font-weight: 600;" dir="${detectTextDir(topic!)}">${safeTopic}</span></p>`
+              : ""
+          }
+          <div dir="${bodyDir}" style="padding: 16px; border-radius: 10px; background: #f4f4f5; font-size: 14px; line-height: 1.65; color: #18181b; text-align: ${bodyAlign};">
+            ${safeMessageHtml}
           </div>
           <div style="margin-top: 24px;">
             <a href="${safeDashboardUrl}" style="display: inline-block; padding: 10px 18px; border-radius: 999px; background: #18181b; color: #ffffff; font-size: 13px; font-weight: 600; text-decoration: none;">
@@ -97,7 +127,7 @@ export async function sendContactNotification(payload: ContactMessage): Promise<
         </div>
       </div>
       <p style="margin: 16px 0 0; font-size: 12px; color: #71717a; text-align: center;">
-        You can reply directly to this email to respond to ${safeName}.
+        You can reply directly to this email to respond to <bdi>${safeName}</bdi>.
       </p>
     </div>
   `;

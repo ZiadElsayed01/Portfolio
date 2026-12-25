@@ -2,10 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
 
+import { Badge } from "@/components/ui/badge";
 import { panelClass, QueryList } from "@/features/admin/components/admin-states";
 import { AdminPageHeader } from "@/features/admin/components/admin-ui";
 import { OverviewProjects } from "@/features/admin/components/overview-projects";
-import { formatDate } from "@/features/admin/format";
+import { detectTextDir, formatDate, parseMessageContent } from "@/features/admin/format";
 import { api } from "@/lib/api/client";
 
 export const Route = createFileRoute("/admin/")({
@@ -109,40 +110,56 @@ function AdminOverview() {
           >
             {(all) => (
               <ul className={`${panelClass} divide-y divide-border/40`}>
-                {all.slice(0, 4).map((message) => (
-                  <li key={message._id}>
-                    <Link to="/admin/messages" className="block p-3 hover:bg-accent">
-                      <span className="flex items-baseline justify-between gap-3">
-                        <span
-                          className={`truncate text-sm ${message.read ? "font-medium" : "font-bold"}`}
-                        >
-                          {message.read ? null : (
-                            <>
-                              <span
-                                aria-hidden
-                                className="me-2 inline-block size-2 rounded-full bg-primary"
-                              />
-                              <span className="sr-only">Unread: </span>
-                            </>
-                          )}
-                          {message.name}
+                {all.slice(0, 4).map((message) => {
+                  const { topic, body, dir } = parseMessageContent(message.message);
+                  return (
+                    <li key={message._id}>
+                      <Link to="/admin/messages" className="block p-3 hover:bg-accent">
+                        <span className="flex items-center justify-between gap-3">
+                          <span className="flex min-w-0 items-center gap-2">
+                            <span
+                              className={`truncate text-sm ${message.read ? "font-medium" : "font-bold"}`}
+                            >
+                              {message.read ? null : (
+                                <>
+                                  <span
+                                    aria-hidden
+                                    className="me-2 inline-block size-2 rounded-full bg-primary"
+                                  />
+                                  <span className="sr-only">Unread: </span>
+                                </>
+                              )}
+                              {message.name}
+                            </span>
+                            {topic ? (
+                              <Badge
+                                variant="secondary"
+                                dir={detectTextDir(topic)}
+                                className="shrink-0 rounded-full px-1.5 py-0 text-[10px] font-normal"
+                              >
+                                {topic}
+                              </Badge>
+                            ) : null}
+                          </span>
+                          <time
+                            dateTime={message.createdAt}
+                            className="shrink-0 text-xs text-muted-foreground"
+                          >
+                            {formatDate(message.createdAt)}
+                          </time>
                         </span>
-                        <time
-                          dateTime={message.createdAt}
-                          className="shrink-0 text-xs text-muted-foreground"
+                        <span
+                          dir={dir}
+                          className={`mt-1 block truncate text-xs text-muted-foreground ${
+                            dir === "rtl" ? "text-right" : "text-left"
+                          }`}
                         >
-                          {formatDate(message.createdAt)}
-                        </time>
-                      </span>
-                      <span
-                        dir="auto"
-                        className="mt-0.5 block truncate text-xs text-muted-foreground"
-                      >
-                        {message.message}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
+                          {body}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </QueryList>

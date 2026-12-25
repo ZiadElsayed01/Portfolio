@@ -383,6 +383,7 @@ function ContactPage() {
                         maxLength={100}
                         required
                         disabled={sending}
+                        dir="auto"
                         className="ps-9 transition-shadow focus-visible:ring-2"
                       />
                     </div>
@@ -447,6 +448,7 @@ function ContactPage() {
                         maxLength={5000}
                         required
                         disabled={sending}
+                        dir="auto"
                         className="ps-9 transition-shadow focus-visible:ring-2"
                       />
                     </div>
