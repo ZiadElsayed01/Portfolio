@@ -1,10 +1,18 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Briefcase, User, Users } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { getProjectTitle, type Project } from "../data";
 import { Reveal } from "@/features/shared/components/reveal";
 import { useI18n } from "@/lib/i18n";
+import type { ProjectCategory } from "@/lib/api/types";
+import type { TranslationKey } from "@/lib/i18n/dictionaries";
+
+const CATEGORY_META: Record<ProjectCategory, { key: TranslationKey; icon: typeof Users }> = {
+  team: { key: "projects.category.team", icon: Users },
+  freelance: { key: "projects.category.freelance", icon: Briefcase },
+  personal: { key: "projects.category.personal", icon: User },
+};
 
 export function ProjectCard({
   project,
@@ -17,6 +25,8 @@ export function ProjectCard({
 }) {
   const { locale, t, tl } = useI18n();
   const displayTitle = getProjectTitle(project, locale);
+  const categoryMeta = project.category ? CATEGORY_META[project.category] : null;
+  const CategoryIcon = categoryMeta?.icon;
 
   return (
     <Reveal delay={(index % 3) * 0.08} className="h-full">
@@ -38,6 +48,12 @@ export function ProjectCard({
               height={720}
               className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
+          ) : null}
+          {categoryMeta && CategoryIcon ? (
+            <span className="absolute top-3 inset-s-3 inline-flex items-center gap-1.5 rounded-full bg-background/88 px-2.5 py-1 text-[11px] font-semibold backdrop-blur">
+              <CategoryIcon className="size-3 text-primary" aria-hidden />
+              {t(categoryMeta.key)}
+            </span>
           ) : null}
           <span className="absolute top-3 inset-e-3 rounded-full bg-background/85 px-2.5 py-1 text-[11px] font-semibold backdrop-blur">
             {project.year}

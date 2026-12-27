@@ -59,6 +59,10 @@ export const dictionaries = {
     "projects.title": "Projects",
     "projects.subtitle": "A showcase of my recent work and personal projects",
     "projects.details": "View details",
+    "projects.filter.all": "All",
+    "projects.category.team": "Team Contribution",
+    "projects.category.freelance": "Freelance",
+    "projects.category.personal": "Personal",
 
     "skills.title": "Skills & Technologies",
     "skills.subtitle": "Tools and technologies I work with",
@@ -118,6 +122,7 @@ export const dictionaries = {
     "github.profile": "See it on GitHub",
     "github.alt": "Ziad El-Sayed's GitHub contribution graph",
     "project.year": "Year",
+    "project.category": "Category",
     "project.dashboardShots": "Dashboard",
     "project.privateDashboardTitle": "Private Admin Dashboard",
     "project.privateDashboardNotice":
@@ -182,6 +187,10 @@ export const dictionaries = {
     "projects.title": "المشاريع",
     "projects.subtitle": "مجموعة من أحدث أعمالي ومشاريعي الشخصية",
     "projects.details": "عرض التفاصيل",
+    "projects.filter.all": "الكل",
+    "projects.category.team": "عمل مع فريق",
+    "projects.category.freelance": "عمل حر",
+    "projects.category.personal": "مشروع شخصي",
 
     "skills.title": "المهارات والتقنيات",
     "skills.subtitle": "الأدوات والتقنيات التي أعمل بها",
@@ -240,6 +249,7 @@ export const dictionaries = {
     "github.profile": "شاهده على GitHub",
     "github.alt": "رسم مساهمات زياد السيد على GitHub",
     "project.year": "السنة",
+    "project.category": "التصنيف",
     "project.dashboardShots": "لوحة التحكم",
     "project.privateDashboardTitle": "لوحة تحكم خاصة",
     "project.privateDashboardNotice":

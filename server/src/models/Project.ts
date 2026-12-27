@@ -8,11 +8,15 @@ const localizedSchema = new Schema(
   { _id: false },
 );
 
+export const PROJECT_CATEGORIES = ["team", "freelance", "personal"] as const;
+export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
+
 const projectSchema = new Schema(
   {
     slug: { type: String, required: true, unique: true, index: true, lowercase: true, trim: true },
     title: { type: String, required: true },
     titleAr: { type: String, default: "" },
+    category: { type: String, enum: ["", ...PROJECT_CATEGORIES], default: "" },
     year: { type: String, default: "" },
     description: { type: localizedSchema, default: () => ({ en: "", ar: "" }) },
     longDescription: { type: localizedSchema, default: () => ({ en: "", ar: "" }) },

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useIsMutating, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, X } from "lucide-react";
 import { useState } from "react";
 
@@ -16,9 +16,12 @@ import {
 } from "@/features/admin/components/admin-ui";
 import { ConfirmDialog } from "@/features/admin/components/confirm-dialog";
 import { ExperienceList } from "@/features/admin/components/experience-list";
+import { ImageField } from "@/features/admin/components/image-fields";
 import { slugify } from "@/features/admin/slug";
 import { notify } from "@/features/admin/notify";
+import { experiences as builtInExperiences } from "@/features/experience/data";
 import { api } from "@/lib/api/client";
+import { UPLOAD_KEY } from "@/lib/image-upload";
 import type { ApiExperience, ExperienceInput } from "@/lib/api/types";
 
 export const Route = createFileRoute("/admin/experience")({
@@ -29,6 +32,7 @@ const emptyExperience: ExperienceInput = {
   id: "",
   role: { en: "", ar: "" },
   company: "",
+  logo: "",
   type: { en: "", ar: "" },
   period: { en: "", ar: "" },
   bullets: [],
@@ -45,6 +49,8 @@ function AdminExperience() {
   const [opened, setOpened] = useState("");
 
   const experience = useQuery({ queryKey: ["experience"], queryFn: api.getExperience });
+  const uploading = useIsMutating({ mutationKey: UPLOAD_KEY }) > 0;
+  const builtIn = builtInExperiences.find((item) => item.id === form?.id);
 
   const save = useMutation({
     mutationFn: (data: ExperienceInput) =>
@@ -83,6 +89,7 @@ function AdminExperience() {
       id: item.id,
       role: item.role,
       company: item.company,
+      logo: item.logo ?? "",
       type: item.type,
       period: item.period,
       bullets: item.bullets.length ? item.bullets : [{ en: "", ar: "" }],
@@ -105,10 +112,12 @@ function AdminExperience() {
     if (!form) return;
     if (!(form.role.en || form.role.ar).trim()) return setError("Add a role.");
     if (!form.company.trim()) return setError("Add a company.");
+    if (uploading) return setError("Wait for the company logo to finish uploading.");
     setError("");
     save.mutate({
       ...form,
       id: form.id.trim() || slugify(form.company) || "experience",
+      logo: (form.logo ?? "").trim(),
       bullets: form.bullets.filter((b) => b.en || b.ar),
     });
   }
@@ -155,6 +164,12 @@ function AdminExperience() {
             label="Company"
             value={form.company}
             onChange={(company) => setForm({ ...form, company })}
+          />
+          <ImageField
+            label="Company logo"
+            value={form.logo ?? ""}
+            builtIn={builtIn?.logo}
+            onChange={(logo) => setForm((current) => current && { ...current, logo })}
           />
           <LocalizedField
             label="Type"

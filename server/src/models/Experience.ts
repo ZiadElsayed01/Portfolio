@@ -13,6 +13,7 @@ const experienceSchema = new Schema(
     id: { type: String, required: true, trim: true },
     role: { type: localizedSchema, default: () => ({ en: "", ar: "" }) },
     company: { type: String, default: "" },
+    logo: { type: String, default: "" },
     type: { type: localizedSchema, default: () => ({ en: "", ar: "" }) },
     period: { type: localizedSchema, default: () => ({ en: "", ar: "" }) },
     bullets: { type: [localizedSchema], default: [] },

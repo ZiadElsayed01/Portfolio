@@ -2,7 +2,7 @@ import { Router } from "express";
 import mongoose from "mongoose";
 import { z } from "zod";
 import { pruneUnusedImages } from "../lib/images.js";
-import { ProjectModel } from "../models/Project.js";
+import { PROJECT_CATEGORIES, ProjectModel, type ProjectCategory } from "../models/Project.js";
 import { requireAuth } from "../middleware/auth.js";
 import { asyncHandler } from "../middleware/error.js";
 import { invalid } from "../lib/validation.js";
@@ -22,6 +22,7 @@ const projectBodySchema = z.object({
   slug: z.string().trim().regex(/^[^\s/?#]+$/),
   title: z.string().trim().min(1),
   titleAr: z.string().trim().optional(),
+  category: z.enum(["", ...PROJECT_CATEGORIES]).optional(),
   year: z.string().optional(),
   description: localizedSchema.optional(),
   longDescription: localizedSchema.optional(),
@@ -40,8 +41,12 @@ const projectBodySchema = z.object({
 
 router.get(
   "/",
-  asyncHandler(async (_req, res) => {
-    const projects = await ProjectModel.find().sort({ order: 1, createdAt: 1 }).exec();
+  asyncHandler(async (req, res) => {
+    const rawCategory = typeof req.query.category === "string" ? req.query.category.trim() : "";
+    const isValidCategory = (value: string): value is ProjectCategory =>
+      (PROJECT_CATEGORIES as readonly string[]).includes(value);
+    const filter = isValidCategory(rawCategory) ? { category: rawCategory } : {};
+    const projects = await ProjectModel.find(filter).sort({ order: 1, createdAt: 1 }).exec();
     res.json(projects);
   }),
 );

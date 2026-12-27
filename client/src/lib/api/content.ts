@@ -40,6 +40,10 @@ function toProject(p: ApiProject): Project {
   if (titleAr) {
     project.titleAr = titleAr;
   }
+  const category = p.category || fallback?.category;
+  if (category) {
+    project.category = category;
+  }
   if (p.testingCredentials && (p.testingCredentials.en || p.testingCredentials.ar)) {
     project.testingCredentials = p.testingCredentials;
   }
@@ -51,7 +55,8 @@ function toSkill(g: ApiSkillGroup): SkillGroup {
 }
 
 function toExperience(e: ApiExperience): ExperienceItem {
-  return {
+  const fallback = staticExperience.find((item) => item.id === e.id);
+  const item: ExperienceItem = {
     id: e.id,
     role: e.role,
     company: e.company,
@@ -60,6 +65,9 @@ function toExperience(e: ApiExperience): ExperienceItem {
     bullets: e.bullets ?? [],
     featured: e.featured ?? true,
   };
+  const logo = (e.logo ? imageSrc(e.logo) : "") || fallback?.logo;
+  if (logo) item.logo = logo;
+  return item;
 }
 
 /** Stops a slow or sleeping API from holding up the whole page. */

@@ -1,6 +1,7 @@
 import { Router } from "express";
 import mongoose from "mongoose";
 import { z } from "zod";
+import { pruneUnusedImages } from "../lib/images.js";
 import { ExperienceModel } from "../models/Experience.js";
 import { requireAuth } from "../middleware/auth.js";
 import { asyncHandler } from "../middleware/error.js";
@@ -17,6 +18,7 @@ const experienceBodySchema = z.object({
   id: z.string().trim().min(1),
   role: localizedSchema.optional(),
   company: z.string().optional(),
+  logo: z.string().optional(),
   type: localizedSchema.optional(),
   period: localizedSchema.optional(),
   bullets: z.array(localizedSchema).optional(),
@@ -42,6 +44,7 @@ router.post(
       return;
     }
     const created = await ExperienceModel.create(parsed.data);
+    await pruneUnusedImages();
     res.status(201).json(created);
   }),
 );
@@ -66,6 +69,7 @@ router.put(
       res.status(404).json({ error: "Experience not found" });
       return;
     }
+    await pruneUnusedImages();
     res.json(updated);
   }),
 );
@@ -83,6 +87,7 @@ router.delete(
       res.status(404).json({ error: "Experience not found" });
       return;
     }
+    await pruneUnusedImages();
     res.json({ success: true });
   }),
 );

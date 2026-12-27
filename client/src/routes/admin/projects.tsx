@@ -22,7 +22,18 @@ import { projects as builtInProjects } from "@/features/projects/data";
 import { notify } from "@/features/admin/notify";
 import { api } from "@/lib/api/client";
 import { UPLOAD_KEY } from "@/lib/image-upload";
-import type { ApiProject, ProjectInput } from "@/lib/api/types";
+import {
+  type ApiProject,
+  type ProjectCategory,
+  type ProjectInput,
+} from "@/lib/api/types";
+
+const CATEGORY_OPTIONS: { value: ProjectCategory | ""; label: string }[] = [
+  { value: "", label: "None" },
+  { value: "team", label: "Team Contribution" },
+  { value: "freelance", label: "Freelance" },
+  { value: "personal", label: "Personal" },
+];
 
 export const Route = createFileRoute("/admin/projects")({
   component: AdminProjects,
@@ -32,6 +43,7 @@ const emptyProject: ProjectInput = {
   slug: "",
   title: "",
   titleAr: "",
+  category: "",
   year: "",
   description: { en: "", ar: "" },
   longDescription: { en: "", ar: "" },
@@ -128,6 +140,7 @@ function AdminProjects() {
       slug: project.slug,
       title: project.title,
       titleAr: project.titleAr ?? "",
+      category: project.category ?? "",
       year: project.year,
       description: project.description,
       longDescription: project.longDescription,
@@ -254,6 +267,31 @@ function AdminProjects() {
             value={form.technologies}
             onChange={(technologies) => setForm({ ...form, technologies })}
           />
+
+          <div className="space-y-2">
+            <Label>Category</Label>
+            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Project category">
+              {CATEGORY_OPTIONS.map((option) => {
+                const active = (form.category ?? "") === option.value;
+                return (
+                  <button
+                    key={option.value || "none"}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setForm({ ...form, category: option.value })}
+                    className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                      active
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border bg-muted/40 text-muted-foreground hover:border-primary/50 hover:text-foreground"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <TextField

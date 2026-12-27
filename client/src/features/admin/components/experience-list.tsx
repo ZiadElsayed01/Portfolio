@@ -7,7 +7,8 @@ import { Switch } from "@/components/ui/switch";
 import { panelClass, QueryList } from "@/features/admin/components/admin-states";
 import { DeleteButton } from "@/features/admin/components/delete-button";
 import { notify } from "@/features/admin/notify";
-import { api } from "@/lib/api/client";
+import { experiences as builtInExperiences } from "@/features/experience/data";
+import { api, imageSrc } from "@/lib/api/client";
 import type { ApiExperience } from "@/lib/api/types";
 
 export function ExperienceList({
@@ -50,6 +51,8 @@ export function ExperienceList({
         <ol className="ms-2 space-y-3 border-s border-border/60">
           {entries.map((entry) => {
             const visible = entry.featured !== false;
+            const builtInLogo = builtInExperiences.find((item) => item.id === entry.id)?.logo;
+            const logo = (entry.logo ? imageSrc(entry.logo) : "") || builtInLogo;
             return (
               <li key={entry._id} className="relative ps-5">
                 <span
@@ -59,34 +62,59 @@ export function ExperienceList({
                 <div
                   className={`${panelClass} flex items-start justify-between gap-3 p-4 transition-opacity ${visible ? "" : "opacity-65"}`}
                 >
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-sm font-semibold">{entry.role.en || entry.id}</h2>
-                      <Badge variant={visible ? "default" : "secondary"} className="gap-1 text-[11px]">
-                        {visible ? (
-                          <>
-                            <Eye className="size-3" aria-hidden />
-                            Visible
-                          </>
-                        ) : (
-                          <>
-                            <EyeOff className="size-3" aria-hidden />
-                            Hidden
-                          </>
-                        )}
-                      </Badge>
+                  <div className="flex min-w-0 items-center gap-4">
+                    {logo ? (
+                      <div className="size-24 shrink-0 overflow-hidden rounded-xl border border-border/60 bg-muted">
+                        <img
+                          src={logo}
+                          alt={entry.company}
+                          loading="lazy"
+                          decoding="async"
+                          width={96}
+                          height={96}
+                          className="size-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <div
+                        aria-hidden
+                        className="grid size-24 shrink-0 place-items-center rounded-xl border border-border/60 bg-primary/10 text-2xl font-bold text-primary"
+                      >
+                        {entry.company.slice(0, 1).toUpperCase()}
+                      </div>
+                    )}
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h2 className="text-sm font-semibold">{entry.role.en || entry.id}</h2>
+                        <Badge
+                          variant={visible ? "default" : "secondary"}
+                          className="gap-1 text-[11px]"
+                        >
+                          {visible ? (
+                            <>
+                              <Eye className="size-3" aria-hidden />
+                              Visible
+                            </>
+                          ) : (
+                            <>
+                              <EyeOff className="size-3" aria-hidden />
+                              Hidden
+                            </>
+                          )}
+                        </Badge>
+                      </div>
+                      <p className="text-sm">{entry.company}</p>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {[entry.period.en, entry.type.en].filter(Boolean).join(" — ")}
+                      </p>
+                      {entry.bullets.length > 0 ? (
+                        <ul className="mt-3 list-disc space-y-1 ps-4 text-xs text-muted-foreground">
+                          {entry.bullets.map((bullet, index) => (
+                            <li key={index}>{bullet.en || bullet.ar}</li>
+                          ))}
+                        </ul>
+                      ) : null}
                     </div>
-                    <p className="text-sm">{entry.company}</p>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {[entry.period.en, entry.type.en].filter(Boolean).join(" — ")}
-                    </p>
-                    {entry.bullets.length > 0 ? (
-                      <ul className="mt-3 list-disc space-y-1 ps-4 text-xs text-muted-foreground">
-                        {entry.bullets.map((bullet, index) => (
-                          <li key={index}>{bullet.en || bullet.ar}</li>
-                        ))}
-                      </ul>
-                    ) : null}
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
                     <Switch

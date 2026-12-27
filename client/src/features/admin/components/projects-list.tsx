@@ -7,9 +7,15 @@ import { panelClass, QueryList } from "@/features/admin/components/admin-states"
 import { DeleteButton } from "@/features/admin/components/delete-button";
 import { projectBanner } from "@/features/admin/project-banner";
 import { api } from "@/lib/api/client";
-import type { ApiProject } from "@/lib/api/types";
+import type { ApiProject, ProjectCategory } from "@/lib/api/types";
 
 const PAGE_SIZE = 6;
+
+const CATEGORY_LABELS: Record<ProjectCategory, string> = {
+  team: "Team",
+  freelance: "Freelance",
+  personal: "Personal",
+};
 
 export function ProjectsList({
   query,
@@ -141,6 +147,9 @@ function ProjectCard({
         )}
         <div className="absolute top-2 left-2 flex flex-wrap gap-1.5">
           {project.featured ? <Badge>Featured</Badge> : null}
+          {project.category ? (
+            <Badge variant="secondary">{CATEGORY_LABELS[project.category]}</Badge>
+          ) : null}
           {project.privateDashboard ? (
             <Badge variant="secondary" className="gap-1">
               <Lock className="size-3" aria-hidden />

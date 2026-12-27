@@ -1,3 +1,4 @@
+import type { ProjectCategory } from "@/lib/api/types";
 import type { Locale, Localized } from "@/lib/i18n/dictionaries";
 import examAppBanner from "@/assets/Projects/exam-app/Website/Diplomas.webp";
 import examAppDashboard from "@/assets/Projects/exam-app/Website/Login.webp";
@@ -38,6 +39,7 @@ import freshCartOrders from "@/assets/Projects/fresh-cart/Website/Orders.webp";
 import freshCartLogin from "@/assets/Projects/fresh-cart/Website/Login.webp";
 import freshCartRegister from "@/assets/Projects/fresh-cart/Website/Register.webp";
 import medicalSystemBanner from "@/assets/Projects/medical-system/Website/Bannar.webp";
+import medicalSystemHomeFeatured from "@/assets/Projects/medical-system/Website/HomeFeatured.webp";
 import medicalSystemAbout from "@/assets/Projects/medical-system/Website/About.webp";
 import medicalSystemContact from "@/assets/Projects/medical-system/Website/Contact.webp";
 import medicalSystemProductDetails from "@/assets/Projects/medical-system/Website/ProductDetials.webp";
@@ -45,12 +47,12 @@ import medicalSystemProducts from "@/assets/Projects/medical-system/Website/Prod
 import medicalSystemDashboardHome from "@/assets/Projects/medical-system/Dashboard/DashboardHome.webp";
 import medicalSystemDashboardCompany from "@/assets/Projects/medical-system/Dashboard/DashboardCompany.webp";
 import medicalSystemDashboardContact from "@/assets/Projects/medical-system/Dashboard/DashboardContact.webp";
+import medicalSystemDashboardAbout from "@/assets/Projects/medical-system/Dashboard/Dashboard_about.webp";
 import medicalSystemDashboardProducts from "@/assets/Projects/medical-system/Dashboard/DashboardProducts.webp";
+import medicalSystemDashboardAddProduct from "@/assets/Projects/medical-system/Dashboard/DashboardAddProduct.webp";
 import medicalSystemDashboardAddCompany from "@/assets/Projects/medical-system/Dashboard/DashboardADD Company.webp";
 import smsBanner from "@/assets/Projects/SMS/Dashborad/Bannar.webp";
-import smsAddDepartments from "@/assets/Projects/SMS/Dashborad/AddDepartments.webp";
-import smsAddGrade from "@/assets/Projects/SMS/Dashborad/AddGrade.webp";
-import smsAddTeacher from "@/assets/Projects/SMS/Dashborad/AddTeacher.webp";
+import smsLogin from "@/assets/Projects/SMS/Dashborad/Login.webp";
 import smsClasses from "@/assets/Projects/SMS/Dashborad/Classed.webp";
 import smsDepartments from "@/assets/Projects/SMS/Dashborad/Departments.webp";
 import smsEvents from "@/assets/Projects/SMS/Dashborad/Events.webp";
@@ -126,6 +128,7 @@ export type Project = {
   slug: string;
   title: string;
   titleAr?: string;
+  category?: ProjectCategory;
   year: string;
   description: Localized;
   longDescription: Localized;
@@ -147,6 +150,7 @@ export const projects: Project[] = [
     slug: "vet-pen",
     title: "Vet Pen",
     titleAr: "قلم بيطري",
+    category: "team",
     year: "2026",
     description: {
       en: "A comprehensive Arabic & English veterinary, poultry, livestock, and agribusiness portal featuring live commodity exchanges, market news, ship tracking, company directories, veterinary jobs, and an integrated private admin dashboard.",
@@ -198,6 +202,7 @@ export const projects: Project[] = [
   {
     slug: "sabortk",
     title: "Sabortk",
+    category: "team",
     year: "2026",
     description: {
       en: "An Egyptian EdTech marketplace connecting high-school students with verified teachers to buy instant lesson activation codes, study books, and school supplies, with an active student community and a private admin dashboard.",
@@ -245,6 +250,7 @@ export const projects: Project[] = [
   {
     slug: "business-index-sentiments",
     title: "Business Index Sentiments",
+    category: "team",
     year: "2026",
     description: {
       en: "A comprehensive business education, executive training, and knowledge platform offering expert-led courses, VIP memberships, a book store, events, a job bank, enterprise training solutions, and a private admin dashboard.",
@@ -293,6 +299,7 @@ export const projects: Project[] = [
     slug: "target-digital-solutions",
     title: "Target Digital Solutions",
     titleAr: "تارجت للحلول الرقمية",
+    category: "team",
     year: "2026",
     description: {
       en: "An interactive bilingual corporate website for Target Digital Solutions showcasing digital transformation services, enterprise software solutions, clients, careers, and smooth motion-driven user experiences.",
@@ -341,6 +348,7 @@ export const projects: Project[] = [
     slug: "newsroom",
     title: "Newsroom",
     titleAr: "صالة التحرير",
+    category: "team",
     year: "2026",
     description: {
       en: "An AI-powered digital newsroom and editorial management suite featuring an interactive isometric newsroom hub, central Kanban desk, live wires, Tiptap editorial workflows, AI writing tools, commercial studio, social media hub, and digital newspaper publishing.",
@@ -386,6 +394,7 @@ export const projects: Project[] = [
     slug: "al-omran-pharmacy",
     title: "Al Omran Pharmacy",
     titleAr: "صيدلية آل عمران",
+    category: "freelance",
     year: "2026",
     description: {
       en: "A modern bilingual online pharmacy platform serving Suez with medicine & skincare catalogs, special offers, brand directories, prescription upload, medical insurance requests, branch locator, and order tracking.",
@@ -431,14 +440,15 @@ export const projects: Project[] = [
   {
     slug: "school-management-system",
     title: "School Management System",
+    category: "freelance",
     year: "2026",
     description: {
-      en: "A comprehensive school management system with attendance tracking, grade management, teacher administration, and department organization features.",
-      ar: "نظام إدارة مدرسي شامل مع تتبع الحضور، إدارة الدرجات، إدارة المعلمين، وتنظيم الأقسام.",
+      en: "A modern bilingual Kuwait school management platform with a live analytics dashboard, attendance tracking, teacher & student administration, departments, grades, classes, and events.",
+      ar: "نظام إدارة مدرسي حديث لدولة الكويت بلوحة تحكم وإحصائيات مباشرة، تتبع حضور المعلمين والمتعلمين، إدارة الأقسام والصفوف والفصول والفعاليات.",
     },
     longDescription: {
-      en: "A full-stack school management system built with React 19, TypeScript, and Vite. Features include student attendance tracking, grade management, teacher administration, department organization, class management, and event scheduling. The system provides role-based access control for managers, assistants, and teachers. Built with modern web technologies including Tailwind CSS, Radix UI components, TanStack React Query for data fetching, Formik and Yup for form validation, and React Router DOM for navigation. The project was accepted by the Directorate of Education in Al-Jahra City, Kuwait.",
-      ar: "نظام إدارة مدرسي متكامل مُبني بـ React 19 وTypeScript وVite. تشمل الميزات تتبع حضور الطلاب، إدارة الدرجات، إدارة المعلمين، تنظيم الأقسام، إدارة الفصول، وجدولة الأحداث. يوفر النظام صلاحيات حسب الدور للمديرين والمساعدين والمعلمين. مُبني بتقنيات الويب الحديثة بما في ذلك Tailwind CSS، مكوّنات Radix UI، TanStack React Query لجلب البيانات، Formik وYup للتحقق من النماذج، وReact Router DOM للتنقل. تم قبول المشروع من قبل مديرية التربية في منطقة الجهراء، الكويت.",
+      en: "A full-stack school management system (School LMS) built with React 19, TypeScript, and Vite, newly redesigned with a refined dark-emerald interface and full Arabic/English support. Features include a live statistics dashboard, daily student and teacher attendance tracking, school profile management, teacher and student directories, academic departments, grades, classes, timetables, and department events. The system provides role-based access control for school managers, assistant principals, and teachers with quick demo login switching. Accepted by the Directorate of Education in Al-Jahra City, Kuwait.",
+      ar: "نظام إدارة مدرسي متكامل مُبني بـ React 19 وTypeScript وVite بتصميم عصري داكن وهوية بصرية مخصصة لدولة الكويت مع دعم اللغتين العربية والإنجليزية. يشمل النظام لوحة تحكم وإحصائيات لحظية، تسجيل ومتابعة حضور وغياب المعلمين والمتعلمين يومياً، إدارة بيانات المدرسة، قوائم المعلمين والطلاب، الأقسام العلمية، الصفوف والفصول، الجداول الزمنية، وفعاليات الأقسام، مع صلاحيات حسب الدور (مدير المدرسة، المدير المساعد، المعلم). تم قبول المشروع من قبل مديرية التربية في منطقة الجهراء، الكويت.",
     },
     technologies: [
       "React 19",
@@ -460,19 +470,18 @@ export const projects: Project[] = [
     ],
     banner: smsBanner,
     dashboardImages: [
+      smsBanner,
+      smsLogin,
       smsUpdateSchool,
       smsTeacher,
-      smsAddTeacher,
+      smsTeacherInfo,
       smsStudentsList,
       smsStudentsAttendance,
+      smsRecordAttendance,
       smsDepartments,
-      smsAddDepartments,
       smsGrades,
-      smsAddGrade,
       smsClasses,
       smsEvents,
-      smsTeacherInfo,
-      smsRecordAttendance,
     ],
     featured: true,
     testingCredentials: {
@@ -484,26 +493,30 @@ export const projects: Project[] = [
   {
     slug: "medical-system",
     title: "Medical System",
+    category: "freelance",
     year: "2026",
     description: {
-      en: "A comprehensive medical management system with company management, product catalog, and contact management features.",
-      ar: "نظام طبي شامل مع إدارة الشركات، كتالوج المنتجات، وميزات إدارة الاتصال.",
+      en: "A redesigned medical equipment showcase and admin management system featuring partner brands, best-seller carousels, detailed product brochures, a 4-step product wizard, and hero media management.",
+      ar: "نظام طبي ومنصة عرض أجهزة ومعدات طبية بتصميم حديث، يضم عرض الشركات الشريكة والأكثر مبيعاً، تفاصيل وكتالوجات المنتجات، ولوحة تحكم متكاملة لإدارة المنتجات والشركات والبانر والمحتوى.",
     },
     longDescription: {
-      en: "A full-stack medical management system built with Next.js, React, and TypeScript. Features include company management, product catalog with detailed views, contact management, and a comprehensive dashboard for administrators. The system provides role-based access control, allowing different users to manage various aspects of the medical system. Built with modern web technologies for optimal performance and user experience.",
-      ar: "نظام طبي متكامل مُبني بـ Next.js وReact وTypeScript. تشمل الميزات إدارة الشركات، كتالوج المنتجات مع عرض تفصيلي، إدارة الاتصال، ولوحة تحكم شاملة للمسؤولين. يوفر النظام صلاحيات حسب الدور، مما يسمح للمستخدمين المختلفين بإدارة جوانب مختلفة من النظام الطبي. مُبني بتقنيات الويب الحديثة للأداء الأمثل وتجربة المستخدم.",
+      en: "A full-stack medical equipment showcase and management platform built with Next.js, React, TypeScript, Tailwind CSS, and Shadcn UI. The public website features an interactive hero media slider, trusted healthcare partner showcases, best-seller product carousels, company-filtered product browsing, rich product detail views with galleries and brochures, and about/contact pages. The integrated admin dashboard provides live inventory stats, Hero Section media uploads (images & videos), a 4-step Product Wizard, partner company management, and editable About and Contact CMS pages.",
+      ar: "منصة طبية متكاملة لعرض وإدارة الأجهزة والمعدات الطبية مبنية بـ Next.js وReact وTypeScript وTailwind CSS وShadcn UI. يضم الموقع العام سلايدر هيرو تفاعلي، عرضاً للشركات الشريكة، قسم المنتجات الأكثر مبيعاً، تصفح المنتجات بفلترة حسب الشركة مع صفحات تفاصيل غنية بالصور والكتالوجات، وصفحات عن الشركة والتواصل. وتوفر لوحة التحكم المدمجة إحصائيات فورية، إدارة صور وفيديوهات الهيرو، معالج إضافة منتجات من 4 خطوات، إدارة الشركات الشريكة، وتعديل محتوى صفحتي من نحن والتواصل.",
     },
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Shadcn UI"],
     banner: medicalSystemBanner,
     dashboardImages: [
       medicalSystemDashboardHome,
       medicalSystemDashboardProducts,
+      medicalSystemDashboardAddProduct,
       medicalSystemDashboardCompany,
       medicalSystemDashboardAddCompany,
       medicalSystemDashboardContact,
+      medicalSystemDashboardAbout,
     ],
     websiteImages: [
       medicalSystemBanner,
+      medicalSystemHomeFeatured,
       medicalSystemProducts,
       medicalSystemProductDetails,
       medicalSystemAbout,
@@ -520,6 +533,7 @@ export const projects: Project[] = [
   {
     slug: "exam-app",
     title: "Exam App",
+    category: "personal",
     year: "2026",
     description: {
       en: "A comprehensive exam management system with role-based dashboards for managing diplomas, exams, questions, and audit logs.",
@@ -569,6 +583,7 @@ export const projects: Project[] = [
   {
     slug: "mis",
     title: "MIS",
+    category: "team",
     year: "2025",
     description: {
       en: "A Management Information System with a backend API and frontend application for educational institution management.",
@@ -600,6 +615,7 @@ export const projects: Project[] = [
   {
     slug: "fresh-cart",
     title: "FreshCart",
+    category: "personal",
     year: "2026",
     description: {
       en: "A full-featured e-commerce platform with product catalog, shopping cart, order management, and user authentication.",
@@ -631,6 +647,7 @@ export const projects: Project[] = [
   {
     slug: "elfaredaa",
     title: "Elfaredaa",
+    category: "freelance",
     year: "2026",
     description: {
       en: "A modern business website showcasing services, company details, and contact information with a clean, professional design.",

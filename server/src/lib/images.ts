@@ -1,3 +1,4 @@
+import { ExperienceModel } from "../models/Experience.js";
 import { ImageModel } from "../models/Image.js";
 import { ProjectModel } from "../models/Project.js";
 import { SettingsModel } from "../models/Settings.js";
@@ -17,6 +18,7 @@ export async function pruneUnusedImages(): Promise<void> {
       .select("banner websiteImages dashboardImages")
       .lean()
       .exec();
+    const experiences = await ExperienceModel.find().select("logo").lean().exec();
     // The site content holds pictures too, such as the portrait on the home page.
     const settings = await SettingsModel.find().lean().exec();
     const used = [
@@ -25,6 +27,7 @@ export async function pruneUnusedImages(): Promise<void> {
         ...(p.websiteImages ?? []),
         ...(p.dashboardImages ?? []),
       ]),
+      ...experiences.map((e) => e.logo),
       ...settings.flatMap((s) => Object.values(s.data as object).filter((v) => typeof v === "string")),
     ]
       .map((url) => STORED_IMAGE.exec(url ?? "")?.[1])

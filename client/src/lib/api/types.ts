@@ -1,5 +1,8 @@
 import type { Localized } from "@/lib/i18n/dictionaries";
 
+export const PROJECT_CATEGORIES = ["team", "freelance", "personal"] as const;
+export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
+
 // Shapes returned by the Node/Express + MongoDB backend (server/).
 export type ApiProject = {
   _id: string;
@@ -7,6 +10,7 @@ export type ApiProject = {
   slug: string;
   title: string;
   titleAr?: string;
+  category?: ProjectCategory | "";
   year: string;
   description: Localized;
   longDescription: Localized;
@@ -38,6 +42,7 @@ export type ApiExperience = {
   id: string;
   role: Localized;
   company: string;
+  logo?: string;
   type: Localized;
   period: Localized;
   bullets: Localized[];

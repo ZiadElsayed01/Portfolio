@@ -242,6 +242,16 @@ function ProjectDetailsPage() {
                     <dt className="text-muted-foreground">{t("project.year")}</dt>
                     <dd className="font-semibold">{project.year}</dd>
                   </div>
+                  {project.category ? (
+                    <div className="flex items-center justify-between gap-4">
+                      <dt className="text-muted-foreground">{t("project.category")}</dt>
+                      <dd className="font-semibold">
+                        <Badge variant="outline" className="rounded-full font-medium">
+                          {t(`projects.category.${project.category}`)}
+                        </Badge>
+                      </dd>
+                    </div>
+                  ) : null}
                 </dl>
               </div>
             </Reveal>

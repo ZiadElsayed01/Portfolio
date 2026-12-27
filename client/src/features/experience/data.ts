@@ -1,9 +1,13 @@
 import type { Localized } from "@/lib/i18n/dictionaries";
+import targetLogo from "@/assets/TargetDigitalSolutions.jpeg";
+import elevateLogo from "@/assets/elevate.png";
+import routeLogo from "@/assets/route.png";
 
 export type ExperienceItem = {
   id: string;
   role: Localized;
   company: string;
+  logo?: string;
   type: Localized;
   period: Localized;
   bullets: Localized[];
@@ -15,6 +19,7 @@ export const experiences: ExperienceItem[] = [
     id: "target-digital-solutions",
     role: { en: "Frontend Developer", ar: "مطوّر واجهات أمامية" },
     company: "Target Digital Solutions",
+    logo: targetLogo,
     type: { en: "Full-time", ar: "دوام كامل" },
     period: {
       en: "August 2026 — Present",
@@ -44,6 +49,7 @@ export const experiences: ExperienceItem[] = [
     id: "elevatetech",
     role: { en: "Frontend Developer", ar: "مطوّر واجهات أمامية" },
     company: "Elevate Tech",
+    logo: elevateLogo,
     type: { en: "Part-time", ar: "دوام جزئي" },
     period: {
       en: "February 2026 — August 2026",
@@ -117,6 +123,7 @@ export const experiences: ExperienceItem[] = [
     id: "route",
     role: { en: "Full Stack Developer Intern", ar: "متدرّب تطوير متكامل" },
     company: "Route Academy",
+    logo: routeLogo,
     type: { en: "Internship", ar: "تدريب" },
     period: { en: "March 2024 — April 2025", ar: "مارس 2024 — أبريل 2025" },
     bullets: [
