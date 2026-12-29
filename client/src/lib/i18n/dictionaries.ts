@@ -27,6 +27,8 @@ export const dictionaries = {
     "common.gallery": "Gallery",
     "common.overview": "Overview",
     "common.testingCredentials": "Testing Credentials",
+    "common.downloadCv": "Download CV",
+    "common.cvShort": "CV",
 
     "home.greeting": "Hello, I'm",
     "home.name": "Ziad El-Sayed",
@@ -155,6 +157,8 @@ export const dictionaries = {
     "common.gallery": "معرض الصور",
     "common.overview": "نظرة عامة",
     "common.testingCredentials": "بيانات الاختبار",
+    "common.downloadCv": "تحميل السيرة الذاتية",
+    "common.cvShort": "السيرة الذاتية",
 
     "home.greeting": "أهلاً، أنا",
     "home.name": "زياد السيد",

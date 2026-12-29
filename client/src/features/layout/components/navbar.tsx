@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { LanguageToggle, ThemeToggle } from "./toggles";
@@ -67,6 +67,15 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <a
+            href="/Ziad-El-Sayed-Ibrahem-CV.pdf"
+            download="Ziad-El-Sayed-Ibrahem-CV.pdf"
+            aria-label={t("common.downloadCv")}
+            className="hidden h-9 items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3.5 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground sm:inline-flex"
+          >
+            <Download className="size-3.5" aria-hidden />
+            {t("common.cvShort")}
+          </a>
           <LanguageToggle />
           <ThemeToggle />
           <button
@@ -97,6 +106,17 @@ export function Navbar() {
               </Link>
             </li>
           ))}
+          <li className="pt-3">
+            <a
+              href="/Ziad-El-Sayed-Ibrahem-CV.pdf"
+              download="Ziad-El-Sayed-Ibrahem-CV.pdf"
+              onClick={() => setOpen(false)}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              <Download className="size-4" aria-hidden />
+              {t("common.downloadCv")}
+            </a>
+          </li>
         </ul>
       ) : null}
     </header>

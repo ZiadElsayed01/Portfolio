@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
-import { Github, Linkedin, Mail, MessageCircle } from "lucide-react";
+import { Download, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 
 import heroAsset from "@/assets/hero.webp";
 import heroSmallAsset from "@/assets/hero-480.webp";
@@ -68,6 +68,15 @@ export function Hero({ projectCount }: { projectCount: number }) {
             ) : null}
             <Button asChild size="lg" variant="outline" className="rounded-full px-6">
               <Link to="/projects">{t("home.cta.projects")}</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="rounded-full px-6">
+              <a
+                href="/Ziad-El-Sayed-Ibrahem-CV.pdf"
+                download="Ziad-El-Sayed-Ibrahem-CV.pdf"
+              >
+                <Download className="size-4" />
+                {t("common.downloadCv")}
+              </a>
             </Button>
 
             <div className="flex items-center gap-2 ps-1">

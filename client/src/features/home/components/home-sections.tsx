@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
+  Download,
   Github,
   GraduationCap,
   Linkedin,
@@ -122,6 +123,18 @@ export function HomeSections({
                   ) : null}
                 </div>
               </div>
+            </Reveal>
+
+            <Reveal delay={0.2}>
+              <Button asChild size="lg" className="rounded-full px-6 bg-primary text-white">
+                <a
+                  href="/Ziad-El-Sayed-Ibrahem-CV.pdf"
+                  download="Ziad-El-Sayed-Ibrahem-CV.pdf"
+                >
+                  <Download className="size-4" />
+                  {t("common.downloadCv")}
+                </a>
+              </Button>
             </Reveal>
           </div>
         </div>

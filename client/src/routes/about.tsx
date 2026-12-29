@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { GraduationCap } from "lucide-react";
+import { Download, GraduationCap } from "lucide-react";
 
 import aboutAsset from "@/assets/about.webp";
 import aboutSmallAsset from "@/assets/about-480.webp";
 import aboutMediumAsset from "@/assets/about-720.webp";
+import { Button } from "@/components/ui/button";
 import { PageShell } from "@/features/shared/components/page-shell";
 import { Reveal } from "@/features/shared/components/reveal";
 import { SectionHeader } from "@/features/shared/components/section-header";
@@ -77,6 +78,18 @@ function AboutPage() {
                 ) : null}
               </div>
             </div>
+          </Reveal>
+
+          <Reveal delay={0.2}>
+            <Button asChild size="lg" className="rounded-full px-6 bg-primary text-white">
+              <a
+                href="/Ziad-El-Sayed-Ibrahem-CV.pdf"
+                download="Ziad-El-Sayed-Ibrahem-CV.pdf"
+              >
+                <Download className="size-4" />
+                {t("common.downloadCv")}
+              </a>
+            </Button>
           </Reveal>
         </div>
       </div>
