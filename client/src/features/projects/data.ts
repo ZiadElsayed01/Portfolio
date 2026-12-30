@@ -143,6 +143,8 @@ export type Project = {
   privateDashboard?: boolean;
   testingCredentials?: Localized;
   order?: number;
+  /** When the project was last edited. The bundled copies have no date. */
+  updatedAt?: string;
 };
 
 export const projects: Project[] = [

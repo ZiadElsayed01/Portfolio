@@ -131,6 +131,7 @@ export const dictionaries = {
       "This project includes a private admin dashboard built for the company. Due to company confidentiality and privacy policies, dashboard screenshots and direct access cannot be shared publicly.",
     "project.websiteShots": "Website",
     "project.missing": "This project doesn't exist.",
+    "project.more": "More projects",
     "footer.built": "Frontend Developer, Building modern web applications.",
 
     "notfound.project": "This project doesn't exist.",
@@ -260,6 +261,7 @@ export const dictionaries = {
       "يضم هذا المشروع لوحة تحكم إدارية خاصة بالشركة. نظراً لسياسات الخصوصية وسرية بيانات الشركة، لا يمكن مشاركة صور أو رابط مباشر للوحة التحكم بشكل عام.",
     "project.websiteShots": "الموقع",
     "project.missing": "هذا المشروع غير موجود.",
+    "project.more": "مشاريع أخرى",
     "footer.built": "مطور واجهات أمامية، بناء تطبيقات الويب الحديثة.",
 
     "notfound.project": "هذا المشروع غير موجود.",

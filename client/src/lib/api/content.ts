@@ -36,6 +36,7 @@ function toProject(p: ApiProject): Project {
     privateDashboard: p.privateDashboard ?? fallback?.privateDashboard ?? false,
     order: p.order,
   };
+  if (p.updatedAt) project.updatedAt = p.updatedAt;
   const titleAr = p.titleAr || fallback?.titleAr;
   if (titleAr) {
     project.titleAr = titleAr;

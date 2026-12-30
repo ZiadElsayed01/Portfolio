@@ -5,7 +5,8 @@ import * as React from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getProjectTitle, type Project } from "@/features/projects/data";
-import { loadProject } from "@/lib/api/content";
+import { loadProject, loadProjects } from "@/lib/api/content";
+import { ProjectCard } from "@/features/projects/components/project-card";
 import { ImagePreviewModal } from "@/features/shared/components/image-preview-modal";
 import { Reveal } from "@/features/shared/components/reveal";
 import { useI18n } from "@/lib/i18n";
@@ -15,9 +16,15 @@ import { absoluteUrl, breadcrumbSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/projects/$slug")({
   loader: async ({ params }) => {
-    const project = await loadProject(params.slug);
+    const [project, projects] = await Promise.all([loadProject(params.slug), loadProjects()]);
     if (!project) throw notFound();
-    return { project };
+    // The next three in list order, wrapping around, so every project is linked
+    // from three others and none is reachable only through the list.
+    const at = projects.findIndex((item) => item.slug === project.slug);
+    const related = [...projects.slice(at + 1), ...projects.slice(0, Math.max(at, 0))]
+      .filter((item) => item.slug !== project.slug)
+      .slice(0, 3);
+    return { project, related };
   },
   head: ({ loaderData, match }) => {
     const locale = match.context.getLocale();
@@ -121,7 +128,10 @@ function ScreenshotButton({
 }
 
 function ProjectDetailsPage() {
-  const { project } = Route.useLoaderData() as { project: Project };
+  const { project, related } = Route.useLoaderData() as {
+    project: Project;
+    related: Project[];
+  };
   const { locale, t, tl } = useI18n();
   const displayTitle = getProjectTitle(project, locale);
   const [isModalOpen, setIsModalOpen] = React.useState(false);
@@ -326,6 +336,17 @@ function ProjectDetailsPage() {
             </Reveal>
           ) : null}
         </div>
+
+        {related.length > 0 ? (
+          <div className="mx-auto w-full max-w-7xl px-4 pt-8 md:px-6">
+            <h2 className="font-display text-2xl font-bold">{t("project.more")}</h2>
+            <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((item, index) => (
+                <ProjectCard key={item.slug} project={item} index={index} />
+              ))}
+            </div>
+          </div>
+        ) : null}
       </div>
 
       {selectedImage && (
